@@ -140,6 +140,14 @@ def test_integer_arguments_are_published_as_digit_strings(server):
             assert "integer" not in str(properties[bound]), (name, bound)
 
 
+def test_offsets_are_published_as_unsigned(server):
+    """An offset counts from 0, so the schema offers no minus sign; a bound may be negative."""
+    for name in ("random", "deal", "cast"):
+        properties = list_tools(server)[name].input_schema["properties"]
+        assert properties["offset"]["pattern"] == "^[0-9]+$", name
+    assert "^-?[0-9]+$" in str(list_tools(server)["random"].input_schema["properties"]["low"])
+
+
 def test_small_integers_are_still_accepted(server):
     assert call(server, "random", seed=SEED, kind="integer", low=1, high=6, offset=3) == call(
         server, "random", seed=SEED, kind="integer", low="1", high="6", offset="3"

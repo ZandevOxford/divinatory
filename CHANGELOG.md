@@ -23,6 +23,9 @@ the changing lines, and the primary and relating hexagrams in King Wen order;
 Mothers to the Judge and Reconciler. Casts are seeded and continue from
 `next_offset` like `random`, at most 20 to a call.
 
+The published schema for `offset` no longer allows a minus sign, which the
+tools always refused.
+
 ## 0.1.0 - 2026-11-29
 
 First release: an MCP server giving AI agents an entropy source, in two

@@ -90,9 +90,10 @@ Seed = Annotated[
 # sending it, rounding anything beyond 2^53; Claude Code does. Told the value
 # is a string, it sends the digits as given.
 _DIGITS = {"type": "string", "pattern": "^-?[0-9]+$"}
+_UNSIGNED_DIGITS = {"type": "string", "pattern": "^[0-9]+$"}
 Offset = Annotated[
     StrictInt | str,
-    WithJsonSchema(_DIGITS),
+    WithJsonSchema(_UNSIGNED_DIGITS),
     Field(
         description=(
             'Position in the stream to start at, from 0, as decimal digits such as "0"; '
