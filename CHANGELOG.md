@@ -21,7 +21,9 @@ line) and `iching-coins` (three coins, heads 3 and tails 2) give six lines,
 the changing lines, and the primary and relating hexagrams in King Wen order;
 `geomancy` strikes sixteen rows of marks and builds the shield chart from the
 Mothers to the Judge and Reconciler. Casts are seeded and continue from
-`next_offset` like `random`, at most 20 to a call.
+`next_offset` like `random`, at most 20 to a call. Each hexagram is named in
+Chinese characters, with its pinyin, James Legge's romanisation (1882), and a
+literal English rendering of the package's own.
 
 The published schema for `offset` no longer allows a minus sign, which the
 tools always refused.

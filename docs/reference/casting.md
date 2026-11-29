@@ -21,7 +21,10 @@ always gives the same cast, working and all.
 
 The lines make the *primary* hexagram. Flipping the changing lines gives the
 *relating* hexagram, or none if no line changes. Hexagrams are numbered in the
-King Wen sequence.
+King Wen sequence. Each is named in Chinese characters, with its pinyin, James
+Legge's romanisation from *The Yî King* (1882; his italic letters in markdown
+`*...*` and his black-letter Z as `ℨ`), and a literal English rendering of
+this package's own. Trigrams have the characters, pinyin and English.
 
 * **Yarrow stalks** follows Zhu Xi's procedure. Of 50 stalks, one is set aside
   and 49 used. Each line takes three *changes*, and each change:

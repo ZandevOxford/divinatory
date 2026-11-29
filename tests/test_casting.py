@@ -155,7 +155,21 @@ def test_the_hexagram_data():
     by_number = {hexagram["number"]: hexagram for hexagram in found}
     assert by_number[1]["lines"] == "111111" and by_number[2]["lines"] == "000000"
     assert by_number[63]["lines"] == "101010" and by_number[64]["lines"] == "010101"
-    assert (by_number[11]["lower"]["name"], by_number[11]["upper"]["name"]) == ("Heaven", "Earth")
+    assert (by_number[11]["lower"]["english"], by_number[11]["upper"]["english"]) == (
+        "Heaven",
+        "Earth",
+    )
+    assert (by_number[1]["name"], by_number[1]["legge"]) == ("乾", "*Kh*ien")
+    # Legge tells these apart only by an italic letter, which must survive.
+    assert by_number[51]["legge"] == "*K*ăn" and by_number[52]["legge"] == "Kăn"
+    assert len({hexagram["name"] for hexagram in found}) == 64
+
+
+def test_a_doubled_trigram_names_its_hexagram():
+    for hexagram in casting.hexagrams():
+        if hexagram["lower"] == hexagram["upper"]:
+            assert hexagram["name"] == hexagram["lower"]["name"], hexagram["number"]
+            assert hexagram["english"] == hexagram["lower"]["english"], hexagram["number"]
 
 
 # --- Geomancy --------------------------------------------------------------
@@ -291,8 +305,9 @@ def test_the_page_has_a_section_for_every_method():
 def test_the_page_lists_every_hexagram_as_the_data_has_it():
     rows = _page_rows()
     for hexagram in casting.hexagrams():
-        cells = (hexagram["number"], hexagram["glyph"], hexagram["pinyin"], hexagram["name"],
-                 hexagram["lower"]["name"], hexagram["upper"]["name"])  # fmt: skip
+        cells = (hexagram["number"], hexagram["glyph"], hexagram["name"], hexagram["pinyin"],
+                 hexagram["legge"], hexagram["english"],
+                 hexagram["lower"]["english"], hexagram["upper"]["english"])  # fmt: skip
         assert "| " + " | ".join(map(str, cells)) + " |" in rows, hexagram["number"]
 
 

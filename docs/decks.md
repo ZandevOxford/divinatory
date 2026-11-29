@@ -245,8 +245,9 @@ Each of the six lines, listed bottom first, reports:
 
 The cast as a whole reports its `lines`, the positions of the `changing` lines, the `primary`
 hexagram, and the `relating` hexagram, which is the primary with every changing line flipped.
-`relating` is `null` when no line changes. Each hexagram gives its King Wen `number`, `name`,
-`pinyin` and `glyph`, plus its `lower` and `upper` trigrams.
+`relating` is `null` when no line changes. Each hexagram gives its King Wen `number`, its
+`name`, `pinyin`, `legge` and `english` names (see [the hexagrams](#the-hexagrams)), its `glyph`,
+and its `lower` and `upper` trigrams.
 
 ### I Ching by three coins (`iching-coins`)
 
@@ -262,79 +263,89 @@ Everything else is as for yarrow.
 
 ### The hexagrams
 
-The 64 hexagrams in King Wen order. The names are Richard Wilhelm's, in Cary F. Baynes's English
-translation, shortened to their main title where Wilhelm gives alternatives. The pinyin
-romanisation is standard, and some names share a romanisation, such as 15 Qian and 1 Qian, or
-47 Kun and 2 Kun. The trigrams are Heaven (Qian ☰), Lake (Dui ☱), Fire (Li ☲), Thunder (Zhen
-☳), Wind (Xun ☴), Water (Kan ☵), Mountain (Gen ☶) and Earth (Kun ☷). Each trigram's lines are
-given bottom first, as a hexagram's are.
+The 64 hexagrams in King Wen order. Each hexagram has four names:
 
-| No. | Glyph | Pinyin | Name | Lower | Upper |
-| ---: | :---: | --- | --- | --- | --- |
-| 1 | ䷀ | Qian | The Creative | Heaven | Heaven |
-| 2 | ䷁ | Kun | The Receptive | Earth | Earth |
-| 3 | ䷂ | Zhun | Difficulty at the Beginning | Thunder | Water |
-| 4 | ䷃ | Meng | Youthful Folly | Water | Mountain |
-| 5 | ䷄ | Xu | Waiting | Heaven | Water |
-| 6 | ䷅ | Song | Conflict | Water | Heaven |
-| 7 | ䷆ | Shi | The Army | Water | Earth |
-| 8 | ䷇ | Bi | Holding Together | Earth | Water |
-| 9 | ䷈ | Xiao Chu | The Taming Power of the Small | Heaven | Wind |
-| 10 | ䷉ | Lü | Treading | Lake | Heaven |
-| 11 | ䷊ | Tai | Peace | Heaven | Earth |
-| 12 | ䷋ | Pi | Standstill | Earth | Heaven |
-| 13 | ䷌ | Tong Ren | Fellowship with Men | Fire | Heaven |
-| 14 | ䷍ | Da You | Possession in Great Measure | Heaven | Fire |
-| 15 | ䷎ | Qian | Modesty | Mountain | Earth |
-| 16 | ䷏ | Yu | Enthusiasm | Earth | Thunder |
-| 17 | ䷐ | Sui | Following | Thunder | Lake |
-| 18 | ䷑ | Gu | Work on What Has Been Spoiled | Wind | Mountain |
-| 19 | ䷒ | Lin | Approach | Lake | Earth |
-| 20 | ䷓ | Guan | Contemplation | Earth | Wind |
-| 21 | ䷔ | Shi He | Biting Through | Thunder | Fire |
-| 22 | ䷕ | Bi | Grace | Fire | Mountain |
-| 23 | ䷖ | Bo | Splitting Apart | Earth | Mountain |
-| 24 | ䷗ | Fu | Return | Thunder | Earth |
-| 25 | ䷘ | Wu Wang | Innocence | Thunder | Heaven |
-| 26 | ䷙ | Da Chu | The Taming Power of the Great | Heaven | Mountain |
-| 27 | ䷚ | Yi | The Corners of the Mouth | Thunder | Mountain |
-| 28 | ䷛ | Da Guo | Preponderance of the Great | Wind | Lake |
-| 29 | ䷜ | Kan | The Abysmal | Water | Water |
-| 30 | ䷝ | Li | The Clinging | Fire | Fire |
-| 31 | ䷞ | Xian | Influence | Mountain | Lake |
-| 32 | ䷟ | Heng | Duration | Wind | Thunder |
-| 33 | ䷠ | Dun | Retreat | Mountain | Heaven |
-| 34 | ䷡ | Da Zhuang | The Power of the Great | Heaven | Thunder |
-| 35 | ䷢ | Jin | Progress | Earth | Fire |
-| 36 | ䷣ | Ming Yi | Darkening of the Light | Fire | Earth |
-| 37 | ䷤ | Jia Ren | The Family | Fire | Wind |
-| 38 | ䷥ | Kui | Opposition | Lake | Fire |
-| 39 | ䷦ | Jian | Obstruction | Mountain | Water |
-| 40 | ䷧ | Xie | Deliverance | Water | Thunder |
-| 41 | ䷨ | Sun | Decrease | Lake | Mountain |
-| 42 | ䷩ | Yi | Increase | Thunder | Wind |
-| 43 | ䷪ | Guai | Break-through | Heaven | Lake |
-| 44 | ䷫ | Gou | Coming to Meet | Wind | Heaven |
-| 45 | ䷬ | Cui | Gathering Together | Earth | Lake |
-| 46 | ䷭ | Sheng | Pushing Upward | Wind | Earth |
-| 47 | ䷮ | Kun | Oppression | Water | Lake |
-| 48 | ䷯ | Jing | The Well | Wind | Water |
-| 49 | ䷰ | Ge | Revolution | Fire | Lake |
-| 50 | ䷱ | Ding | The Caldron | Wind | Fire |
-| 51 | ䷲ | Zhen | The Arousing | Thunder | Thunder |
-| 52 | ䷳ | Gen | Keeping Still | Mountain | Mountain |
-| 53 | ䷴ | Jian | Development | Mountain | Wind |
-| 54 | ䷵ | Gui Mei | The Marrying Maiden | Lake | Thunder |
-| 55 | ䷶ | Feng | Abundance | Fire | Thunder |
-| 56 | ䷷ | Lü | The Wanderer | Mountain | Fire |
-| 57 | ䷸ | Xun | The Gentle | Wind | Wind |
-| 58 | ䷹ | Dui | The Joyous | Lake | Lake |
-| 59 | ䷺ | Huan | Dispersion | Water | Wind |
-| 60 | ䷻ | Jie | Limitation | Lake | Water |
-| 61 | ䷼ | Zhong Fu | Inner Truth | Lake | Wind |
-| 62 | ䷽ | Xiao Guo | Preponderance of the Small | Mountain | Thunder |
-| 63 | ䷾ | Ji Ji | After Completion | Fire | Water |
-| 64 | ䷿ | Wei Ji | Before Completion | Water | Fire |
+- `name`, in traditional Chinese characters, as in the received text of the *Zhouyi*.
+- `pinyin`, the standard modern romanisation. Some hexagrams share one, such as 1 Qian and
+  15 Qian, or 2 Kun and 47 Kun.
+- `legge`, as James Legge spelt it in the contents of *The Yî King* (Sacred Books of the East,
+  vol. 16, Oxford, 1882), which is in the public domain. Legge marks some sounds with an italic
+  letter, which the data writes between asterisks as markdown does, so that 51 *K*ăn and 52 Kăn
+  stay apart. He writes another sound with a black-letter Z, given as ℨ.
+- `english`, a literal rendering of the characters, written for this package rather than taken
+  from any translation.
+
+A hexagram made of one trigram doubled has that trigram's name. The trigrams are Heaven (乾
+Qian ☰), Lake (兌 Dui ☱), Fire (離 Li ☲), Thunder (震 Zhen ☳), Wind (巽 Xun ☴), Water (坎 Kan
+☵), Mountain (艮 Gen ☶) and Earth (坤 Kun ☷); each gives its `name`, `pinyin`, `english` and
+`glyph`. Each trigram's lines are given bottom first, as a hexagram's are.
+
+| No. | Glyph | Name | Pinyin | Legge | English | Lower | Upper |
+| ---: | :---: | :---: | --- | --- | --- | --- | --- |
+| 1 | ䷀ | 乾 | Qian | *Kh*ien | Heaven | Heaven | Heaven |
+| 2 | ䷁ | 坤 | Kun | Khwăn | Earth | Earth | Earth |
+| 3 | ䷂ | 屯 | Zhun | *K*un | Sprouting | Thunder | Water |
+| 4 | ䷃ | 蒙 | Meng | Măng | Ignorance | Water | Mountain |
+| 5 | ䷄ | 需 | Xu | Hsü | Waiting | Heaven | Water |
+| 6 | ䷅ | 訟 | Song | Sung | Dispute | Water | Heaven |
+| 7 | ䷆ | 師 | Shi | Sze | The Army | Water | Earth |
+| 8 | ䷇ | 比 | Bi | Pî | Closeness | Earth | Water |
+| 9 | ䷈ | 小畜 | Xiao Chu | Hsiâo *Kh*û | Small Restraint | Heaven | Wind |
+| 10 | ䷉ | 履 | Lü | Lî | Stepping | Lake | Heaven |
+| 11 | ䷊ | 泰 | Tai | Thâi | Flourishing | Heaven | Earth |
+| 12 | ䷋ | 否 | Pi | Phî | Blockage | Earth | Heaven |
+| 13 | ䷌ | 同人 | Tong Ren | Thung *Z*ăn | Like-minded People | Fire | Heaven |
+| 14 | ䷍ | 大有 | Da You | Tâ Yû | Having Much | Heaven | Fire |
+| 15 | ䷎ | 謙 | Qian | *Kh*ien | Humility | Mountain | Earth |
+| 16 | ䷏ | 豫 | Yu | Yü | Delight | Earth | Thunder |
+| 17 | ䷐ | 隨 | Sui | Sui | Following | Thunder | Lake |
+| 18 | ䷑ | 蠱 | Gu | Kû | Decay | Wind | Mountain |
+| 19 | ䷒ | 臨 | Lin | Lin | Approach | Lake | Earth |
+| 20 | ䷓ | 觀 | Guan | Kwân | Watching | Earth | Wind |
+| 21 | ䷔ | 噬嗑 | Shi He | Shih Ho | Biting Shut | Thunder | Fire |
+| 22 | ䷕ | 賁 | Bi | Pî | Adornment | Fire | Mountain |
+| 23 | ䷖ | 剝 | Bo | Po | Stripping Away | Earth | Mountain |
+| 24 | ䷗ | 復 | Fu | Fû | Return | Thunder | Earth |
+| 25 | ䷘ | 無妄 | Wu Wang | Wû Wang | Without Falsehood | Thunder | Heaven |
+| 26 | ䷙ | 大畜 | Da Chu | Tâ *Kh*û | Great Restraint | Heaven | Mountain |
+| 27 | ䷚ | 頤 | Yi | Î | The Jaws | Thunder | Mountain |
+| 28 | ䷛ | 大過 | Da Guo | Tâ Kwo | Great Excess | Wind | Lake |
+| 29 | ䷜ | 坎 | Kan | Khân | Water | Water | Water |
+| 30 | ䷝ | 離 | Li | Lî | Fire | Fire | Fire |
+| 31 | ䷞ | 咸 | Xian | Hsien | Sensing | Mountain | Lake |
+| 32 | ䷟ | 恆 | Heng | Hăng | Constancy | Wind | Thunder |
+| 33 | ䷠ | 遯 | Dun | Thun | Withdrawal | Mountain | Heaven |
+| 34 | ䷡ | 大壯 | Da Zhuang | Tâ *K*wang | Great Vigour | Heaven | Thunder |
+| 35 | ䷢ | 晉 | Jin | ℨin | Advance | Earth | Fire |
+| 36 | ䷣ | 明夷 | Ming Yi | Ming Î | Light Injured | Fire | Earth |
+| 37 | ䷤ | 家人 | Jia Ren | *K*iâ *Z*ăn | The Household | Fire | Wind |
+| 38 | ䷥ | 睽 | Kui | Khwei | Estrangement | Lake | Fire |
+| 39 | ䷦ | 蹇 | Jian | *K*ien | Halting | Mountain | Water |
+| 40 | ䷧ | 解 | Xie | *K*ieh | Release | Water | Thunder |
+| 41 | ䷨ | 損 | Sun | Sun | Diminishing | Lake | Mountain |
+| 42 | ䷩ | 益 | Yi | Yî | Benefit | Thunder | Wind |
+| 43 | ䷪ | 夬 | Guai | Kwâi | Resolution | Heaven | Lake |
+| 44 | ䷫ | 姤 | Gou | Kâu | Encounter | Wind | Heaven |
+| 45 | ䷬ | 萃 | Cui | ℨhui | Gathering | Earth | Lake |
+| 46 | ䷭ | 升 | Sheng | Shăng | Rising | Wind | Earth |
+| 47 | ䷮ | 困 | Kun | Khwăn | Confinement | Water | Lake |
+| 48 | ䷯ | 井 | Jing | ℨing | The Well | Wind | Water |
+| 49 | ䷰ | 革 | Ge | Ko | Shedding | Fire | Lake |
+| 50 | ䷱ | 鼎 | Ding | Ting | The Cauldron | Wind | Fire |
+| 51 | ䷲ | 震 | Zhen | *K*ăn | Thunder | Thunder | Thunder |
+| 52 | ䷳ | 艮 | Gen | Kăn | Mountain | Mountain | Mountain |
+| 53 | ䷴ | 漸 | Jian | *K*ien | Gradual Progress | Mountain | Wind |
+| 54 | ䷵ | 歸妹 | Gui Mei | Kwei Mei | The Younger Sister Marries | Lake | Thunder |
+| 55 | ䷶ | 豐 | Feng | Făng | Fullness | Fire | Thunder |
+| 56 | ䷷ | 旅 | Lü | Lü | The Traveller | Mountain | Fire |
+| 57 | ䷸ | 巽 | Xun | Sun | Wind | Wind | Wind |
+| 58 | ䷹ | 兌 | Dui | Tui | Lake | Lake | Lake |
+| 59 | ䷺ | 渙 | Huan | Hwân | Dispersal | Water | Wind |
+| 60 | ䷻ | 節 | Jie | *K*ieh | Measure | Lake | Water |
+| 61 | ䷼ | 中孚 | Zhong Fu | *K*ung Fû | Sincerity Within | Lake | Wind |
+| 62 | ䷽ | 小過 | Xiao Guo | Hsiâo Kwo | Small Excess | Mountain | Thunder |
+| 63 | ䷾ | 既濟 | Ji Ji | *K*î ℨî | Already Across | Fire | Water |
+| 64 | ䷿ | 未濟 | Wei Ji | Wei ℨî | Not Yet Across | Water | Fire |
 
 ### Geomancy (`geomancy`)
 
