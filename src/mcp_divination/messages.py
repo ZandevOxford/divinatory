@@ -31,6 +31,19 @@ MESSAGES: dict[str, str] = {
     "codex-table-extra-key": (
         "the {server!r} table in {path} holds {key!r}, which mcp-divination did not write"
     ),
+    "seed-not-a-string": "a seed must be a string, not {kind}",
+    "not-an-integer": "{name} must be an integer, not {value!r}",
+    "negative": "{name} must not be negative, but is {value}",
+    "not-positive": "{name} must be at least 1, but is {value}",
+    "range-empty": "the range from {low} to {high} is empty: low must not exceed high",
+    "items-empty": "there are no items to choose from",
+    "weights-empty": "there are no weights to choose by",
+    "weight-invalid": "weight {position} must be a non-negative integer, not {weight!r}",
+    "weights-all-zero": "every weight is zero, so nothing can be chosen",
+    "deck-exhausted": (
+        "a deck of {size} cannot deal {count} from position {offset}: each seed deals the "
+        "deck once, so take a new seed to deal again"
+    ),
 }
 
 
