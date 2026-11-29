@@ -23,6 +23,10 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = ["mcp>=2.1"]
 
+[project.urls]
+Homepage = "https://github.com/ZandevOxford/mcp_divination"
+Issues = "https://github.com/ZandevOxford/mcp_divination/issues"
+
 [project.optional-dependencies]
 # For working on mcp-divination itself. build and hatchling let the suite build
 # the sdist and the wheel; twine is for releases, which run `twine check`
