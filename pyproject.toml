@@ -21,7 +21,7 @@ classifiers = [
 # named so that the wheel and the sdist carry it.
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = ["mcp>=2.1"]
+dependencies = ["mcp>=2.1", "tomlkit>=0.13"]
 
 [project.urls]
 Homepage = "https://github.com/ZandevOxford/mcp_divination"
@@ -41,7 +41,8 @@ dev = [
 ]
 
 [project.scripts]
-mcp-divination = "mcp_divination.server:main"
+mcp-divination = "mcp_divination.cli:main"
+mcp-divination-server = "mcp_divination.server:main"
 
 [tool.hatch.version]
 path = "src/mcp_divination/__init__.py"
