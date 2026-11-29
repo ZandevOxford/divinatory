@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-divination"
+# One source for the version: `src/mcp_divination/__init__.py`, which the
+# server reads. A second copy here would be a string nothing checks.
+dynamic = ["version"]
+authors = [
+    { name="John M Reynolds", email="zandev@gmail.com" },
+]
+description = "An MCP server providing AI agents with an entropy source modelled on traditional divination"
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+# PEP 639: an SPDX expression rather than a classifier, and the licence file
+# named so that the wheel and the sdist carry it.
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["mcp>=2.1"]
+
+[project.optional-dependencies]
+# For working on mcp-divination itself. build and hatchling let the suite build
+# the sdist and the wheel; twine is for releases, which run `twine check`
+# before uploading.
+dev = [
+    "build>=1",
+    "hatchling",
+    "omnidep>=0.4",
+    "pytest>=8",
+    "ruff>=0.6",
+    "twine>=5",
+]
+
+[project.scripts]
+mcp-divination = "mcp_divination.server:main"
+
+[tool.hatch.version]
+path = "src/mcp_divination/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+# Hatchling's default metadata version moves, and PyPI rejected 2.5. 2.4 carries
+# the PEP 639 licence fields above and is accepted.
+core-metadata-version = "2.4"
+# Harness configuration and the store are of no use to anybody installing
+# this, and `.mcp.json` names a server command on one machine.
+exclude = [".claude", ".codex", ".cursor", ".agents", ".github", ".outrage", ".mcp.json"]
+skip-excluded-dirs = true
+
+[tool.hatch.build.targets.wheel]
+core-metadata-version = "2.4"
+packages = ["src/mcp_divination"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+*.sqlite
+*.sqlite3
+*.db
+.DS_Store
+
+# The Outrage store is machine local.
+.outrage/
+.outrage-*/
+
+# Harness configuration written by `outrage init`. Every command in it is an
+# absolute path into one machine's environment, and the skills and agents are
+# rendered from the installed Outrage, so all of it is recreated with
+# `outrage init` rather than committed. A skill or agent of this project's own
+# would be committed instead: name it in a `!` exception below.
+.mcp.json
+.claude/
+.codex/
+.cursor/mcp.json
+.cursor/hooks.json
+.agents/
+.github/hooks/outrage.json
+.github/agents/
+.github/.outrage.json
+
+# The store's readme is the record of the conventions, delivered by the
+# SessionStart hook; a root CLAUDE.md or AGENTS.md would be a third copy to go
+# stale. Anchored to the root because git matches case-insensitively on macOS.
+/CLAUDE.md
+/AGENTS.md
