@@ -131,7 +131,7 @@ def test_a_secure_result_is_only_the_values():
 
 
 def test_a_secure_deal_of_a_huge_range():
-    values = draws.secure_random("deal", low=1, high=10**18, count=100)["values"]
+    values = draws.secure_random("deal", low=1, high=str(10**18), count=100)["values"]
     assert len(set(values)) == 100
     assert all(1 <= int(value) <= 10**18 for value in values)
 
@@ -145,7 +145,7 @@ def test_a_secure_deal_too_large_for_its_deck():
 
 def test_a_range_past_two_to_the_53_gives_every_value_as_a_string():
     # Even values that would fit: the type follows the request, not the draw.
-    result = draws.seeded_random(SEED, "integer", low=0, high=2**53, count=20)
+    result = draws.seeded_random(SEED, "integer", low=0, high=str(2**53), count=20)
     assert all(isinstance(value, str) for value in result["values"])
 
 
@@ -155,9 +155,16 @@ def test_a_range_within_two_to_the_53_gives_numbers():
 
 
 def test_a_huge_deck_reports_its_size_as_a_string():
-    result = draws.deal(SEED, low=1, high=2**60)
+    result = draws.deal(SEED, low=1, high=str(2**60))
     assert result["size"] == str(2**60)
     assert result["remaining"] == str(2**60 - 1)
+
+
+@pytest.mark.parametrize("bound", [2**53, -(2**53), 2**64])
+def test_a_bound_beyond_two_to_the_53_must_be_a_string(bound):
+    # A client may have rounded a JSON number this large, so only digits are trusted.
+    assert code_of(draws.secure_random, "integer", low=0, high=bound) == "integer-unsafe"
+    assert draws.secure_random("integer", low=0, high=str(abs(bound)))["values"]
 
 
 @pytest.mark.parametrize("bound", ["1.5", "", "ten", " 1", "1e3", "9" * 5000])
@@ -225,18 +232,19 @@ def test_a_negative_offset():
 
 
 def test_a_seeded_deck_past_the_keyed_limit_is_refused():
-    assert code_of(draws.deal, SEED, low=1, high=2**512 + 1) == "deck-too-large"
-    assert draws.deal(SEED, low=1, high=2**512)["size"] == str(2**512)
+    assert code_of(draws.deal, SEED, low=1, high=str(2**512 + 1)) == "deck-too-large"
+    assert draws.deal(SEED, low=1, high=str(2**512))["size"] == str(2**512)
 
 
 def test_a_bound_past_the_limit_is_refused():
-    assert code_of(draws.secure_random, "integer", low=0, high=2**1024 + 1) == "bound-too-large"
+    too_high = str(2**1024 + 1)
+    assert code_of(draws.secure_random, "integer", low=0, high=too_high) == "bound-too-large"
     too_low = str(-(2**1024) - 1)
     assert code_of(draws.seeded_random, SEED, "integer", low=too_low, high=0) == "bound-too-large"
 
 
 def test_a_secure_integer_at_the_bound_limit():
-    (value,) = draws.secure_random("integer", low=-(2**1024), high=2**1024)["values"]
+    (value,) = draws.secure_random("integer", low=str(-(2**1024)), high=str(2**1024))["values"]
     assert -(2**1024) <= int(value) <= 2**1024
 
 
@@ -245,10 +253,10 @@ def test_a_secure_integer_at_the_bound_limit():
 
 def test_offsets_in_a_huge_deck_travel_as_strings():
     offset = str(2**53 + 1)
-    result = draws.deal(SEED, low=1, high=2**60, offset=offset, count=2)
+    result = draws.deal(SEED, low=1, high=str(2**60), offset=offset, count=2)
     assert result["offset"] == offset
     assert result["next_offset"] == str(2**53 + 3)
-    following = draws.deal(SEED, low=1, high=2**60, offset=result["next_offset"])
+    following = draws.deal(SEED, low=1, high=str(2**60), offset=result["next_offset"])
     assert following["offset"] == str(2**53 + 3)
 
 
@@ -261,6 +269,12 @@ def test_a_string_offset_gives_the_same_stream():
     as_number = draws.seeded_random(SEED, "integer", low=1, high=6, offset=3, count=3)
     as_string = draws.seeded_random(SEED, "integer", low=1, high=6, offset="3", count=3)
     assert as_string == as_number
+
+
+def test_an_offset_beyond_two_to_the_53_must_be_a_string():
+    assert code_of(draws.seeded_random, SEED, "float", offset=2**53) == "integer-unsafe"
+    safe = draws.seeded_random(SEED, "float", offset=2**53 - 1)
+    assert safe["next_offset"] == str(2**53)
 
 
 @pytest.mark.parametrize(("offset", "code"), [("-1", "negative"), ("x", "not-an-integer")])

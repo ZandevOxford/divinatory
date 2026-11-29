@@ -123,6 +123,27 @@ def test_large_integers_go_in_and_out_as_strings(server):
     assert result["values"] == ["2717110248091310584", "8055982433325668191"]
 
 
+def test_integer_arguments_are_published_as_digit_strings(server):
+    """A client told an integer is allowed may round a long digit string to a number."""
+    for name in ("random", "deal"):
+        properties = list_tools(server)[name].input_schema["properties"]
+        assert properties["offset"]["type"] == "string", name
+        assert properties["offset"]["default"] == "0", name
+        for bound in ("low", "high"):
+            assert "integer" not in str(properties[bound]), (name, bound)
+
+
+def test_small_integers_are_still_accepted(server):
+    assert call(server, "random", seed=SEED, kind="integer", low=1, high=6, offset=3) == call(
+        server, "random", seed=SEED, kind="integer", low="1", high="6", offset="3"
+    )
+
+
+def test_an_unsafe_integer_is_refused(server):
+    message = call_expecting_error(server, "random", seed=SEED, kind="float", offset=2**53)
+    assert "string of decimal digits" in message
+
+
 def test_an_error_is_a_sentence(server):
     message = call_expecting_error(server, "deal", seed=SEED, offset=8, count=4, low=1, high=10)
     assert "take a new seed" in message

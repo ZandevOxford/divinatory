@@ -18,7 +18,9 @@ caller who sent one meant something by it, and silently dropping it would
 answer a different question from the one asked.
 
 Integers in JSON lose precision above 2**53 in some clients, so a bound or an
-offset may be given as a string of decimal digits, and when a range reaches
+offset may be given as a string of decimal digits, and one given as a JSON
+integer beyond 2**53 - 1 is refused: it may already have been rounded on the
+way, and nothing here could tell. When a range reaches
 beyond that a result gives *every* value in it as a string, along with a
 deck's size, remaining count and offsets: the type of a result depends on the
 request, never on the luck of the draw. Bounds are limited to
@@ -199,7 +201,11 @@ def _bound(name: str, value: int | str | None, kind: Kind) -> int:
 
 def _offset(value: int | str) -> int:
     """An offset, which the engine checks once it is an integer."""
-    return _integer("offset", value) if isinstance(value, str) else value  # type: ignore[return-value]
+    if isinstance(value, str):
+        return _integer("offset", value)
+    if isinstance(value, int) and not isinstance(value, bool):
+        _refuse_unsafe("offset", value)
+    return value
 
 
 def _integer(name: str, value: object) -> int:
@@ -213,7 +219,14 @@ def _integer(name: str, value: object) -> int:
         raise DivinationError("not-an-integer", name=name, value=value)
     if not isinstance(value, int) or isinstance(value, bool):
         raise DivinationError("not-an-integer", name=name, value=value)
+    _refuse_unsafe(name, value)
     return value
+
+
+def _refuse_unsafe(name: str, value: int) -> None:
+    """Refuse a JSON integer that a client may have rounded before sending it."""
+    if abs(value) > SAFE_INTEGER:
+        raise DivinationError("integer-unsafe", name=name, value=value)
 
 
 def _integer_encoder(*bounds: int) -> Callable[[int], int | str]:

@@ -12,7 +12,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.server.mcpserver.utilities.func_metadata import ArgModelBase
 from mcp.types import ToolAnnotations
-from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, WithJsonSchema
 
 from . import __version__, draws, messages
 from .draws import MAX_COUNT, Kind, StreamKind
@@ -75,12 +75,19 @@ Seed = Annotated[
 ]
 # Strict, so that JSON true is refused rather than read as 1: a boolean where a
 # number belongs is the caller's mistake, and the engine refuses one too.
+#
+# Published as strings although small JSON integers are accepted. A client that
+# sees an integer allowed may turn a digit string into a JSON number before
+# sending it, rounding anything beyond 2^53; Claude Code does. Told the value
+# is a string, it sends the digits as given.
+_DIGITS = {"type": "string", "pattern": "^-?[0-9]+$"}
 Offset = Annotated[
     StrictInt | str,
+    WithJsonSchema(_DIGITS),
     Field(
         description=(
-            "Position in the stream to start at, from 0; pass the last next_offset. "
-            "A string of decimal digits is accepted, for offsets beyond 2^53"
+            'Position in the stream to start at, from 0, as decimal digits such as "0"; '
+            "pass the last next_offset back as given"
         )
     ),
 ]
@@ -90,10 +97,11 @@ Count = Annotated[
 ]
 Bound = Annotated[
     StrictInt | str | None,
+    WithJsonSchema({"anyOf": [_DIGITS, {"type": "null"}]}),
     Field(
         description=(
-            "Integer bound, included in the range. A string of decimal digits is "
-            "accepted for integers beyond 2^53, and such ranges give string values"
+            'Integer bound, included in the range, as decimal digits such as "6". '
+            "Ranges beyond 2^53 give their values as strings"
         )
     ),
 ]
@@ -202,7 +210,7 @@ def build_server() -> MCPServer:
     def random_(
         seed: Seed,
         kind: Annotated[StreamKind, _kind(draws.STREAM_KINDS)],
-        offset: Offset = 0,
+        offset: Offset = "0",
         count: Count = 1,
         low: Bound = None,
         high: Bound = None,
@@ -234,7 +242,7 @@ def build_server() -> MCPServer:
     @_reported
     def deal(
         seed: Seed,
-        offset: Offset = 0,
+        offset: Offset = "0",
         count: Count = 1,
         items: Items = None,
         low: Bound = None,

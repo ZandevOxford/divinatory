@@ -33,6 +33,10 @@ MESSAGES: dict[str, str] = {
     ),
     "seed-not-a-string": "a seed must be a string, not {kind}",
     "not-an-integer": "{name} must be an integer, not {value!r}",
+    "integer-unsafe": (
+        "{name} is {value}, beyond 2^53, where a JSON number may already have been "
+        "rounded on the way: give it as a string of decimal digits"
+    ),
     "negative": "{name} must not be negative, but is {value}",
     "not-positive": "{name} must be at least 1, but is {value}",
     "range-empty": "the range from {low} to {high} is empty: low must not exceed high",
