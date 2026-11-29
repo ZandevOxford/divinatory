@@ -1,4 +1,4 @@
-"""Render the ``mcp-divination`` ArgumentParser as Markdown.
+"""Render the ``divinatory`` ArgumentParser as Markdown.
 
 The parser is the source of truth for command names, usage, descriptions and
 argument help. This deliberately uses argparse's formatter for each argument
@@ -18,9 +18,9 @@ import sys
 import textwrap
 from pathlib import Path
 
-from mcp_divination.cli import build_parser
+from divinatory.cli import build_parser
 
-DEFAULT_TITLE = "The mcp-divination command line"
+DEFAULT_TITLE = "The divinatory command line"
 
 
 def _paragraph(text: str) -> str:
@@ -132,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
         "--parser",
         dest="factory",
         metavar="MODULE:FUNCTION",
-        help="a function returning the parser to render (default: mcp-divination's own)",
+        help="a function returning the parser to render (default: divinatory's own)",
     )
     parser.add_argument("--title", default=DEFAULT_TITLE, help="the document's heading")
     args = parser.parse_args(argv)

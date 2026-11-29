@@ -1,4 +1,4 @@
-mcp_divination.messages
-=======================
+divinatory.messages
+===================
 
-.. automodule:: mcp_divination.messages
+.. automodule:: divinatory.messages

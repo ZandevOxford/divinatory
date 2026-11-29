@@ -3,8 +3,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "mcp-divination"
-# One source for the version: `src/mcp_divination/__init__.py`, which the
+name = "divinatory"
+# One source for the version: `src/divinatory/__init__.py`, which the
 # server reads. A second copy here would be a string nothing checks.
 dynamic = ["version"]
 authors = [
@@ -24,11 +24,11 @@ license-files = ["LICENSE"]
 dependencies = ["mcp>=2.1", "pydantic>=2", "tomlkit>=0.13"]
 
 [project.urls]
-Homepage = "https://github.com/ZandevOxford/mcp_divination"
-Issues = "https://github.com/ZandevOxford/mcp_divination/issues"
+Homepage = "https://github.com/ZandevOxford/divinatory"
+Issues = "https://github.com/ZandevOxford/divinatory/issues"
 
 [project.optional-dependencies]
-# For working on mcp-divination itself. build and hatchling let the suite build
+# For working on divinatory itself. build and hatchling let the suite build
 # the sdist and the wheel; twine is for releases, which run `twine check`
 # before uploading.
 dev = [
@@ -45,11 +45,11 @@ dev = [
 docs = ["sphinx>=8", "furo", "sphinx-markdown-builder>=0.6.11"]
 
 [project.scripts]
-mcp-divination = "mcp_divination.cli:main"
-mcp-divination-server = "mcp_divination.server:main"
+divinatory = "divinatory.cli:main"
+divinatory-server = "divinatory.server:main"
 
 [tool.hatch.version]
-path = "src/mcp_divination/__init__.py"
+path = "src/divinatory/__init__.py"
 
 [tool.hatch.build.targets.sdist]
 # Hatchling's default metadata version moves, and PyPI rejected 2.5. 2.4 carries
@@ -62,7 +62,7 @@ skip-excluded-dirs = true
 
 [tool.hatch.build.targets.wheel]
 core-metadata-version = "2.4"
-packages = ["src/mcp_divination"]
+packages = ["src/divinatory"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

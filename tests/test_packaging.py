@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import mcp_divination
+import divinatory
 from conftest import SRC, TEST_INSTALLED
-from mcp_divination.server import build_server
+from divinatory.server import build_server
 
 
 def test_the_checkout_is_what_is_under_test():
-    location = Path(mcp_divination.__file__).resolve()
+    location = Path(divinatory.__file__).resolve()
     assert location.is_relative_to(SRC) != TEST_INSTALLED
 
 

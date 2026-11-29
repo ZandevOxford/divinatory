@@ -1,7 +1,7 @@
 """Register the MCP server with a project's coding harnesses, and take it out again.
 
 An MCP client launches the server as a subprocess, so it needs an absolute path
-to an entry point inside whichever environment mcp-divination is installed in.
+to an entry point inside whichever environment divinatory is installed in.
 That path is only reliably known from inside the environment, which is why
 writing the configuration is a command rather than something done by hand.
 
@@ -45,7 +45,7 @@ out; that is an edit to the file.
 
 ``uninit`` deletes the whole entry, so anything on it that no ``init`` could
 have produced - an extra field or argument, a key Codex wrote into its table -
-is reported as a :class:`~mcp_divination.errors.Refusal`, every one of them at
+is reported as a :class:`~divinatory.errors.Refusal`, every one of them at
 once, and nothing at all is written until ``--force`` says to go ahead. A file
 that cannot be read refuses in a way ``--force`` cannot reach. Files and
 containers left empty stay where they are.
@@ -68,11 +68,11 @@ import tomlkit.exceptions
 from .errors import DivinationError, Refusal
 
 #: The name the server is registered under in every harness.
-SERVER_NAME = "divination"
+SERVER_NAME = "divinatory"
 
 #: The console script that starts the server, and the module fallback for it.
-SCRIPT_NAME = "mcp-divination-server"
-MODULE_NAME = "mcp_divination"
+SCRIPT_NAME = "divinatory-server"
+MODULE_NAME = "divinatory"
 
 #: The key holding the servers in both JSON files.
 SERVERS_FIELD = "mcpServers"
@@ -84,7 +84,7 @@ CURSOR_CONFIG_NAME = Path(".cursor") / "mcp.json"
 CURSOR_SERVER_TYPE = "stdio"
 
 #: What marks the Codex entry as ours, minus the version.
-MARKER = "mcp-divination-managed:mcp-server"
+MARKER = "divinatory-managed:mcp-server"
 
 #: The complete marker written as the first server argument.
 SERVER_MARKER = f"{MARKER}:v1"
@@ -165,7 +165,7 @@ def launch_command(executable: str | os.PathLike[str] | None = None) -> list[str
 
     The console script beside the interpreter where there is one, since it
     names the environment unambiguously; otherwise ``<python> -m
-    mcp_divination``, which cannot be missing.
+    divinatory``, which cannot be missing.
     """
     python = Path(executable or sys.executable)
     for candidate in (python.parent / SCRIPT_NAME, python.parent / f"{SCRIPT_NAME}.exe"):
@@ -197,7 +197,7 @@ def _is_string_list(value: Any) -> bool:
 def _added_args(args: list[str]) -> list[str]:
     """The arguments somebody added: ``args`` less the launch and the marker.
 
-    The launch part is the module fallback's ``-m mcp_divination``, which a
+    The launch part is the module fallback's ``-m divinatory``, which a
     later run may replace with the console script and must not inherit.
     """
     rest = [arg for arg in args if not is_server_marker(arg)]
@@ -499,7 +499,7 @@ def plan_init(
 ) -> Plan:
     """Work out everything setting a project up would write.
 
-    Raises :class:`~mcp_divination.errors.DivinationError` for a file that
+    Raises :class:`~divinatory.errors.DivinationError` for a file that
     cannot be read, before anything is written.
     """
     project = _project(project_dir)

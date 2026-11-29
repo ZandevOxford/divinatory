@@ -1,6 +1,6 @@
-"""Sphinx configuration for the mcp-divination API documentation.
+"""Sphinx configuration for the divinatory API documentation.
 
-The docstrings in ``src/mcp_divination`` are already written as
+The docstrings in ``src/divinatory`` are already written as
 reStructuredText, with ``:func:`` and ``:mod:`` roles and ``#:`` comments on
 module constants, so autodoc renders them without a translation layer.
 
@@ -19,9 +19,9 @@ from pathlib import Path
 # but keep a working build in a bare checkout too.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from mcp_divination import __version__  # noqa: E402
+from divinatory import __version__  # noqa: E402
 
-project = "mcp-divination"
+project = "divinatory"
 author = "John Reynolds"
 copyright = "2026, John Reynolds"
 version = __version__
@@ -65,7 +65,7 @@ nitpicky = False
 exclude_patterns = ["_build"]
 
 html_theme = "furo"
-html_title = f"mcp-divination {version}"
+html_title = f"divinatory {version}"
 
 
 # ---------------------------------------------------------------------------
@@ -81,8 +81,8 @@ html_title = f"mcp-divination {version}"
 # this setting at all would otherwise drop.
 smartquotes_excludes = {"languages": ["ja"], "builders": ["man", "text", "markdown"]}
 
-# The pages link to `#module-mcp_divination.engine` and
-# `#mcp_divination.engine.secure_seed`, Sphinx's own target names, but GitHub
+# The pages link to `#module-divinatory.engine` and
+# `#divinatory.engine.secure_seed`, Sphinx's own target names, but GitHub
 # makes a heading's anchor from its text, so none of those would resolve. These
 # put an explicit `<a id="...">` before each section and each signature, which
 # GitHub keeps.

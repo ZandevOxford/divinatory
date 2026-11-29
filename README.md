@@ -1,4 +1,4 @@
-# mcp-divination
+# divinatory
 
 An MCP server providing AI agents with an entropy source modelled on
 traditional divination.
@@ -7,17 +7,17 @@ traditional divination.
 
 Set up a 3.12 or later Python environment, then:
 
-`pip install mcp-divination`
+`pip install divinatory`
 
 Then, from the root of a project:
 
-`mcp-divination init`
+`divinatory init`
 
 That registers the server with Claude Code and GitHub Copilot CLI
 (`.mcp.json`), Codex (`.codex/config.toml`) and Cursor (`.cursor/mcp.json`),
 using an absolute path into the environment it was installed in. Only the
 server's own entry is written. Re-run it after moving or rebuilding the
-environment; `--dry-run` shows what would change. `mcp-divination uninit`
+environment; `--dry-run` shows what would change. `divinatory uninit`
 takes the entries out again.
 
 ## Tools
@@ -35,7 +35,7 @@ takes the entries out again.
 
 * **[The MCP tools](docs/tools.md)**: every tool's parameters, defaults and
   results, and the instructions the server gives a client.
-* **[The command line](docs/cli.md)**: `mcp-divination init` and `uninit`.
+* **[The command line](docs/cli.md)**: `divinatory init` and `uninit`.
 * **[The API reference](docs/reference.md)**: the Python package, module by
   module.
 
@@ -52,7 +52,7 @@ make -C docs documents
 
 ```sh
 conda env create -f environment.yml
-conda activate mcp-divination
+conda activate divinatory
 pip install -e ".[dev]"
 pytest
 ruff check . && ruff format --check .

@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from mcp_divination.cli import build_parser
+from divinatory.cli import build_parser
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
@@ -21,7 +21,7 @@ def test_the_cli_document_is_not_stale():
 def test_usage_has_a_heading_instead_of_argparses_label():
     rendered = render_cli.render(build_parser())
 
-    assert "## Usage\n\n```text\nmcp-divination " in rendered
-    assert "### Usage\n\n```text\nmcp-divination init " in rendered
-    assert "### Usage\n\n```text\nmcp-divination uninit " in rendered
+    assert "## Usage\n\n```text\ndivinatory " in rendered
+    assert "### Usage\n\n```text\ndivinatory init " in rendered
+    assert "### Usage\n\n```text\ndivinatory uninit " in rendered
     assert "usage: " not in rendered

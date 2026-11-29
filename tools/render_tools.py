@@ -16,7 +16,7 @@ from typing import Any
 import anyio
 from mcp.types import Tool
 
-from mcp_divination.server import INSTRUCTIONS, build_server
+from divinatory.server import INSTRUCTIONS, build_server
 
 
 def _json(value: Any) -> str:

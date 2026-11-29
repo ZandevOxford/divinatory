@@ -1,6 +1,6 @@
 """The requests the tools answer, checked and drawn, with JSON-ready results.
 
-Between the MCP server and :mod:`mcp_divination.engine`, with no MCP in it, so
+Between the MCP server and :mod:`divinatory.engine`, with no MCP in it, so
 that what a tool does can be tested without a server. The server's job is only
 to declare the arguments and render a :class:`DivinationError` as a sentence.
 

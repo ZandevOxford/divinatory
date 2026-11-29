@@ -22,14 +22,14 @@ MESSAGES: dict[str, str] = {
         "the {server!r} server in {path} is not a table, so it was left alone"
     ),
     "entry-unknown-field": (
-        "the server entry in {path} has a field {field!r} that mcp-divination did not write"
+        "the server entry in {path} has a field {field!r} that divinatory did not write"
     ),
     "entry-unknown-argument": (
-        "the server entry in {path} has an argument {argument!r} that mcp-divination did not write"
+        "the server entry in {path} has an argument {argument!r} that divinatory did not write"
     ),
     "entry-args-unreadable": "the server entry in {path} has 'args' that is not a list of strings",
     "codex-table-extra-key": (
-        "the {server!r} table in {path} holds {key!r}, which mcp-divination did not write"
+        "the {server!r} table in {path} holds {key!r}, which divinatory did not write"
     ),
     "seed-not-a-string": "a seed must be a string, not {kind}",
     "not-an-integer": "{name} must be an integer, not {value!r}",

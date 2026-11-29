@@ -6,7 +6,7 @@ command line prints it as a line rather than a traceback. Anything else
 reaching the top is a bug, and a traceback is the right output for one.
 
 An error carries a ``code`` and the ``details`` its message needs, never prose:
-the wording lives in :mod:`mcp_divination.messages`, so one table renders both
+the wording lives in :mod:`divinatory.messages`, so one table renders both
 an error and a refusal recorded from one.
 
 A :class:`Refusal` is the same facts recorded instead of raised, for a command

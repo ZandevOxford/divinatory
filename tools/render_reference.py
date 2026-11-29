@@ -31,7 +31,7 @@ SECTION = "reference"
 SOURCE_SUBDIR = "api"
 
 #: A relative link to a sibling module page, as the promoted landing page holds
-#: it: `](engine.md)` or `](draws.md#module-mcp_divination.draws)`. Anchored on
+#: it: `](engine.md)` or `](draws.md#module-divinatory.draws)`. Anchored on
 #: `](` so it cannot match prose, and excluding a scheme so the absolute links
 #: to docs.python.org are left alone.
 SIBLING_LINK = re.compile(r"\]\((?!\w+:)([a-z_]+)\.md")

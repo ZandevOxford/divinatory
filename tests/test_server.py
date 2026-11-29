@@ -12,8 +12,8 @@ from mcp.client.session import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 from mcp.server.mcpserver.exceptions import ToolError
 
-from mcp_divination import draws
-from mcp_divination.server import build_server
+from divinatory import draws
+from divinatory.server import build_server
 
 SEED = "d1v1nat10n"
 
@@ -159,13 +159,13 @@ def test_the_count_limit_is_in_the_schema(server):
 def test_the_server_over_stdio():
     """End to end: the server as a process, spoken to by the SDK's own client."""
     environment = dict(os.environ)
-    if not os.environ.get("MCP_DIVINATION_TEST_INSTALLED"):
+    if not os.environ.get("DIVINATORY_TEST_INSTALLED"):
         source = os.path.join(os.path.dirname(os.path.dirname(__file__)), "src")
         environment["PYTHONPATH"] = os.pathsep.join(
             [source, *filter(None, [environment.get("PYTHONPATH")])]
         )
     parameters = StdioServerParameters(
-        command=sys.executable, args=["-m", "mcp_divination"], env=environment
+        command=sys.executable, args=["-m", "divinatory"], env=environment
     )
 
     async def drive():

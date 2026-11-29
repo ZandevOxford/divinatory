@@ -1,4 +1,4 @@
-"""Run the MCP server with ``python -m mcp_divination``."""
+"""Run the MCP server with ``python -m divinatory``."""
 
 from .server import main
 

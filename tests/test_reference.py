@@ -29,7 +29,7 @@ import render_reference  # noqa: E402
 SECTION = render_reference.SECTION
 MODULES = sorted(
     path.stem
-    for path in (REPO / "src" / "mcp_divination").glob("*.py")
+    for path in (REPO / "src" / "divinatory").glob("*.py")
     if not path.stem.startswith("_")
 )
 
@@ -74,7 +74,7 @@ def test_every_link_and_anchor_resolves():
     """Page links resolve, and so does every anchor, as GitHub reads one.
 
     GitHub derives a heading's anchor from its text, never Sphinx's target
-    name, so a link to ``#mcp_divination.engine.secure_seed`` works only
+    name, so a link to ``#divinatory.engine.secure_seed`` works only
     because the builder writes an explicit ``<a id>``. Absolute links are left
     alone.
     """

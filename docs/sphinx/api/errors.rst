@@ -1,4 +1,4 @@
-mcp_divination.errors
-=====================
+divinatory.errors
+=================
 
-.. automodule:: mcp_divination.errors
+.. automodule:: divinatory.errors

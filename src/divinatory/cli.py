@@ -1,7 +1,7 @@
-"""The ``mcp-divination`` command line: setting a project up for the server.
+"""The ``divinatory`` command line: setting a project up for the server.
 
 Argument shaping and printing only; everything it does is in
-:mod:`mcp_divination.install`.
+:mod:`divinatory.install`.
 """
 
 from __future__ import annotations
@@ -26,9 +26,9 @@ _STILL = {
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="mcp-divination", description="Set a project up to use the mcp-divination server."
+        prog="divinatory", description="Set a project up to use the divinatory server."
     )
-    parser.add_argument("--version", action="version", version=f"mcp-divination {__version__}")
+    parser.add_argument("--version", action="version", version=f"divinatory {__version__}")
     subcommands = parser.add_subparsers(dest="command", required=True)
 
     init = subcommands.add_parser(
@@ -90,14 +90,14 @@ def _report(plan: install.Plan, out: TextIO, *, dry_run: bool) -> None:
 def _report_refusals(refusals: Sequence[Refusal], *, forced: bool) -> None:
     standing = [r for r in refusals if not (forced and r.overridable)]
     for refusal in standing:
-        print(f"mcp-divination: {messages.render(refusal)}", file=sys.stderr)
+        print(f"divinatory: {messages.render(refusal)}", file=sys.stderr)
     if not standing:
         return
     if all(r.overridable for r in standing):
-        print("mcp-divination: nothing written. --force removes these anyway.", file=sys.stderr)
+        print("divinatory: nothing written. --force removes these anyway.", file=sys.stderr)
     else:
         print(
-            "mcp-divination: nothing written. --force cannot reach a file that cannot be "
+            "divinatory: nothing written. --force cannot reach a file that cannot be "
             "read, so repair or remove that one first.",
             file=sys.stderr,
         )
@@ -107,7 +107,7 @@ def _init_command(args: argparse.Namespace, out: TextIO) -> int:
     plan = install.init(_project(args), dry_run=args.dry_run)
     _report(plan, out, dry_run=args.dry_run)
     if args.dry_run and plan.writes:
-        print("mcp-divination: dry run, nothing changed", file=sys.stderr)
+        print("divinatory: dry run, nothing changed", file=sys.stderr)
     return 0
 
 
@@ -118,7 +118,7 @@ def _uninit_command(args: argparse.Namespace, out: TextIO) -> int:
         _report_refusals(plan.refusals, forced=plan.forced)
         return 1
     if args.dry_run and plan.writes:
-        print("mcp-divination: dry run, nothing changed", file=sys.stderr)
+        print("divinatory: dry run, nothing changed", file=sys.stderr)
     return 0
 
 
@@ -127,7 +127,7 @@ def main(argv: Sequence[str] | None = None, out: TextIO | None = None) -> int:
     try:
         return args.handler(args, out or sys.stdout)
     except DivinationError as exc:
-        print(f"mcp-divination: {messages.render(exc)}", file=sys.stderr)
+        print(f"divinatory: {messages.render(exc)}", file=sys.stderr)
         return 1
 
 

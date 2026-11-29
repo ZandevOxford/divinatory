@@ -1,4 +1,4 @@
-name: mcp-divination
+name: divinatory
 channels:
   - conda-forge
 dependencies:

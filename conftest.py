@@ -1,9 +1,9 @@
-"""Decide which copy of ``mcp_divination`` the suite tests, before anything imports it.
+"""Decide which copy of ``divinatory`` the suite tests, before anything imports it.
 
 By default the suite tests **this checkout**: ``src`` goes to the front of the
 path, ahead of any installed copy, so a run in an environment holding a
 released build cannot report that build's result as the checkout's. Set
-``MCP_DIVINATION_TEST_INSTALLED=1`` to test the installed copy instead, which
+``DIVINATORY_TEST_INSTALLED=1`` to test the installed copy instead, which
 is worth doing against a release candidate.
 
 This has to be at the repository root: pytest loads a ``conftest.py`` from the
@@ -20,7 +20,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent / "src"
 
-TEST_INSTALLED = bool(os.environ.get("MCP_DIVINATION_TEST_INSTALLED"))
+TEST_INSTALLED = bool(os.environ.get("DIVINATORY_TEST_INSTALLED"))
 
 if not TEST_INSTALLED:
     sys.path.insert(0, str(SRC))

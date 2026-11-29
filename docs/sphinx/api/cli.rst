@@ -1,4 +1,4 @@
-mcp_divination.cli
-==================
+divinatory.cli
+==============
 
-.. automodule:: mcp_divination.cli
+.. automodule:: divinatory.cli

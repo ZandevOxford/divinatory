@@ -1,4 +1,4 @@
-"""Expose mcp-divination's tools through an MCP server over stdio."""
+"""Expose divinatory's tools through an MCP server over stdio."""
 
 from __future__ import annotations
 
@@ -160,7 +160,7 @@ class DealResult(SeededResult):
 
 def build_server() -> MCPServer:
     """Build the server with its tools registered, ready to run."""
-    server = MCPServer(name="mcp-divination", version=__version__, instructions=INSTRUCTIONS)
+    server = MCPServer(name="divinatory", version=__version__, instructions=INSTRUCTIONS)
 
     @server.tool(
         annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=False),
@@ -258,11 +258,11 @@ def build_server() -> MCPServer:
 def main(argv: Sequence[str] | None = None) -> int:
     """Parse the command line and serve over stdio until the client disconnects.
 
-    The marker ``mcp-divination init`` writes into Codex's entry, so a later run
+    The marker ``divinatory init`` writes into Codex's entry, so a later run
     can recognise it, is dropped before parsing.
     """
     argv = [arg for arg in (sys.argv[1:] if argv is None else argv) if not is_server_marker(arg)]
-    parser = argparse.ArgumentParser(prog="mcp-divination-server", description=__doc__)
+    parser = argparse.ArgumentParser(prog="divinatory-server", description=__doc__)
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.parse_args(argv)
     build_server().run("stdio")

@@ -1,4 +1,4 @@
-mcp_divination.draws
-====================
+divinatory.draws
+================
 
-.. automodule:: mcp_divination.draws
+.. automodule:: divinatory.draws

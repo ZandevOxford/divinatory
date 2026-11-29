@@ -8,12 +8,12 @@ from pathlib import Path
 import pytest
 import tomlkit
 
-from mcp_divination import install
-from mcp_divination.cli import main as cli_main
-from mcp_divination.errors import DivinationError
-from mcp_divination.server import main as server_main
+from divinatory import install
+from divinatory.cli import main as cli_main
+from divinatory.errors import DivinationError
+from divinatory.server import main as server_main
 
-COMMAND = ["/env/bin/mcp-divination-server"]
+COMMAND = ["/env/bin/divinatory-server"]
 
 
 def _json(path: Path) -> dict:
@@ -33,13 +33,13 @@ def test_init_writes_every_harness(tmp_path):
     assert _actions(plan) == ["created", "created", "created"]
 
     entry = {"command": COMMAND[0], "args": []}
-    assert _json(tmp_path / ".mcp.json") == {"mcpServers": {"divination": entry}}
+    assert _json(tmp_path / ".mcp.json") == {"mcpServers": {"divinatory": entry}}
     assert _json(tmp_path / ".cursor/mcp.json") == {
-        "mcpServers": {"divination": {"type": "stdio", **entry}}
+        "mcpServers": {"divinatory": {"type": "stdio", **entry}}
     }
     codex = tomlkit.parse((tmp_path / ".codex/config.toml").read_text()).unwrap()
     assert codex == {
-        "mcp_servers": {"divination": {"command": COMMAND[0], "args": [install.SERVER_MARKER]}}
+        "mcp_servers": {"divinatory": {"command": COMMAND[0], "args": [install.SERVER_MARKER]}}
     }
 
 
@@ -65,7 +65,7 @@ def test_init_keeps_everything_else(tmp_path):
                 "other": 1,
                 "mcpServers": {
                     "outrage": {"command": "x"},
-                    "divination": {"command": "/old", "args": ["--extra"], "env": {"A": "1"}},
+                    "divinatory": {"command": "/old", "args": ["--extra"], "env": {"A": "1"}},
                 },
             },
             indent=4,
@@ -85,7 +85,7 @@ def test_init_keeps_everything_else(tmp_path):
     claude = json.loads(text)
     assert claude["other"] == 1
     assert claude["mcpServers"]["outrage"] == {"command": "x"}
-    assert claude["mcpServers"]["divination"] == {
+    assert claude["mcpServers"]["divinatory"] == {
         "command": COMMAND[0],
         "args": ["--extra"],
         "env": {"A": "1"},
@@ -100,9 +100,9 @@ def test_init_keeps_everything_else(tmp_path):
 
 
 def test_the_module_fallback_is_replaced_not_inherited(tmp_path):
-    install.init(tmp_path, command=["/py", "-m", "mcp_divination"])
+    install.init(tmp_path, command=["/py", "-m", "divinatory"])
     _init(tmp_path)
-    assert _json(tmp_path / ".mcp.json")["mcpServers"]["divination"]["args"] == []
+    assert _json(tmp_path / ".mcp.json")["mcpServers"]["divinatory"]["args"] == []
 
 
 def test_an_unreadable_file_stops_init_before_anything_is_written(tmp_path):
@@ -134,11 +134,11 @@ def test_uninit_on_a_bare_project_is_a_no_op(tmp_path):
 def test_uninit_refuses_what_it_did_not_write_and_writes_nothing(tmp_path):
     _init(tmp_path)
     claude = _json(tmp_path / ".mcp.json")
-    claude["mcpServers"]["divination"]["env"] = {"A": "1"}
+    claude["mcpServers"]["divinatory"]["env"] = {"A": "1"}
     (tmp_path / ".mcp.json").write_text(json.dumps(claude))
     codex = tmp_path / ".codex/config.toml"
     codex.write_text(
-        codex.read_text() + '\n[mcp_servers.divination.tools.x]\napproval_mode = "a"\n'
+        codex.read_text() + '\n[mcp_servers.divinatory.tools.x]\napproval_mode = "a"\n'
     )
     before = {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
 
@@ -156,13 +156,13 @@ def test_force_does_not_reach_an_unreadable_file(tmp_path):
     (tmp_path / ".cursor/mcp.json").write_text("{nope")
     plan = install.uninit(tmp_path, force=True)
     assert [r.code for r in plan.blocking] == ["config-not-json"]
-    assert "divination" in _json(tmp_path / ".mcp.json")["mcpServers"]
+    assert "divinatory" in _json(tmp_path / ".mcp.json")["mcpServers"]
 
 
 def test_the_command_line_reports_and_refuses(tmp_path, capsys):
     assert cli_main(["init", "--project-dir", str(tmp_path)]) == 0
     assert "created" in capsys.readouterr().out
-    (tmp_path / ".mcp.json").write_text('{"mcpServers": {"divination": {"command": "c", "x": 1}}}')
+    (tmp_path / ".mcp.json").write_text('{"mcpServers": {"divinatory": {"command": "c", "x": 1}}}')
     assert cli_main(["uninit", "--project-dir", str(tmp_path)]) == 1
     err = capsys.readouterr().err
     assert "'x'" in err and "--force" in err
@@ -176,7 +176,7 @@ def test_the_launch_command_names_this_environment():
 def test_the_server_ignores_its_marker(monkeypatch):
     ran = []
     monkeypatch.setattr(
-        "mcp_divination.server.build_server",
+        "divinatory.server.build_server",
         lambda: type("S", (), {"run": lambda self, transport: ran.append(transport)})(),
     )
     assert server_main([install.SERVER_MARKER]) == 0

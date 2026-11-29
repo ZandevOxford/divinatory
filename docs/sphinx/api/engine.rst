@@ -1,4 +1,4 @@
-mcp_divination.engine
-=====================
+divinatory.engine
+=================
 
-.. automodule:: mcp_divination.engine
+.. automodule:: divinatory.engine

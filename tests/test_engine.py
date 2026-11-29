@@ -7,8 +7,8 @@ from collections import Counter
 
 import pytest
 
-from mcp_divination import engine
-from mcp_divination.engine import (
+from divinatory import engine
+from divinatory.engine import (
     KeyedPermutation,
     below,
     choice,
@@ -22,7 +22,7 @@ from mcp_divination.engine import (
     unit_float,
     weighted_index,
 )
-from mcp_divination.errors import DivinationError
+from divinatory.errors import DivinationError
 
 SEED = "d1v1nat10n"
 

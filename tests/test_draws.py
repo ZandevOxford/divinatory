@@ -7,8 +7,8 @@ from collections import Counter
 
 import pytest
 
-from mcp_divination import draws
-from mcp_divination.errors import DivinationError
+from divinatory import draws
+from divinatory.errors import DivinationError
 
 SEED = "d1v1nat10n"
 

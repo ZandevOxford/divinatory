@@ -1,12 +1,12 @@
-<a id="module-mcp_divination.draws"></a>
+<a id="module-divinatory.draws"></a>
 
-<a id="mcp-divination-draws"></a>
+<a id="divinatory-draws"></a>
 
-# mcp_divination.draws
+# divinatory.draws
 
 The requests the tools answer, checked and drawn, with JSON-ready results.
 
-Between the MCP server and [`mcp_divination.engine`](engine.md#module-mcp_divination.engine), with no MCP in it, so
+Between the MCP server and [`divinatory.engine`](engine.md#module-divinatory.engine), with no MCP in it, so
 that what a tool does can be tested without a server. The server's job is only
 to declare the arguments and render a `DivinationError` as a sentence.
 
@@ -30,53 +30,53 @@ way, and nothing here could tell. When a range reaches
 beyond that a result gives *every* value in it as a string, along with a
 deck's size, remaining count and offsets: the type of a result depends on the
 request, never on the luck of the draw. Bounds are limited to
-[`BOUND_LIMIT`](#mcp_divination.draws.BOUND_LIMIT), which keeps every value writable as a string.
+[`BOUND_LIMIT`](#divinatory.draws.BOUND_LIMIT), which keeps every value writable as a string.
 
-<a id="mcp_divination.draws.BOUND_LIMIT"></a>
+<a id="divinatory.draws.BOUND_LIMIT"></a>
 
-### mcp_divination.draws.BOUND_LIMIT *= 179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216*
+### divinatory.draws.BOUND_LIMIT *= 179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216*
 
 The largest magnitude of a bound. Far beyond any real use, and well inside
 the digits Python will convert to and from a string.
 
-<a id="mcp_divination.draws.MAX_COUNT"></a>
+<a id="divinatory.draws.MAX_COUNT"></a>
 
-### mcp_divination.draws.MAX_COUNT *= 1000*
+### divinatory.draws.MAX_COUNT *= 1000*
 
 The most values one call returns: a result lands in a context window.
 
-<a id="mcp_divination.draws.SAFE_INTEGER"></a>
+<a id="divinatory.draws.SAFE_INTEGER"></a>
 
-### mcp_divination.draws.SAFE_INTEGER *= 9007199254740991*
+### divinatory.draws.SAFE_INTEGER *= 9007199254740991*
 
 The largest integer every JSON client reads exactly.
 
-<a id="mcp_divination.draws.STREAM_KINDS"></a>
+<a id="divinatory.draws.STREAM_KINDS"></a>
 
-### mcp_divination.draws.STREAM_KINDS *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Literal](https://docs.python.org/3/library/typing.html#typing.Literal)['integer', 'float', 'choice', 'deal'], ...]* *= ('integer', 'float', 'choice')*
+### divinatory.draws.STREAM_KINDS *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Literal](https://docs.python.org/3/library/typing.html#typing.Literal)['integer', 'float', 'choice', 'deal'], ...]* *= ('integer', 'float', 'choice')*
 
 The kinds a random stream draws; a seeded deal is the `deal` tool instead.
 
-<a id="mcp_divination.draws.deal"></a>
+<a id="divinatory.draws.deal"></a>
 
-### mcp_divination.draws.deal(seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), \*, offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) = 0, count: [int](https://docs.python.org/3/builtins/functions.html#int) = 1, items: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, low: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, high: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
+### divinatory.draws.deal(seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), \*, offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) = 0, count: [int](https://docs.python.org/3/builtins/functions.html#int) = 1, items: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, low: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, high: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 Positions `offset` onwards of the deck shuffled by `seed`, without repeats.
 
-<a id="mcp_divination.draws.secure_random"></a>
+<a id="divinatory.draws.secure_random"></a>
 
-### mcp_divination.draws.secure_random(kind: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)['integer', 'float', 'choice', 'deal'], \*, count: [int](https://docs.python.org/3/builtins/functions.html#int) = 1, low: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, high: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, items: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, weights: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[int](https://docs.python.org/3/builtins/functions.html#int)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
+### divinatory.draws.secure_random(kind: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)['integer', 'float', 'choice', 'deal'], \*, count: [int](https://docs.python.org/3/builtins/functions.html#int) = 1, low: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, high: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, items: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, weights: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[int](https://docs.python.org/3/builtins/functions.html#int)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 `count` one-off values of `kind` from the secure source.
 
-<a id="mcp_divination.draws.secure_seed"></a>
+<a id="divinatory.draws.secure_seed"></a>
 
-### mcp_divination.draws.secure_seed() → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
+### divinatory.draws.secure_seed() → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 A new seed for the seeded tools.
 
-<a id="mcp_divination.draws.seeded_random"></a>
+<a id="divinatory.draws.seeded_random"></a>
 
-### mcp_divination.draws.seeded_random(seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), kind: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)['integer', 'float', 'choice', 'deal'], \*, offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) = 0, count: [int](https://docs.python.org/3/builtins/functions.html#int) = 1, low: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, high: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, items: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, weights: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[int](https://docs.python.org/3/builtins/functions.html#int)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
+### divinatory.draws.seeded_random(seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), kind: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)['integer', 'float', 'choice', 'deal'], \*, offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) = 0, count: [int](https://docs.python.org/3/builtins/functions.html#int) = 1, low: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, high: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, items: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, weights: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[int](https://docs.python.org/3/builtins/functions.html#int)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 Positions `offset` onwards of the random stream of `seed`, with replacement.

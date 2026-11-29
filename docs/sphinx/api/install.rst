@@ -1,4 +1,4 @@
-mcp_divination.install
-======================
+divinatory.install
+==================
 
-.. automodule:: mcp_divination.install
+.. automodule:: divinatory.install

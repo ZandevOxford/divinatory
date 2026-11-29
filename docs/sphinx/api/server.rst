@@ -1,4 +1,4 @@
-mcp_divination.server
-=====================
+divinatory.server
+=================
 
-.. automodule:: mcp_divination.server
+.. automodule:: divinatory.server

@@ -5,9 +5,9 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from mcp_divination.messages import MESSAGES
+from divinatory.messages import MESSAGES
 
-SRC = Path(__file__).resolve().parent.parent / "src" / "mcp_divination"
+SRC = Path(__file__).resolve().parent.parent / "src" / "divinatory"
 
 #: A code is the first argument of a DivinationError or Refusal.
 CODE = re.compile(r"(?:DivinationError|Refusal)\(\s*\"([a-z-]+)\"")
