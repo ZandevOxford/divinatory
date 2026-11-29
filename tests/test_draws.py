@@ -187,7 +187,7 @@ def test_a_negative_bound_string():
         ("integer", {"low": 1, "high": 2, "items": [1]}, "argument-not-for-kind"),
         ("float", {"low": 1}, "argument-not-for-kind"),
         ("float", {"weights": [1]}, "argument-not-for-kind"),
-        ("choice", {}, "argument-required"),
+        ("choice", {}, "items-missing"),
         ("choice", {"items": []}, "items-empty"),
         ("choice", {"items": [1], "low": 1}, "argument-not-for-kind"),
         ("choice", {"items": [1, 2], "weights": [1]}, "weights-mismatch"),

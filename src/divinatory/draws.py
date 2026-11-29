@@ -8,10 +8,17 @@ A request names a *kind* of draw and the arguments that kind takes:
 
 * ``integer``: ``low`` and ``high``, both included.
 * ``float``: nothing; a float in ``[0, 1)``.
-* ``choice``: ``items``, and optionally integer ``weights``, one per item.
-* ``deal``: a deck, either ``items`` or the integers ``low`` to ``high``, dealt
-  without repeats. Seeded deals are their own tool, so this kind is only for
-  the secure source.
+* ``choice``: ``items`` or a built-in ``deck``, and optionally integer
+  ``weights``, one per item.
+* ``deal``: a deck, either ``items``, the integers ``low`` to ``high`` or a
+  built-in ``deck``, dealt without repeats. Seeded deals are their own tool, so
+  this kind is only for the secure source.
+
+A built-in deck (:mod:`divinatory.decks`) gives each value as an object: the
+item's fields and any attributes drawn with it, such as a tarot card's
+orientation. In a seeded result an attribute comes from a stream of its own at
+the item's position, so it repeats with the seed, continues across calls like
+the items, and never changes which items are drawn.
 
 An argument that does not belong to the kind is refused rather than ignored: a
 caller who sent one meant something by it, and silently dropping it would
@@ -34,7 +41,7 @@ from collections.abc import Callable, Sequence
 from random import Random
 from typing import Any, Literal
 
-from . import engine
+from . import decks, engine
 from .errors import DivinationError
 
 Kind = Literal["integer", "float", "choice", "deal"]
@@ -60,8 +67,8 @@ _DECIMAL = re.compile(r"-?[0-9]+")
 _TAKES: dict[Kind, frozenset[str]] = {
     "integer": frozenset({"low", "high"}),
     "float": frozenset(),
-    "choice": frozenset({"items", "weights"}),
-    "deal": frozenset({"items", "low", "high"}),
+    "choice": frozenset({"items", "weights", "deck"}),
+    "deal": frozenset({"items", "low", "high", "deck"}),
 }
 
 
@@ -73,6 +80,14 @@ def secure_seed() -> dict[str, Any]:
     return {"seed": engine.secure_seed()}
 
 
+def list_decks(deck: str | None = None) -> dict[str, Any]:
+    """The built-in decks, or the one named by ``deck`` with all its items."""
+    if deck is None:
+        return {"decks": [chosen.summary() for chosen in decks.builtin().values()]}
+    chosen = decks.get(deck)
+    return {"decks": [{**chosen.summary(), "items": [dict(item) for item in chosen.items]}]}
+
+
 def secure_random(
     kind: Kind,
     *,
@@ -81,12 +96,22 @@ def secure_random(
     high: int | str | None = None,
     items: Sequence[Any] | None = None,
     weights: Sequence[int] | None = None,
+    deck: str | None = None,
 ) -> dict[str, Any]:
     """``count`` one-off values of ``kind`` from the secure source."""
     _check_kind(kind, SECURE_KINDS)
     _check_count(count)
-    arguments = {"low": low, "high": high, "items": items, "weights": weights}
+    arguments = {"low": low, "high": high, "items": items, "weights": weights, "deck": deck}
     _check_arguments(kind, arguments)
+    if deck is not None:
+        chosen = _builtin(deck, items, low, high)
+        rng = engine.secure_source()
+        if kind == "deal":
+            indices = engine.secure_deal(len(chosen), count)
+        else:
+            pick = _index_drawer(len(chosen), weights)
+            indices = [pick(rng) for _ in range(count)]
+        return {"values": [chosen.value(index, lambda _name: rng) for index in indices]}
     if kind == "deal":
         size, value_at = _deck(items, low, high)
         return {"values": [value_at(index) for index in engine.secure_deal(size, count)]}
@@ -105,15 +130,25 @@ def seeded_random(
     high: int | str | None = None,
     items: Sequence[Any] | None = None,
     weights: Sequence[int] | None = None,
+    deck: str | None = None,
 ) -> dict[str, Any]:
     """Positions ``offset`` onwards of the random stream of ``seed``, with replacement."""
     _check_kind(kind, STREAM_KINDS)
     _check_count(count)
-    arguments = {"low": low, "high": high, "items": items, "weights": weights}
+    arguments = {"low": low, "high": high, "items": items, "weights": weights, "deck": deck}
     _check_arguments(kind, arguments)
     offset = _offset(offset)
-    draw = _drawer(kind, low, high, items, weights)
-    values = engine.random_stream(seed, offset, count, draw)
+    if deck is not None:
+        chosen = _builtin(deck, items, low, high)
+        pick = _index_drawer(len(chosen), weights)
+        indices = engine.random_stream(seed, offset, count, pick)
+        values = [
+            chosen.value(index, _attributes(seed, engine.RANDOM, offset + n))
+            for n, index in enumerate(indices)
+        ]
+    else:
+        draw = _drawer(kind, low, high, items, weights)
+        values = engine.random_stream(seed, offset, count, draw)
     return _seeded_result(seed, offset, count, values, _integer_encoder(offset + count))
 
 
@@ -125,14 +160,25 @@ def deal(
     items: Sequence[Any] | None = None,
     low: int | str | None = None,
     high: int | str | None = None,
+    deck: str | None = None,
 ) -> dict[str, Any]:
     """Positions ``offset`` onwards of the deck shuffled by ``seed``, without repeats."""
     _check_count(count)
     offset = _offset(offset)
-    size, value_at = _deck(items, low, high)
-    indices = engine.deal(seed, size, offset, count)
+    if deck is not None:
+        chosen = _builtin(deck, items, low, high)
+        size = len(chosen)
+        indices = engine.deal(seed, size, offset, count)
+        values = [
+            chosen.value(index, _attributes(seed, engine.DECK, offset + n))
+            for n, index in enumerate(indices)
+        ]
+    else:
+        size, value_at = _deck(items, low, high)
+        indices = engine.deal(seed, size, offset, count)
+        values = [value_at(index) for index in indices]
     encode = _integer_encoder(size)
-    result = _seeded_result(seed, offset, count, [value_at(index) for index in indices], encode)
+    result = _seeded_result(seed, offset, count, values, encode)
     result["size"] = encode(size)
     result["remaining"] = encode(size - offset - count)
     return result
@@ -163,6 +209,25 @@ def _drawer(
         raise DivinationError("weights-mismatch", weights=len(weights), items=len(items))
     chooser = engine.weighted_chooser(weights)
     return lambda rng: items[chooser(rng)]
+
+
+def _builtin(
+    deck: str, items: Sequence[Any] | None, low: int | str | None, high: int | str | None
+) -> decks.Deck:
+    """The built-in deck named, once no other way of giving one was also used."""
+    if items is not None or low is not None or high is not None:
+        raise DivinationError("deck-ambiguous")
+    return decks.get(deck)
+
+
+def _index_drawer(size: int, weights: Sequence[int] | None) -> Callable[[Random], int]:
+    """A choice of position in a deck of ``size``, with optional weights."""
+    return _drawer("choice", None, None, range(size), weights)
+
+
+def _attributes(seed: str, stream: str, position: int) -> Callable[[str], Random]:
+    """The generator for each attribute drawn at ``position`` of ``stream``."""
+    return lambda name: engine.seeded_source(seed, engine.attribute_purpose(stream, name), position)
 
 
 def _deck(
@@ -238,7 +303,7 @@ def _integer_encoder(*bounds: int) -> Callable[[int], int | str]:
 
 def _items(kind: Kind, items: Sequence[Any] | None) -> list[Any]:
     if items is None:
-        raise DivinationError("argument-required", name="items", kind=kind)
+        raise DivinationError("items-missing", kind=kind)
     if not items:
         raise DivinationError("items-empty")
     return list(items)
@@ -288,6 +353,7 @@ __all__ = [
     "Kind",
     "StreamKind",
     "deal",
+    "list_decks",
     "secure_random",
     "secure_seed",
     "seeded_random",

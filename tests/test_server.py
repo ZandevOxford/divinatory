@@ -12,7 +12,7 @@ from mcp.client.session import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 from mcp.server.mcpserver.exceptions import ToolError
 
-from divinatory import draws
+from divinatory import decks, draws
 from divinatory.server import build_server
 
 SEED = "d1v1nat10n"
@@ -42,7 +42,13 @@ def list_tools(server) -> dict[str, Any]:
 
 
 def test_tools_are_registered(server):
-    assert set(list_tools(server)) == {"secure_seed", "secure_random", "random", "deal"}
+    assert set(list_tools(server)) == {
+        "secure_seed",
+        "secure_random",
+        "random",
+        "deal",
+        "list_decks",
+    }
 
 
 def test_every_tool_is_described_and_read_only(server):
@@ -190,9 +196,46 @@ def test_the_server_over_stdio():
                 return tools, first, rest, failed
 
     tools, first, rest, failed = anyio.run(drive)
-    assert {tool.name for tool in tools.tools} == {"secure_seed", "secure_random", "random", "deal"}
+    assert {tool.name for tool in tools.tools} == {
+        "secure_seed",
+        "secure_random",
+        "random",
+        "deal",
+        "list_decks",
+    }
     dealt = first.structured_content["values"] + rest.structured_content["values"]
     assert sorted(dealt) == list("abcdef")
     assert rest.structured_content["remaining"] == 0
     assert failed.is_error
     assert "low is required" in failed.content[0].text
+
+
+def test_deal_from_a_builtin_deck_matches_the_request_layer(server):
+    assert call(server, "deal", seed=SEED, deck="tarot", count=3) == draws.deal(
+        SEED, deck="tarot", count=3
+    )
+
+
+def test_schemas_name_the_builtin_decks(server):
+    tools = list_tools(server)
+    for name in ("deal", "random", "secure_random", "list_decks"):
+        schema = tools[name].input_schema["properties"]["deck"]
+        names = next(option["enum"] for option in schema["anyOf"] if "enum" in option)
+        assert names == list(decks.builtin()), name
+
+
+def test_list_decks(server):
+    listed = call(server, "list_decks")["decks"]
+    assert [deck["id"] for deck in listed] == list(decks.builtin())
+    assert all(deck.get("items") is None for deck in listed)
+    (tarot,) = call(server, "list_decks", deck="tarot")["decks"]
+    assert len(tarot["items"]) == tarot["size"] == 78
+    assert tools_idempotent(server, "list_decks")
+
+
+def tools_idempotent(server, name) -> bool:
+    return list_tools(server)[name].annotations.idempotent_hint
+
+
+def test_an_unknown_deck_is_refused(server):
+    call_expecting_error(server, "deal", seed=SEED, deck="ogham")

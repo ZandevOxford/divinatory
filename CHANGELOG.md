@@ -2,6 +2,18 @@
 
 Notable changes to `divinatory`. This project follows [semantic versioning](https://semver.org).
 
+## Unreleased
+
+Built-in decks. `deal`, `random` and `secure_random` take a `deck` in place
+of a list: `tarot` (Rider-Waite-Smith), `runes` (Elder Futhark), `cards` and
+`cards-jokers`, the dice `d4` to `d20`, and `coin`. A value drawn from a deck
+is an object with the item's fields. Tarot cards and runes also carry an
+`orientation`, upright or reversed, which repeats with the seed like the card
+itself and continues across calls; runes that look the same turned over have
+an orientation of `null`. Naming a deck never changes which items a seed
+draws, only how they are given. The new `list_decks` tool describes the decks,
+and lists one deck's items in full.
+
 ## 0.1.0 - 2026-11-29
 
 First release: an MCP server giving AI agents an entropy source, in two

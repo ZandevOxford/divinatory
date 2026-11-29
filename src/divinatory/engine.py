@@ -59,6 +59,16 @@ DECK = "deck"
 FEISTEL = "feistel"
 
 
+def attribute_purpose(stream: str, name: str) -> str:
+    """The purpose of attribute ``name`` drawn alongside the ``stream`` stream.
+
+    Its own stream, so that drawing an attribute never moves the items it is
+    drawn with, and one per stream, so that a deal and a random stream of one
+    seed do not share orientations position for position.
+    """
+    return f"{stream}/{name}"
+
+
 # --- Sources ---------------------------------------------------------------
 
 
@@ -328,6 +338,7 @@ __all__ = [
     "SEED_BITS",
     "SHUFFLE_LIMIT",
     "KeyedPermutation",
+    "attribute_purpose",
     "below",
     "check_weights",
     "choice",

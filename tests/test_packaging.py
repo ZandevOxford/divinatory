@@ -124,6 +124,14 @@ def test_the_wheel_carries_every_module(wheel_names):
     assert not missing, f"the wheel dropped {missing}"
 
 
+def test_the_wheel_carries_every_deck_file(wheel_names):
+    """The built-in decks are data the package reads at run time."""
+    files = sorted(p.relative_to(PACKAGE).as_posix() for p in (PACKAGE / "data").rglob("*.json"))
+    assert len(files) > 1
+    missing = [rel for rel in files if f"divinatory/{rel}" not in wheel_names]
+    assert not missing, f"the wheel dropped {missing}"
+
+
 def test_the_wheel_carries_only_the_package(wheel_names):
     strays = [
         name

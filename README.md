@@ -28,18 +28,24 @@ takes the entries out again.
 * `random`: integers, floats or choices from a seed and offset, with
   replacement. Repeatable, and continued across calls from the `next_offset`
   each result gives.
-* `deal`: a deck (a list, or the integers `low` to `high`) shuffled by a seed
-  and dealt without repeats, continued the same way.
+* `deal`: a deck (a list, the integers `low` to `high`, or a built-in deck)
+  shuffled by a seed and dealt without repeats, continued the same way.
+* `list_decks`: the built-in decks, which `deal`, `random` and `secure_random`
+  take as `deck`: tarot, Elder Futhark runes, playing cards, dice and a coin.
+  Tarot cards and runes come upright or reversed, repeatably.
 
 ## Documentation
 
 * **[The MCP tools](https://github.com/ZandevOxford/divinatory/blob/main/docs/tools.md)**: every tool's parameters, defaults and
   results, and the instructions the server gives a client.
 * **[The command line](https://github.com/ZandevOxford/divinatory/blob/main/docs/cli.md)**: `divinatory init` and `uninit`.
+* **[The built-in decks](https://github.com/ZandevOxford/divinatory/blob/main/docs/decks.md)**: every deck's items, their
+  fields and ids, and how reversals are drawn.
 * **[The API reference](https://github.com/ZandevOxford/divinatory/blob/main/docs/reference.md)**: the Python package, module by
   module.
 
-All three are generated from the source and committed. After changing a
+The tools, command line and API reference are generated from the source and
+committed; the decks page is written by hand, and tested against the deck data. After changing a
 docstring, a tool or the command line, regenerate them; the tests fail until
 they match:
 

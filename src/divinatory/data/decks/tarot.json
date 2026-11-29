@@ -1,0 +1,644 @@
+{
+  "id": "tarot",
+  "name": "Tarot (Rider-Waite-Smith)",
+  "description": "The 78-card Rider-Waite-Smith tarot: 22 major arcana numbered as Waite did, Strength 8 and Justice 11, then Wands, Cups, Swords and Pentacles, Ace to King. Every card is drawn upright or reversed.",
+  "attributes": [
+    {
+      "name": "orientation",
+      "values": [
+        "upright",
+        "reversed"
+      ],
+      "weights": [
+        1,
+        1
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "major-0",
+      "name": "The Fool",
+      "arcana": "major",
+      "number": 0,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-1",
+      "name": "The Magician",
+      "arcana": "major",
+      "number": 1,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-2",
+      "name": "The High Priestess",
+      "arcana": "major",
+      "number": 2,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-3",
+      "name": "The Empress",
+      "arcana": "major",
+      "number": 3,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-4",
+      "name": "The Emperor",
+      "arcana": "major",
+      "number": 4,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-5",
+      "name": "The Hierophant",
+      "arcana": "major",
+      "number": 5,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-6",
+      "name": "The Lovers",
+      "arcana": "major",
+      "number": 6,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-7",
+      "name": "The Chariot",
+      "arcana": "major",
+      "number": 7,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-8",
+      "name": "Strength",
+      "arcana": "major",
+      "number": 8,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-9",
+      "name": "The Hermit",
+      "arcana": "major",
+      "number": 9,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-10",
+      "name": "Wheel of Fortune",
+      "arcana": "major",
+      "number": 10,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-11",
+      "name": "Justice",
+      "arcana": "major",
+      "number": 11,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-12",
+      "name": "The Hanged Man",
+      "arcana": "major",
+      "number": 12,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-13",
+      "name": "Death",
+      "arcana": "major",
+      "number": 13,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-14",
+      "name": "Temperance",
+      "arcana": "major",
+      "number": 14,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-15",
+      "name": "The Devil",
+      "arcana": "major",
+      "number": 15,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-16",
+      "name": "The Tower",
+      "arcana": "major",
+      "number": 16,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-17",
+      "name": "The Star",
+      "arcana": "major",
+      "number": 17,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-18",
+      "name": "The Moon",
+      "arcana": "major",
+      "number": 18,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-19",
+      "name": "The Sun",
+      "arcana": "major",
+      "number": 19,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-20",
+      "name": "Judgement",
+      "arcana": "major",
+      "number": 20,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "major-21",
+      "name": "The World",
+      "arcana": "major",
+      "number": 21,
+      "suit": null,
+      "rank": null
+    },
+    {
+      "id": "wands-ace",
+      "name": "Ace of Wands",
+      "arcana": "minor",
+      "number": 1,
+      "suit": "wands",
+      "rank": "ace"
+    },
+    {
+      "id": "wands-2",
+      "name": "Two of Wands",
+      "arcana": "minor",
+      "number": 2,
+      "suit": "wands",
+      "rank": "2"
+    },
+    {
+      "id": "wands-3",
+      "name": "Three of Wands",
+      "arcana": "minor",
+      "number": 3,
+      "suit": "wands",
+      "rank": "3"
+    },
+    {
+      "id": "wands-4",
+      "name": "Four of Wands",
+      "arcana": "minor",
+      "number": 4,
+      "suit": "wands",
+      "rank": "4"
+    },
+    {
+      "id": "wands-5",
+      "name": "Five of Wands",
+      "arcana": "minor",
+      "number": 5,
+      "suit": "wands",
+      "rank": "5"
+    },
+    {
+      "id": "wands-6",
+      "name": "Six of Wands",
+      "arcana": "minor",
+      "number": 6,
+      "suit": "wands",
+      "rank": "6"
+    },
+    {
+      "id": "wands-7",
+      "name": "Seven of Wands",
+      "arcana": "minor",
+      "number": 7,
+      "suit": "wands",
+      "rank": "7"
+    },
+    {
+      "id": "wands-8",
+      "name": "Eight of Wands",
+      "arcana": "minor",
+      "number": 8,
+      "suit": "wands",
+      "rank": "8"
+    },
+    {
+      "id": "wands-9",
+      "name": "Nine of Wands",
+      "arcana": "minor",
+      "number": 9,
+      "suit": "wands",
+      "rank": "9"
+    },
+    {
+      "id": "wands-10",
+      "name": "Ten of Wands",
+      "arcana": "minor",
+      "number": 10,
+      "suit": "wands",
+      "rank": "10"
+    },
+    {
+      "id": "wands-page",
+      "name": "Page of Wands",
+      "arcana": "minor",
+      "number": 11,
+      "suit": "wands",
+      "rank": "page"
+    },
+    {
+      "id": "wands-knight",
+      "name": "Knight of Wands",
+      "arcana": "minor",
+      "number": 12,
+      "suit": "wands",
+      "rank": "knight"
+    },
+    {
+      "id": "wands-queen",
+      "name": "Queen of Wands",
+      "arcana": "minor",
+      "number": 13,
+      "suit": "wands",
+      "rank": "queen"
+    },
+    {
+      "id": "wands-king",
+      "name": "King of Wands",
+      "arcana": "minor",
+      "number": 14,
+      "suit": "wands",
+      "rank": "king"
+    },
+    {
+      "id": "cups-ace",
+      "name": "Ace of Cups",
+      "arcana": "minor",
+      "number": 1,
+      "suit": "cups",
+      "rank": "ace"
+    },
+    {
+      "id": "cups-2",
+      "name": "Two of Cups",
+      "arcana": "minor",
+      "number": 2,
+      "suit": "cups",
+      "rank": "2"
+    },
+    {
+      "id": "cups-3",
+      "name": "Three of Cups",
+      "arcana": "minor",
+      "number": 3,
+      "suit": "cups",
+      "rank": "3"
+    },
+    {
+      "id": "cups-4",
+      "name": "Four of Cups",
+      "arcana": "minor",
+      "number": 4,
+      "suit": "cups",
+      "rank": "4"
+    },
+    {
+      "id": "cups-5",
+      "name": "Five of Cups",
+      "arcana": "minor",
+      "number": 5,
+      "suit": "cups",
+      "rank": "5"
+    },
+    {
+      "id": "cups-6",
+      "name": "Six of Cups",
+      "arcana": "minor",
+      "number": 6,
+      "suit": "cups",
+      "rank": "6"
+    },
+    {
+      "id": "cups-7",
+      "name": "Seven of Cups",
+      "arcana": "minor",
+      "number": 7,
+      "suit": "cups",
+      "rank": "7"
+    },
+    {
+      "id": "cups-8",
+      "name": "Eight of Cups",
+      "arcana": "minor",
+      "number": 8,
+      "suit": "cups",
+      "rank": "8"
+    },
+    {
+      "id": "cups-9",
+      "name": "Nine of Cups",
+      "arcana": "minor",
+      "number": 9,
+      "suit": "cups",
+      "rank": "9"
+    },
+    {
+      "id": "cups-10",
+      "name": "Ten of Cups",
+      "arcana": "minor",
+      "number": 10,
+      "suit": "cups",
+      "rank": "10"
+    },
+    {
+      "id": "cups-page",
+      "name": "Page of Cups",
+      "arcana": "minor",
+      "number": 11,
+      "suit": "cups",
+      "rank": "page"
+    },
+    {
+      "id": "cups-knight",
+      "name": "Knight of Cups",
+      "arcana": "minor",
+      "number": 12,
+      "suit": "cups",
+      "rank": "knight"
+    },
+    {
+      "id": "cups-queen",
+      "name": "Queen of Cups",
+      "arcana": "minor",
+      "number": 13,
+      "suit": "cups",
+      "rank": "queen"
+    },
+    {
+      "id": "cups-king",
+      "name": "King of Cups",
+      "arcana": "minor",
+      "number": 14,
+      "suit": "cups",
+      "rank": "king"
+    },
+    {
+      "id": "swords-ace",
+      "name": "Ace of Swords",
+      "arcana": "minor",
+      "number": 1,
+      "suit": "swords",
+      "rank": "ace"
+    },
+    {
+      "id": "swords-2",
+      "name": "Two of Swords",
+      "arcana": "minor",
+      "number": 2,
+      "suit": "swords",
+      "rank": "2"
+    },
+    {
+      "id": "swords-3",
+      "name": "Three of Swords",
+      "arcana": "minor",
+      "number": 3,
+      "suit": "swords",
+      "rank": "3"
+    },
+    {
+      "id": "swords-4",
+      "name": "Four of Swords",
+      "arcana": "minor",
+      "number": 4,
+      "suit": "swords",
+      "rank": "4"
+    },
+    {
+      "id": "swords-5",
+      "name": "Five of Swords",
+      "arcana": "minor",
+      "number": 5,
+      "suit": "swords",
+      "rank": "5"
+    },
+    {
+      "id": "swords-6",
+      "name": "Six of Swords",
+      "arcana": "minor",
+      "number": 6,
+      "suit": "swords",
+      "rank": "6"
+    },
+    {
+      "id": "swords-7",
+      "name": "Seven of Swords",
+      "arcana": "minor",
+      "number": 7,
+      "suit": "swords",
+      "rank": "7"
+    },
+    {
+      "id": "swords-8",
+      "name": "Eight of Swords",
+      "arcana": "minor",
+      "number": 8,
+      "suit": "swords",
+      "rank": "8"
+    },
+    {
+      "id": "swords-9",
+      "name": "Nine of Swords",
+      "arcana": "minor",
+      "number": 9,
+      "suit": "swords",
+      "rank": "9"
+    },
+    {
+      "id": "swords-10",
+      "name": "Ten of Swords",
+      "arcana": "minor",
+      "number": 10,
+      "suit": "swords",
+      "rank": "10"
+    },
+    {
+      "id": "swords-page",
+      "name": "Page of Swords",
+      "arcana": "minor",
+      "number": 11,
+      "suit": "swords",
+      "rank": "page"
+    },
+    {
+      "id": "swords-knight",
+      "name": "Knight of Swords",
+      "arcana": "minor",
+      "number": 12,
+      "suit": "swords",
+      "rank": "knight"
+    },
+    {
+      "id": "swords-queen",
+      "name": "Queen of Swords",
+      "arcana": "minor",
+      "number": 13,
+      "suit": "swords",
+      "rank": "queen"
+    },
+    {
+      "id": "swords-king",
+      "name": "King of Swords",
+      "arcana": "minor",
+      "number": 14,
+      "suit": "swords",
+      "rank": "king"
+    },
+    {
+      "id": "pentacles-ace",
+      "name": "Ace of Pentacles",
+      "arcana": "minor",
+      "number": 1,
+      "suit": "pentacles",
+      "rank": "ace"
+    },
+    {
+      "id": "pentacles-2",
+      "name": "Two of Pentacles",
+      "arcana": "minor",
+      "number": 2,
+      "suit": "pentacles",
+      "rank": "2"
+    },
+    {
+      "id": "pentacles-3",
+      "name": "Three of Pentacles",
+      "arcana": "minor",
+      "number": 3,
+      "suit": "pentacles",
+      "rank": "3"
+    },
+    {
+      "id": "pentacles-4",
+      "name": "Four of Pentacles",
+      "arcana": "minor",
+      "number": 4,
+      "suit": "pentacles",
+      "rank": "4"
+    },
+    {
+      "id": "pentacles-5",
+      "name": "Five of Pentacles",
+      "arcana": "minor",
+      "number": 5,
+      "suit": "pentacles",
+      "rank": "5"
+    },
+    {
+      "id": "pentacles-6",
+      "name": "Six of Pentacles",
+      "arcana": "minor",
+      "number": 6,
+      "suit": "pentacles",
+      "rank": "6"
+    },
+    {
+      "id": "pentacles-7",
+      "name": "Seven of Pentacles",
+      "arcana": "minor",
+      "number": 7,
+      "suit": "pentacles",
+      "rank": "7"
+    },
+    {
+      "id": "pentacles-8",
+      "name": "Eight of Pentacles",
+      "arcana": "minor",
+      "number": 8,
+      "suit": "pentacles",
+      "rank": "8"
+    },
+    {
+      "id": "pentacles-9",
+      "name": "Nine of Pentacles",
+      "arcana": "minor",
+      "number": 9,
+      "suit": "pentacles",
+      "rank": "9"
+    },
+    {
+      "id": "pentacles-10",
+      "name": "Ten of Pentacles",
+      "arcana": "minor",
+      "number": 10,
+      "suit": "pentacles",
+      "rank": "10"
+    },
+    {
+      "id": "pentacles-page",
+      "name": "Page of Pentacles",
+      "arcana": "minor",
+      "number": 11,
+      "suit": "pentacles",
+      "rank": "page"
+    },
+    {
+      "id": "pentacles-knight",
+      "name": "Knight of Pentacles",
+      "arcana": "minor",
+      "number": 12,
+      "suit": "pentacles",
+      "rank": "knight"
+    },
+    {
+      "id": "pentacles-queen",
+      "name": "Queen of Pentacles",
+      "arcana": "minor",
+      "number": 13,
+      "suit": "pentacles",
+      "rank": "queen"
+    },
+    {
+      "id": "pentacles-king",
+      "name": "King of Pentacles",
+      "arcana": "minor",
+      "number": 14,
+      "suit": "pentacles",
+      "rank": "king"
+    }
+  ]
+}

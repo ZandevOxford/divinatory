@@ -1,0 +1,15 @@
+{
+  "id": "coin",
+  "name": "Coin",
+  "description": "A coin: heads or tails.",
+  "items": [
+    {
+      "id": "heads",
+      "name": "Heads"
+    },
+    {
+      "id": "tails",
+      "name": "Tails"
+    }
+  ]
+}

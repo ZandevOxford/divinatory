@@ -22,6 +22,58 @@ Bases: `_Result`
 
 Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
 
+<a id="divinatory.server.DeckSummary"></a>
+
+### *class* divinatory.server.DeckSummary(\*, id: [str](https://docs.python.org/3/builtins/stdtypes.html#str), name: [str](https://docs.python.org/3/builtins/stdtypes.html#str), description: [str](https://docs.python.org/3/builtins/stdtypes.html#str), size: [int](https://docs.python.org/3/builtins/functions.html#int), attributes: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], items: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
+
+Bases: `_Result`
+
+<a id="divinatory.server.DeckSummary.id"></a>
+
+#### id *: Annotated[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Field(description='The name to pass as deck')]*
+
+<a id="divinatory.server.DeckSummary.name"></a>
+
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+<a id="divinatory.server.DeckSummary.description"></a>
+
+#### description *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+<a id="divinatory.server.DeckSummary.size"></a>
+
+#### size *: Annotated[[int](https://docs.python.org/3/builtins/functions.html#int), Field(description='Items in the deck')]*
+
+<a id="divinatory.server.DeckSummary.attributes"></a>
+
+#### attributes *: Annotated[[list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]], Field(description='Drawn with each item: name, possible values, and any item ids it skips (given as null for those)')]*
+
+<a id="divinatory.server.DeckSummary.items"></a>
+
+#### items *: Annotated[[list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]] | [None](https://docs.python.org/3/builtins/constants.html#None), Field(description='Every item in deck order, when one deck was asked for')]*
+
+<a id="divinatory.server.DeckSummary.model_config"></a>
+
+#### model_config *= {'extra': 'forbid'}*
+
+Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
+
+<a id="divinatory.server.DecksResult"></a>
+
+### *class* divinatory.server.DecksResult(\*, decks: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[DeckSummary](#divinatory.server.DeckSummary)])
+
+Bases: `_Result`
+
+<a id="divinatory.server.DecksResult.decks"></a>
+
+#### decks *: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[DeckSummary](#divinatory.server.DeckSummary)]*
+
+<a id="divinatory.server.DecksResult.model_config"></a>
+
+#### model_config *= {'extra': 'forbid'}*
+
+Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
+
 <a id="divinatory.server.SecureResult"></a>
 
 ### *class* divinatory.server.SecureResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)])

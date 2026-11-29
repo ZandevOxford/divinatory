@@ -6,7 +6,7 @@ import argparse
 import functools
 import sys
 from collections.abc import Callable, Sequence
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
@@ -14,7 +14,7 @@ from mcp.server.mcpserver.utilities.func_metadata import ArgModelBase
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, WithJsonSchema
 
-from . import __version__, draws, messages
+from . import __version__, decks, draws, messages
 from .draws import MAX_COUNT, Kind, StreamKind
 from .errors import DivinationError
 from .install import is_server_marker
@@ -30,6 +30,11 @@ next_offset a result returns. Take a seed from secure_seed, or use any string.
 
 random draws with replacement; deal draws from a deck without repeats, and
 each seed deals a deck once.
+
+Built-in decks (list_decks) are named with deck: tarot, runes, playing cards,
+dice and a coin. Each value is then an object with the item's fields, plus any
+attributes drawn with it, such as a tarot card's orientation; these repeat
+with the seed like the items, and can be ignored when not wanted.
 """
 
 
@@ -113,14 +118,24 @@ Weights = Annotated[
     list[StrictInt] | None,
     Field(description="Non-negative integer weights, one per item; omitted means equal"),
 ]
+DeckName = Literal[*decks.builtin()]  # type: ignore[valid-type]
+Deck = Annotated[
+    DeckName | None,
+    Field(
+        description=(
+            "A built-in deck to draw from instead of items; values are then objects. "
+            "list_decks describes them"
+        )
+    ),
+]
 
 
 def _kind(kinds: Sequence[Kind]) -> Any:
     described = {
         "integer": "'integer' (needs low and high)",
         "float": "'float' (in [0, 1))",
-        "choice": "'choice' (needs items, optional weights)",
-        "deal": "'deal' (items, or low and high, with no repeats)",
+        "choice": "'choice' (needs items or deck, optional weights)",
+        "deal": "'deal' (items, low and high, or deck, with no repeats)",
     }
     return Field(description="What to draw: " + ", ".join(described[kind] for kind in kinds))
 
@@ -134,6 +149,30 @@ class _Result(BaseModel):
 
 class SeedResult(_Result):
     seed: Annotated[str, Field(description="A new 128-bit seed, as 32 hex digits")]
+
+
+class DeckSummary(_Result):
+    id: Annotated[str, Field(description="The name to pass as deck")]
+    name: str
+    description: str
+    size: Annotated[int, Field(description="Items in the deck")]
+    attributes: Annotated[
+        list[dict[str, Any]],
+        Field(
+            description=(
+                "Drawn with each item: name, possible values, and any item ids it skips "
+                "(given as null for those)"
+            )
+        ),
+    ]
+    items: Annotated[
+        list[dict[str, Any]] | None,
+        Field(description="Every item in deck order, when one deck was asked for"),
+    ] = None
+
+
+class DecksResult(_Result):
+    decks: list[DeckSummary]
 
 
 class SecureResult(_Result):
@@ -189,10 +228,11 @@ def build_server() -> MCPServer:
         high: Bound = None,
         items: Items = None,
         weights: Weights = None,
+        deck: Deck = None,
     ) -> SecureResult:
         return SecureResult(
             **draws.secure_random(
-                kind, count=count, low=low, high=high, items=items, weights=weights
+                kind, count=count, low=low, high=high, items=items, weights=weights, deck=deck
             )
         )
 
@@ -201,9 +241,9 @@ def build_server() -> MCPServer:
         annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
         description=(
             "Values from the seeded random stream, with replacement: integers, "
-            "floats or choices from a list. The value at each position depends only "
-            "on the seed, the position and the arguments, so a stream continues "
-            "across calls from next_offset."
+            "floats, or choices from a list or a built-in deck (dice, coin). The "
+            "value at each position depends only on the seed, the position and the "
+            "arguments, so a stream continues across calls from next_offset."
         ),
     )
     @_reported
@@ -216,6 +256,7 @@ def build_server() -> MCPServer:
         high: Bound = None,
         items: Items = None,
         weights: Weights = None,
+        deck: Deck = None,
     ) -> SeededResult:
         return SeededResult(
             **draws.seeded_random(
@@ -227,16 +268,17 @@ def build_server() -> MCPServer:
                 high=high,
                 items=items,
                 weights=weights,
+                deck=deck,
             )
         )
 
     @server.tool(
         annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
         description=(
-            "Deal from a deck without repeats: the deck is items, or the integers "
-            "low to high, shuffled by the seed. Continue from next_offset, passing "
-            "the same deck each call. Each seed deals the deck once; past the end, "
-            "take a new seed."
+            "Deal from a deck without repeats: the deck is items, the integers "
+            "low to high, or a built-in deck such as tarot, shuffled by the seed. "
+            "Continue from next_offset, passing the same deck each call. Each seed "
+            "deals the deck once; past the end, take a new seed."
         ),
     )
     @_reported
@@ -247,10 +289,28 @@ def build_server() -> MCPServer:
         items: Items = None,
         low: Bound = None,
         high: Bound = None,
+        deck: Deck = None,
     ) -> DealResult:
         return DealResult(
-            **draws.deal(seed, offset=offset, count=count, items=items, low=low, high=high)
+            **draws.deal(
+                seed, offset=offset, count=count, items=items, low=low, high=high, deck=deck
+            )
         )
+
+    @server.tool(
+        annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
+        description=(
+            "The built-in decks that deal, random and secure_random take as deck, with "
+            "the attributes drawn with each item. Name one deck to list its items too."
+        ),
+    )
+    @_reported
+    def list_decks(
+        deck: Annotated[
+            DeckName | None, Field(description="A deck to list in full, with its items")
+        ] = None,
+    ) -> DecksResult:
+        return DecksResult(**draws.list_decks(deck))
 
     return server
 

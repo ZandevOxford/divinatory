@@ -21,6 +21,11 @@ next_offset a result returns. Take a seed from secure_seed, or use any string.
 
 random draws with replacement; deal draws from a deck without repeats, and
 each seed deals a deck once.
+
+Built-in decks (list_decks) are named with deck: tarot, runes, playing cards,
+dice and a coin. Each value is then an object with the item's fields, plus any
+attributes drawn with it, such as a tarot card's orientation; these repeat
+with the seed like the items, and can be ignored when not wanted.
 ```
 
 ## `secure_seed`
@@ -41,12 +46,13 @@ One-off values from the operating system's secure source: integers, floats, choi
 
 ### Parameters
 
-- `kind` ("integer" or "float" or "choice" or "deal"; required) — What to draw: 'integer' (needs low and high), 'float' (in [0, 1)), 'choice' (needs items, optional weights), 'deal' (items, or low and high, with no repeats)
+- `kind` ("integer" or "float" or "choice" or "deal"; required) — What to draw: 'integer' (needs low and high), 'float' (in [0, 1)), 'choice' (needs items or deck, optional weights), 'deal' (items, low and high, or deck, with no repeats)
 - `count` (integer; default 1; minimum 1; maximum 1000) — How many values to return, at most 1000
 - `low` (string or null; default null) — Integer bound, included in the range, as decimal digits such as "6". Ranges beyond 2^53 give their values as strings
 - `high` (string or null; default null) — Integer bound, included in the range, as decimal digits such as "6". Ranges beyond 2^53 give their values as strings
 - `items` (array[value] or null; default null) — The items to draw from: any JSON values, returned as given
 - `weights` (array[integer] or null; default null) — Non-negative integer weights, one per item; omitted means equal
+- `deck` ("cards" or "cards-jokers" or "coin" or "d10" or "d12" or "d20" or "d4" or "d6" or "d8" or "runes" or "tarot" or null; default null) — A built-in deck to draw from instead of items; values are then objects. list_decks describes them
 
 ### Returns
 
@@ -54,18 +60,19 @@ One-off values from the operating system's secure source: integers, floats, choi
 
 ## `random`
 
-Values from the seeded random stream, with replacement: integers, floats or choices from a list. The value at each position depends only on the seed, the position and the arguments, so a stream continues across calls from next_offset.
+Values from the seeded random stream, with replacement: integers, floats, or choices from a list or a built-in deck (dice, coin). The value at each position depends only on the seed, the position and the arguments, so a stream continues across calls from next_offset.
 
 ### Parameters
 
 - `seed` (string; required) — Any string; secure_seed gives a fresh one. The same seed repeats results
-- `kind` ("integer" or "float" or "choice"; required) — What to draw: 'integer' (needs low and high), 'float' (in [0, 1)), 'choice' (needs items, optional weights)
+- `kind` ("integer" or "float" or "choice"; required) — What to draw: 'integer' (needs low and high), 'float' (in [0, 1)), 'choice' (needs items or deck, optional weights)
 - `offset` (string; default "0") — Position in the stream to start at, from 0, as decimal digits such as "0"; pass the last next_offset back as given
 - `count` (integer; default 1; minimum 1; maximum 1000) — How many values to return, at most 1000
 - `low` (string or null; default null) — Integer bound, included in the range, as decimal digits such as "6". Ranges beyond 2^53 give their values as strings
 - `high` (string or null; default null) — Integer bound, included in the range, as decimal digits such as "6". Ranges beyond 2^53 give their values as strings
 - `items` (array[value] or null; default null) — The items to draw from: any JSON values, returned as given
 - `weights` (array[integer] or null; default null) — Non-negative integer weights, one per item; omitted means equal
+- `deck` ("cards" or "cards-jokers" or "coin" or "d10" or "d12" or "d20" or "d4" or "d6" or "d8" or "runes" or "tarot" or null; default null) — A built-in deck to draw from instead of items; values are then objects. list_decks describes them
 
 ### Returns
 
@@ -77,7 +84,7 @@ Values from the seeded random stream, with replacement: integers, floats or choi
 
 ## `deal`
 
-Deal from a deck without repeats: the deck is items, or the integers low to high, shuffled by the seed. Continue from next_offset, passing the same deck each call. Each seed deals the deck once; past the end, take a new seed.
+Deal from a deck without repeats: the deck is items, the integers low to high, or a built-in deck such as tarot, shuffled by the seed. Continue from next_offset, passing the same deck each call. Each seed deals the deck once; past the end, take a new seed.
 
 ### Parameters
 
@@ -87,6 +94,7 @@ Deal from a deck without repeats: the deck is items, or the integers low to high
 - `items` (array[value] or null; default null) — The items to draw from: any JSON values, returned as given
 - `low` (string or null; default null) — Integer bound, included in the range, as decimal digits such as "6". Ranges beyond 2^53 give their values as strings
 - `high` (string or null; default null) — Integer bound, included in the range, as decimal digits such as "6". Ranges beyond 2^53 give their values as strings
+- `deck` ("cards" or "cards-jokers" or "coin" or "d10" or "d12" or "d20" or "d4" or "d6" or "d8" or "runes" or "tarot" or null; default null) — A built-in deck to draw from instead of items; values are then objects. list_decks describes them
 
 ### Returns
 
@@ -97,3 +105,24 @@ Deal from a deck without repeats: the deck is items, or the integers low to high
 - `algorithm` (string; required) — Version of the algorithm; results repeat only within one
 - `size` (integer or string; required) — Items in the deck
 - `remaining` (integer or string; required) — Items still to deal for this seed
+
+## `list_decks`
+
+The built-in decks that deal, random and secure_random take as deck, with the attributes drawn with each item. Name one deck to list its items too.
+
+### Parameters
+
+- `deck` ("cards" or "cards-jokers" or "coin" or "d10" or "d12" or "d20" or "d4" or "d6" or "d8" or "runes" or "tarot" or null; default null) — A deck to list in full, with its items
+
+### Returns
+
+- `decks` (array[DeckSummary]; required) — No description.
+
+#### `DeckSummary` fields
+
+- `id` (string; required) — The name to pass as deck
+- `name` (string; required) — No description.
+- `description` (string; required) — No description.
+- `size` (integer; required) — Items in the deck
+- `attributes` (array[object]; required) — Drawn with each item: name, possible values, and any item ids it skips (given as null for those)
+- `items` (array[object] or null; optional) — Every item in deck order, when one deck was asked for

@@ -70,6 +70,16 @@ A balanced Feistel network over the smallest even bit width that covers
 outside it. The width is at most twice what `size` needs, so the walk
 takes fewer than four steps on average.
 
+<a id="divinatory.engine.attribute_purpose"></a>
+
+### divinatory.engine.attribute_purpose(stream: [str](https://docs.python.org/3/builtins/stdtypes.html#str), name: [str](https://docs.python.org/3/builtins/stdtypes.html#str)) → [str](https://docs.python.org/3/builtins/stdtypes.html#str)
+
+The purpose of attribute `name` drawn alongside the `stream` stream.
+
+Its own stream, so that drawing an attribute never moves the items it is
+drawn with, and one per stream, so that a deal and a random stream of one
+seed do not share orientations position for position.
+
 <a id="divinatory.engine.below"></a>
 
 ### divinatory.engine.below(rng: [Random](https://docs.python.org/3/library/random.html#random.Random), n: [int](https://docs.python.org/3/builtins/functions.html#int)) → [int](https://docs.python.org/3/builtins/functions.html#int)

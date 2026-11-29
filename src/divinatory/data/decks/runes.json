@@ -1,0 +1,175 @@
+{
+  "id": "runes",
+  "name": "Elder Futhark runes",
+  "description": "The 24 runes of the Elder Futhark in their three aettir. A rune is drawn upright or reversed (merkstave), except the nine that look the same turned over, whose orientation is null.",
+  "attributes": [
+    {
+      "name": "orientation",
+      "values": [
+        "upright",
+        "reversed"
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "except": [
+        "gebo",
+        "hagalaz",
+        "naudiz",
+        "isa",
+        "jera",
+        "eihwaz",
+        "sowilo",
+        "ingwaz",
+        "dagaz"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "fehu",
+      "name": "Fehu",
+      "glyph": "ᚠ",
+      "aett": "Freyr"
+    },
+    {
+      "id": "uruz",
+      "name": "Uruz",
+      "glyph": "ᚢ",
+      "aett": "Freyr"
+    },
+    {
+      "id": "thurisaz",
+      "name": "Thurisaz",
+      "glyph": "ᚦ",
+      "aett": "Freyr"
+    },
+    {
+      "id": "ansuz",
+      "name": "Ansuz",
+      "glyph": "ᚨ",
+      "aett": "Freyr"
+    },
+    {
+      "id": "raidho",
+      "name": "Raidho",
+      "glyph": "ᚱ",
+      "aett": "Freyr"
+    },
+    {
+      "id": "kenaz",
+      "name": "Kenaz",
+      "glyph": "ᚲ",
+      "aett": "Freyr"
+    },
+    {
+      "id": "gebo",
+      "name": "Gebo",
+      "glyph": "ᚷ",
+      "aett": "Freyr"
+    },
+    {
+      "id": "wunjo",
+      "name": "Wunjo",
+      "glyph": "ᚹ",
+      "aett": "Freyr"
+    },
+    {
+      "id": "hagalaz",
+      "name": "Hagalaz",
+      "glyph": "ᚺ",
+      "aett": "Heimdall"
+    },
+    {
+      "id": "naudiz",
+      "name": "Naudiz",
+      "glyph": "ᚾ",
+      "aett": "Heimdall"
+    },
+    {
+      "id": "isa",
+      "name": "Isa",
+      "glyph": "ᛁ",
+      "aett": "Heimdall"
+    },
+    {
+      "id": "jera",
+      "name": "Jera",
+      "glyph": "ᛃ",
+      "aett": "Heimdall"
+    },
+    {
+      "id": "eihwaz",
+      "name": "Eihwaz",
+      "glyph": "ᛇ",
+      "aett": "Heimdall"
+    },
+    {
+      "id": "perthro",
+      "name": "Perthro",
+      "glyph": "ᛈ",
+      "aett": "Heimdall"
+    },
+    {
+      "id": "algiz",
+      "name": "Algiz",
+      "glyph": "ᛉ",
+      "aett": "Heimdall"
+    },
+    {
+      "id": "sowilo",
+      "name": "Sowilo",
+      "glyph": "ᛊ",
+      "aett": "Heimdall"
+    },
+    {
+      "id": "tiwaz",
+      "name": "Tiwaz",
+      "glyph": "ᛏ",
+      "aett": "Tyr"
+    },
+    {
+      "id": "berkano",
+      "name": "Berkano",
+      "glyph": "ᛒ",
+      "aett": "Tyr"
+    },
+    {
+      "id": "ehwaz",
+      "name": "Ehwaz",
+      "glyph": "ᛖ",
+      "aett": "Tyr"
+    },
+    {
+      "id": "mannaz",
+      "name": "Mannaz",
+      "glyph": "ᛗ",
+      "aett": "Tyr"
+    },
+    {
+      "id": "laguz",
+      "name": "Laguz",
+      "glyph": "ᛚ",
+      "aett": "Tyr"
+    },
+    {
+      "id": "ingwaz",
+      "name": "Ingwaz",
+      "glyph": "ᛜ",
+      "aett": "Tyr"
+    },
+    {
+      "id": "dagaz",
+      "name": "Dagaz",
+      "glyph": "ᛞ",
+      "aett": "Tyr"
+    },
+    {
+      "id": "othala",
+      "name": "Othala",
+      "glyph": "ᛟ",
+      "aett": "Tyr"
+    }
+  ]
+}
