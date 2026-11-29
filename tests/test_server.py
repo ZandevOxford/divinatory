@@ -1,0 +1,177 @@
+"""The tools driven through the MCP server, in process and over stdio."""
+
+from __future__ import annotations
+
+import os
+import sys
+from typing import Any
+
+import anyio
+import pytest
+from mcp.client.session import ClientSession
+from mcp.client.stdio import StdioServerParameters, stdio_client
+from mcp.server.mcpserver.exceptions import ToolError
+
+from mcp_divination import draws
+from mcp_divination.server import build_server
+
+SEED = "d1v1nat10n"
+
+
+@pytest.fixture(scope="module")
+def server():
+    return build_server()
+
+
+def call(server, name: str, **arguments: Any) -> Any:
+    """Call a tool and return its structured result, failing on tool errors."""
+    result = anyio.run(server.call_tool, name, arguments)
+    assert not result.is_error, result.content
+    return result.structured_content
+
+
+def call_expecting_error(server, name: str, **arguments: Any) -> str:
+    """Call a tool that should fail, returning the message the caller would see."""
+    with pytest.raises(ToolError) as raised:
+        anyio.run(server.call_tool, name, arguments)
+    return str(raised.value)
+
+
+def list_tools(server) -> dict[str, Any]:
+    return {tool.name: tool for tool in anyio.run(server.list_tools)}
+
+
+def test_tools_are_registered(server):
+    assert set(list_tools(server)) == {"secure_seed", "secure_random", "random", "deal"}
+
+
+def test_every_tool_is_described_and_read_only(server):
+    for tool in list_tools(server).values():
+        assert tool.description, tool.name
+        assert tool.annotations.read_only_hint, tool.name
+
+
+def test_only_the_seeded_tools_are_idempotent(server):
+    tools = list_tools(server)
+    assert tools["random"].annotations.idempotent_hint
+    assert tools["deal"].annotations.idempotent_hint
+    assert not tools["secure_seed"].annotations.idempotent_hint
+    assert not tools["secure_random"].annotations.idempotent_hint
+
+
+def test_schemas_offer_each_tool_only_its_kinds(server):
+    tools = list_tools(server)
+    assert tools["secure_random"].input_schema["properties"]["kind"]["enum"] == list(
+        draws.SECURE_KINDS
+    )
+    assert tools["random"].input_schema["properties"]["kind"]["enum"] == list(draws.STREAM_KINDS)
+
+
+def test_schemas_tell_clients_that_arguments_are_fixed(server):
+    for tool in list_tools(server).values():
+        assert tool.input_schema.get("additionalProperties") is False, tool.name
+
+
+def test_unknown_arguments_are_rejected(server):
+    """Guards a reach into the SDK; see server._forbid_unknown_arguments.
+
+    Failing means the server has quietly gone back to dropping arguments it
+    does not know, so that a misspelling gets an answer to a different question.
+    """
+    message = call_expecting_error(server, "secure_random", kind="integer", low=1, hgh=6)
+    assert "hgh" in message
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        {"kind": "integer", "low": True, "high": 6},
+        {"kind": "integer", "low": 1, "high": 6, "count": True},
+        {"kind": "choice", "items": [1, 2], "weights": [True, 1]},
+    ],
+)
+def test_booleans_are_not_numbers(server, arguments):
+    call_expecting_error(server, "random", seed=SEED, **arguments)
+
+
+def test_secure_seed(server):
+    seed = call(server, "secure_seed")["seed"]
+    assert len(seed) == 32
+    assert call(server, "random", seed=seed, kind="float")["algorithm"] == "v1"
+
+
+def test_secure_random(server):
+    result = call(server, "secure_random", kind="integer", low=1, high=6, count=10)
+    assert len(result["values"]) == 10
+
+
+def test_random_matches_the_request_layer(server):
+    arguments = {"kind": "choice", "items": ["a", "b"], "weights": [1, 3], "count": 5}
+    assert call(server, "random", seed=SEED, offset=2, **arguments) == draws.seeded_random(
+        SEED, offset=2, **arguments
+    )
+
+
+def test_deal_matches_the_request_layer(server):
+    assert call(server, "deal", seed=SEED, low=1, high=10, count=4) == draws.deal(
+        SEED, low=1, high=10, count=4
+    )
+
+
+def test_large_integers_go_in_and_out_as_strings(server):
+    result = call(server, "random", seed=SEED, kind="integer", low="0", high=str(2**64), count=2)
+    assert result["values"] == ["2717110248091310584", "8055982433325668191"]
+
+
+def test_an_error_is_a_sentence(server):
+    message = call_expecting_error(server, "deal", seed=SEED, offset=8, count=4, low=1, high=10)
+    assert "take a new seed" in message
+    assert "DivinationError" not in message
+
+
+def test_the_count_limit_is_in_the_schema(server):
+    count = list_tools(server)["random"].input_schema["properties"]["count"]
+    assert count["maximum"] == draws.MAX_COUNT
+    call_expecting_error(server, "random", seed=SEED, kind="float", count=draws.MAX_COUNT + 1)
+
+
+def test_the_server_over_stdio():
+    """End to end: the server as a process, spoken to by the SDK's own client."""
+    environment = dict(os.environ)
+    if not os.environ.get("MCP_DIVINATION_TEST_INSTALLED"):
+        source = os.path.join(os.path.dirname(os.path.dirname(__file__)), "src")
+        environment["PYTHONPATH"] = os.pathsep.join(
+            [source, *filter(None, [environment.get("PYTHONPATH")])]
+        )
+    parameters = StdioServerParameters(
+        command=sys.executable, args=["-m", "mcp_divination"], env=environment
+    )
+
+    async def drive():
+        async with stdio_client(parameters) as (reading, writing):
+            async with ClientSession(reading, writing) as session:
+                await session.initialize()
+                tools = await session.list_tools()
+                seed = (await session.call_tool("secure_seed", {})).structured_content["seed"]
+                first = await session.call_tool(
+                    "deal", {"seed": seed, "items": list("abcdef"), "count": 3}
+                )
+                rest = await session.call_tool(
+                    "deal",
+                    {
+                        "seed": seed,
+                        "items": list("abcdef"),
+                        "offset": first.structured_content["next_offset"],
+                        "count": 3,
+                    },
+                )
+                failed = await session.call_tool("random", {"seed": seed, "kind": "integer"})
+                return tools, first, rest, failed
+
+    tools, first, rest, failed = anyio.run(drive)
+    assert {tool.name for tool in tools.tools} == {"secure_seed", "secure_random", "random", "deal"}
+    dealt = first.structured_content["values"] + rest.structured_content["values"]
+    assert sorted(dealt) == list("abcdef")
+    assert rest.structured_content["remaining"] == 0
+    assert failed.is_error
+    assert "low is required" in failed.content[0].text

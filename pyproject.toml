@@ -21,7 +21,7 @@ classifiers = [
 # named so that the wheel and the sdist carry it.
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = ["mcp>=2.1", "tomlkit>=0.13"]
+dependencies = ["mcp>=2.1", "pydantic>=2", "tomlkit>=0.13"]
 
 [project.urls]
 Homepage = "https://github.com/ZandevOxford/mcp_divination"

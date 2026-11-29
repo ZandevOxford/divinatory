@@ -44,6 +44,14 @@ MESSAGES: dict[str, str] = {
         "a deck of {size} cannot deal {count} from position {offset}: each seed deals the "
         "deck once, so take a new seed to deal again"
     ),
+    "deal-exceeds-deck": "a deck of {size} cannot deal {count} items without repeating one",
+    "deck-ambiguous": "give the deck either as items or as low and high, not both",
+    "deck-missing": "give the deck as items, or as both low and high",
+    "weights-mismatch": "there are {weights} weights for {items} items: give one weight per item",
+    "argument-required": "{name} is required when kind is {kind!r}",
+    "argument-not-for-kind": "{name} does not apply when kind is {kind!r}",
+    "kind-unknown": "there is no kind {kind!r} here: the kinds are {kinds}",
+    "count-too-large": "count may be at most {limit}, but is {count}",
 }
 
 

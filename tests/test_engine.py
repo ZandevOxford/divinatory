@@ -272,4 +272,4 @@ def test_secure_deal_whole_deck():
 def test_secure_deal_past_the_end():
     with pytest.raises(DivinationError) as caught:
         secure_deal(5, 6)
-    assert caught.value.code == "deck-exhausted"
+    assert caught.value.code == "deal-exceeds-deck"

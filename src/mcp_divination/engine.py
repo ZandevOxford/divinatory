@@ -131,6 +131,16 @@ def weighted_index(rng: random.Random, weights: Sequence[int]) -> int:
     Integer weights only, so that the choice is exact and does not drift with
     floating-point rounding. A zero weight is allowed and never chosen.
     """
+    target = below(rng, check_weights(weights))
+    for position, weight in enumerate(weights):
+        if target < weight:
+            return position
+        target -= weight
+    raise AssertionError("unreachable: target is below the total")
+
+
+def check_weights(weights: Sequence[int]) -> int:
+    """The total of ``weights``, once they are known to be fit to choose by."""
     if not weights:
         raise DivinationError("weights-empty")
     for position, weight in enumerate(weights):
@@ -139,12 +149,7 @@ def weighted_index(rng: random.Random, weights: Sequence[int]) -> int:
     total = sum(weights)
     if total == 0:
         raise DivinationError("weights-all-zero")
-    target = below(rng, total)
-    for position, weight in enumerate(weights):
-        if target < weight:
-            return position
-        target -= weight
-    raise AssertionError("unreachable: target is below the total")
+    return total
 
 
 def choice[T](rng: random.Random, items: Sequence[T]) -> T:
@@ -213,7 +218,7 @@ def secure_deal(size: int, count: int) -> list[int]:
     _check_positive("size", size)
     _check_index("count", count)
     if count > size:
-        raise DivinationError("deck-exhausted", size=size, offset=0, count=count)
+        raise DivinationError("deal-exceeds-deck", size=size, count=count)
     rng = secure_source()
     swapped: dict[int, int] = {}
     result = []
@@ -306,6 +311,7 @@ __all__ = [
     "SHUFFLE_LIMIT",
     "KeyedPermutation",
     "below",
+    "check_weights",
     "choice",
     "deal",
     "integer",

@@ -20,6 +20,16 @@ server's own entry is written. Re-run it after moving or rebuilding the
 environment; `--dry-run` shows what would change. `mcp-divination uninit`
 takes the entries out again.
 
+## Tools
+
+* `secure_seed`: a fresh 128-bit seed, as hex.
+* `secure_random`: one-off integers, floats, choices from a list, or a deal
+  without repeats, from the operating system's secure source.
+* `random`: the same with a seed and offset, with replacement. Repeatable, and
+  continued across calls from the `next_offset` each result gives.
+* `deal`: a deck (a list, or the integers `low` to `high`) shuffled by a seed
+  and dealt without repeats, continued the same way.
+
 ## Development
 
 ```sh
