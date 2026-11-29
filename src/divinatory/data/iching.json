@@ -1,0 +1,638 @@
+{
+  "trigrams": [
+    {
+      "id": "qian",
+      "pinyin": "Qian",
+      "name": "Heaven",
+      "glyph": "☰",
+      "lines": "111"
+    },
+    {
+      "id": "dui",
+      "pinyin": "Dui",
+      "name": "Lake",
+      "glyph": "☱",
+      "lines": "110"
+    },
+    {
+      "id": "li",
+      "pinyin": "Li",
+      "name": "Fire",
+      "glyph": "☲",
+      "lines": "101"
+    },
+    {
+      "id": "zhen",
+      "pinyin": "Zhen",
+      "name": "Thunder",
+      "glyph": "☳",
+      "lines": "100"
+    },
+    {
+      "id": "xun",
+      "pinyin": "Xun",
+      "name": "Wind",
+      "glyph": "☴",
+      "lines": "011"
+    },
+    {
+      "id": "kan",
+      "pinyin": "Kan",
+      "name": "Water",
+      "glyph": "☵",
+      "lines": "010"
+    },
+    {
+      "id": "gen",
+      "pinyin": "Gen",
+      "name": "Mountain",
+      "glyph": "☶",
+      "lines": "001"
+    },
+    {
+      "id": "kun",
+      "pinyin": "Kun",
+      "name": "Earth",
+      "glyph": "☷",
+      "lines": "000"
+    }
+  ],
+  "hexagrams": [
+    {
+      "number": 1,
+      "name": "The Creative",
+      "pinyin": "Qian",
+      "glyph": "䷀",
+      "lines": "111111",
+      "lower": "qian",
+      "upper": "qian"
+    },
+    {
+      "number": 2,
+      "name": "The Receptive",
+      "pinyin": "Kun",
+      "glyph": "䷁",
+      "lines": "000000",
+      "lower": "kun",
+      "upper": "kun"
+    },
+    {
+      "number": 3,
+      "name": "Difficulty at the Beginning",
+      "pinyin": "Zhun",
+      "glyph": "䷂",
+      "lines": "100010",
+      "lower": "zhen",
+      "upper": "kan"
+    },
+    {
+      "number": 4,
+      "name": "Youthful Folly",
+      "pinyin": "Meng",
+      "glyph": "䷃",
+      "lines": "010001",
+      "lower": "kan",
+      "upper": "gen"
+    },
+    {
+      "number": 5,
+      "name": "Waiting",
+      "pinyin": "Xu",
+      "glyph": "䷄",
+      "lines": "111010",
+      "lower": "qian",
+      "upper": "kan"
+    },
+    {
+      "number": 6,
+      "name": "Conflict",
+      "pinyin": "Song",
+      "glyph": "䷅",
+      "lines": "010111",
+      "lower": "kan",
+      "upper": "qian"
+    },
+    {
+      "number": 7,
+      "name": "The Army",
+      "pinyin": "Shi",
+      "glyph": "䷆",
+      "lines": "010000",
+      "lower": "kan",
+      "upper": "kun"
+    },
+    {
+      "number": 8,
+      "name": "Holding Together",
+      "pinyin": "Bi",
+      "glyph": "䷇",
+      "lines": "000010",
+      "lower": "kun",
+      "upper": "kan"
+    },
+    {
+      "number": 9,
+      "name": "The Taming Power of the Small",
+      "pinyin": "Xiao Chu",
+      "glyph": "䷈",
+      "lines": "111011",
+      "lower": "qian",
+      "upper": "xun"
+    },
+    {
+      "number": 10,
+      "name": "Treading",
+      "pinyin": "Lü",
+      "glyph": "䷉",
+      "lines": "110111",
+      "lower": "dui",
+      "upper": "qian"
+    },
+    {
+      "number": 11,
+      "name": "Peace",
+      "pinyin": "Tai",
+      "glyph": "䷊",
+      "lines": "111000",
+      "lower": "qian",
+      "upper": "kun"
+    },
+    {
+      "number": 12,
+      "name": "Standstill",
+      "pinyin": "Pi",
+      "glyph": "䷋",
+      "lines": "000111",
+      "lower": "kun",
+      "upper": "qian"
+    },
+    {
+      "number": 13,
+      "name": "Fellowship with Men",
+      "pinyin": "Tong Ren",
+      "glyph": "䷌",
+      "lines": "101111",
+      "lower": "li",
+      "upper": "qian"
+    },
+    {
+      "number": 14,
+      "name": "Possession in Great Measure",
+      "pinyin": "Da You",
+      "glyph": "䷍",
+      "lines": "111101",
+      "lower": "qian",
+      "upper": "li"
+    },
+    {
+      "number": 15,
+      "name": "Modesty",
+      "pinyin": "Qian",
+      "glyph": "䷎",
+      "lines": "001000",
+      "lower": "gen",
+      "upper": "kun"
+    },
+    {
+      "number": 16,
+      "name": "Enthusiasm",
+      "pinyin": "Yu",
+      "glyph": "䷏",
+      "lines": "000100",
+      "lower": "kun",
+      "upper": "zhen"
+    },
+    {
+      "number": 17,
+      "name": "Following",
+      "pinyin": "Sui",
+      "glyph": "䷐",
+      "lines": "100110",
+      "lower": "zhen",
+      "upper": "dui"
+    },
+    {
+      "number": 18,
+      "name": "Work on What Has Been Spoiled",
+      "pinyin": "Gu",
+      "glyph": "䷑",
+      "lines": "011001",
+      "lower": "xun",
+      "upper": "gen"
+    },
+    {
+      "number": 19,
+      "name": "Approach",
+      "pinyin": "Lin",
+      "glyph": "䷒",
+      "lines": "110000",
+      "lower": "dui",
+      "upper": "kun"
+    },
+    {
+      "number": 20,
+      "name": "Contemplation",
+      "pinyin": "Guan",
+      "glyph": "䷓",
+      "lines": "000011",
+      "lower": "kun",
+      "upper": "xun"
+    },
+    {
+      "number": 21,
+      "name": "Biting Through",
+      "pinyin": "Shi He",
+      "glyph": "䷔",
+      "lines": "100101",
+      "lower": "zhen",
+      "upper": "li"
+    },
+    {
+      "number": 22,
+      "name": "Grace",
+      "pinyin": "Bi",
+      "glyph": "䷕",
+      "lines": "101001",
+      "lower": "li",
+      "upper": "gen"
+    },
+    {
+      "number": 23,
+      "name": "Splitting Apart",
+      "pinyin": "Bo",
+      "glyph": "䷖",
+      "lines": "000001",
+      "lower": "kun",
+      "upper": "gen"
+    },
+    {
+      "number": 24,
+      "name": "Return",
+      "pinyin": "Fu",
+      "glyph": "䷗",
+      "lines": "100000",
+      "lower": "zhen",
+      "upper": "kun"
+    },
+    {
+      "number": 25,
+      "name": "Innocence",
+      "pinyin": "Wu Wang",
+      "glyph": "䷘",
+      "lines": "100111",
+      "lower": "zhen",
+      "upper": "qian"
+    },
+    {
+      "number": 26,
+      "name": "The Taming Power of the Great",
+      "pinyin": "Da Chu",
+      "glyph": "䷙",
+      "lines": "111001",
+      "lower": "qian",
+      "upper": "gen"
+    },
+    {
+      "number": 27,
+      "name": "The Corners of the Mouth",
+      "pinyin": "Yi",
+      "glyph": "䷚",
+      "lines": "100001",
+      "lower": "zhen",
+      "upper": "gen"
+    },
+    {
+      "number": 28,
+      "name": "Preponderance of the Great",
+      "pinyin": "Da Guo",
+      "glyph": "䷛",
+      "lines": "011110",
+      "lower": "xun",
+      "upper": "dui"
+    },
+    {
+      "number": 29,
+      "name": "The Abysmal",
+      "pinyin": "Kan",
+      "glyph": "䷜",
+      "lines": "010010",
+      "lower": "kan",
+      "upper": "kan"
+    },
+    {
+      "number": 30,
+      "name": "The Clinging",
+      "pinyin": "Li",
+      "glyph": "䷝",
+      "lines": "101101",
+      "lower": "li",
+      "upper": "li"
+    },
+    {
+      "number": 31,
+      "name": "Influence",
+      "pinyin": "Xian",
+      "glyph": "䷞",
+      "lines": "001110",
+      "lower": "gen",
+      "upper": "dui"
+    },
+    {
+      "number": 32,
+      "name": "Duration",
+      "pinyin": "Heng",
+      "glyph": "䷟",
+      "lines": "011100",
+      "lower": "xun",
+      "upper": "zhen"
+    },
+    {
+      "number": 33,
+      "name": "Retreat",
+      "pinyin": "Dun",
+      "glyph": "䷠",
+      "lines": "001111",
+      "lower": "gen",
+      "upper": "qian"
+    },
+    {
+      "number": 34,
+      "name": "The Power of the Great",
+      "pinyin": "Da Zhuang",
+      "glyph": "䷡",
+      "lines": "111100",
+      "lower": "qian",
+      "upper": "zhen"
+    },
+    {
+      "number": 35,
+      "name": "Progress",
+      "pinyin": "Jin",
+      "glyph": "䷢",
+      "lines": "000101",
+      "lower": "kun",
+      "upper": "li"
+    },
+    {
+      "number": 36,
+      "name": "Darkening of the Light",
+      "pinyin": "Ming Yi",
+      "glyph": "䷣",
+      "lines": "101000",
+      "lower": "li",
+      "upper": "kun"
+    },
+    {
+      "number": 37,
+      "name": "The Family",
+      "pinyin": "Jia Ren",
+      "glyph": "䷤",
+      "lines": "101011",
+      "lower": "li",
+      "upper": "xun"
+    },
+    {
+      "number": 38,
+      "name": "Opposition",
+      "pinyin": "Kui",
+      "glyph": "䷥",
+      "lines": "110101",
+      "lower": "dui",
+      "upper": "li"
+    },
+    {
+      "number": 39,
+      "name": "Obstruction",
+      "pinyin": "Jian",
+      "glyph": "䷦",
+      "lines": "001010",
+      "lower": "gen",
+      "upper": "kan"
+    },
+    {
+      "number": 40,
+      "name": "Deliverance",
+      "pinyin": "Xie",
+      "glyph": "䷧",
+      "lines": "010100",
+      "lower": "kan",
+      "upper": "zhen"
+    },
+    {
+      "number": 41,
+      "name": "Decrease",
+      "pinyin": "Sun",
+      "glyph": "䷨",
+      "lines": "110001",
+      "lower": "dui",
+      "upper": "gen"
+    },
+    {
+      "number": 42,
+      "name": "Increase",
+      "pinyin": "Yi",
+      "glyph": "䷩",
+      "lines": "100011",
+      "lower": "zhen",
+      "upper": "xun"
+    },
+    {
+      "number": 43,
+      "name": "Break-through",
+      "pinyin": "Guai",
+      "glyph": "䷪",
+      "lines": "111110",
+      "lower": "qian",
+      "upper": "dui"
+    },
+    {
+      "number": 44,
+      "name": "Coming to Meet",
+      "pinyin": "Gou",
+      "glyph": "䷫",
+      "lines": "011111",
+      "lower": "xun",
+      "upper": "qian"
+    },
+    {
+      "number": 45,
+      "name": "Gathering Together",
+      "pinyin": "Cui",
+      "glyph": "䷬",
+      "lines": "000110",
+      "lower": "kun",
+      "upper": "dui"
+    },
+    {
+      "number": 46,
+      "name": "Pushing Upward",
+      "pinyin": "Sheng",
+      "glyph": "䷭",
+      "lines": "011000",
+      "lower": "xun",
+      "upper": "kun"
+    },
+    {
+      "number": 47,
+      "name": "Oppression",
+      "pinyin": "Kun",
+      "glyph": "䷮",
+      "lines": "010110",
+      "lower": "kan",
+      "upper": "dui"
+    },
+    {
+      "number": 48,
+      "name": "The Well",
+      "pinyin": "Jing",
+      "glyph": "䷯",
+      "lines": "011010",
+      "lower": "xun",
+      "upper": "kan"
+    },
+    {
+      "number": 49,
+      "name": "Revolution",
+      "pinyin": "Ge",
+      "glyph": "䷰",
+      "lines": "101110",
+      "lower": "li",
+      "upper": "dui"
+    },
+    {
+      "number": 50,
+      "name": "The Caldron",
+      "pinyin": "Ding",
+      "glyph": "䷱",
+      "lines": "011101",
+      "lower": "xun",
+      "upper": "li"
+    },
+    {
+      "number": 51,
+      "name": "The Arousing",
+      "pinyin": "Zhen",
+      "glyph": "䷲",
+      "lines": "100100",
+      "lower": "zhen",
+      "upper": "zhen"
+    },
+    {
+      "number": 52,
+      "name": "Keeping Still",
+      "pinyin": "Gen",
+      "glyph": "䷳",
+      "lines": "001001",
+      "lower": "gen",
+      "upper": "gen"
+    },
+    {
+      "number": 53,
+      "name": "Development",
+      "pinyin": "Jian",
+      "glyph": "䷴",
+      "lines": "001011",
+      "lower": "gen",
+      "upper": "xun"
+    },
+    {
+      "number": 54,
+      "name": "The Marrying Maiden",
+      "pinyin": "Gui Mei",
+      "glyph": "䷵",
+      "lines": "110100",
+      "lower": "dui",
+      "upper": "zhen"
+    },
+    {
+      "number": 55,
+      "name": "Abundance",
+      "pinyin": "Feng",
+      "glyph": "䷶",
+      "lines": "101100",
+      "lower": "li",
+      "upper": "zhen"
+    },
+    {
+      "number": 56,
+      "name": "The Wanderer",
+      "pinyin": "Lü",
+      "glyph": "䷷",
+      "lines": "001101",
+      "lower": "gen",
+      "upper": "li"
+    },
+    {
+      "number": 57,
+      "name": "The Gentle",
+      "pinyin": "Xun",
+      "glyph": "䷸",
+      "lines": "011011",
+      "lower": "xun",
+      "upper": "xun"
+    },
+    {
+      "number": 58,
+      "name": "The Joyous",
+      "pinyin": "Dui",
+      "glyph": "䷹",
+      "lines": "110110",
+      "lower": "dui",
+      "upper": "dui"
+    },
+    {
+      "number": 59,
+      "name": "Dispersion",
+      "pinyin": "Huan",
+      "glyph": "䷺",
+      "lines": "010011",
+      "lower": "kan",
+      "upper": "xun"
+    },
+    {
+      "number": 60,
+      "name": "Limitation",
+      "pinyin": "Jie",
+      "glyph": "䷻",
+      "lines": "110010",
+      "lower": "dui",
+      "upper": "kan"
+    },
+    {
+      "number": 61,
+      "name": "Inner Truth",
+      "pinyin": "Zhong Fu",
+      "glyph": "䷼",
+      "lines": "110011",
+      "lower": "dui",
+      "upper": "xun"
+    },
+    {
+      "number": 62,
+      "name": "Preponderance of the Small",
+      "pinyin": "Xiao Guo",
+      "glyph": "䷽",
+      "lines": "001100",
+      "lower": "gen",
+      "upper": "zhen"
+    },
+    {
+      "number": 63,
+      "name": "After Completion",
+      "pinyin": "Ji Ji",
+      "glyph": "䷾",
+      "lines": "101010",
+      "lower": "li",
+      "upper": "kan"
+    },
+    {
+      "number": 64,
+      "name": "Before Completion",
+      "pinyin": "Wei Ji",
+      "glyph": "䷿",
+      "lines": "010101",
+      "lower": "kan",
+      "upper": "li"
+    }
+  ]
+}

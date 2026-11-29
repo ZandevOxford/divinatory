@@ -54,6 +54,7 @@ MESSAGES: dict[str, str] = {
     "deck-ambiguous": ("give the deck one way: as items, as low and high, or as a built-in deck"),
     "deck-missing": "give the deck as items, as both low and high, or as a built-in deck",
     "deck-unknown": "there is no built-in deck {deck!r}: the decks are {decks}",
+    "method-unknown": "there is no casting method {method!r}: the methods are {methods}",
     "items-missing": "kind {kind!r} needs items, or a built-in deck to draw from",
     "weights-mismatch": "there are {weights} weights for {items} items: give one weight per item",
     "argument-required": "{name} is required when kind is {kind!r}",

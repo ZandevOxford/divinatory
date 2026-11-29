@@ -1,0 +1,180 @@
+{
+  "figures": [
+    {
+      "id": "via",
+      "name": "Via",
+      "english": "The Way",
+      "points": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "populus",
+      "name": "Populus",
+      "english": "The People",
+      "points": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "conjunctio",
+      "name": "Conjunctio",
+      "english": "Conjunction",
+      "points": [
+        2,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "carcer",
+      "name": "Carcer",
+      "english": "Prison",
+      "points": [
+        1,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "fortuna-major",
+      "name": "Fortuna Major",
+      "english": "Greater Fortune",
+      "points": [
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "fortuna-minor",
+      "name": "Fortuna Minor",
+      "english": "Lesser Fortune",
+      "points": [
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "acquisitio",
+      "name": "Acquisitio",
+      "english": "Gain",
+      "points": [
+        2,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "amissio",
+      "name": "Amissio",
+      "english": "Loss",
+      "points": [
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "laetitia",
+      "name": "Laetitia",
+      "english": "Joy",
+      "points": [
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "tristitia",
+      "name": "Tristitia",
+      "english": "Sorrow",
+      "points": [
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "puella",
+      "name": "Puella",
+      "english": "The Girl",
+      "points": [
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "puer",
+      "name": "Puer",
+      "english": "The Boy",
+      "points": [
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "albus",
+      "name": "Albus",
+      "english": "White",
+      "points": [
+        2,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "rubeus",
+      "name": "Rubeus",
+      "english": "Red",
+      "points": [
+        2,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "caput-draconis",
+      "name": "Caput Draconis",
+      "english": "Head of the Dragon",
+      "points": [
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "cauda-draconis",
+      "name": "Cauda Draconis",
+      "english": "Tail of the Dragon",
+      "points": [
+        1,
+        1,
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -14,6 +14,15 @@ an orientation of `null`. Naming a deck never changes which items a seed
 draws, only how they are given. The new `list_decks` tool describes the decks,
 and lists one deck's items in full.
 
+Casting. The new `cast` tool performs a whole divination, simulated step by
+step with every step reported: `iching-yarrow` (Zhu Xi's yarrow-stalk method,
+each stalk falling left or right evenly, which gives the classical odds of a
+line) and `iching-coins` (three coins, heads 3 and tails 2) give six lines,
+the changing lines, and the primary and relating hexagrams in King Wen order;
+`geomancy` strikes sixteen rows of marks and builds the shield chart from the
+Mothers to the Judge and Reconciler. Casts are seeded and continue from
+`next_offset` like `random`, at most 20 to a call.
+
 ## 0.1.0 - 2026-11-29
 
 First release: an MCP server giving AI agents an entropy source, in two

@@ -57,6 +57,7 @@ SEED_BITS = 128
 RANDOM = "random"
 DECK = "deck"
 FEISTEL = "feistel"
+CAST = "cast"
 
 
 def attribute_purpose(stream: str, name: str) -> str:
@@ -331,6 +332,7 @@ def _check_positive(name: str, value: object) -> None:
 
 __all__ = [
     "ALGORITHM",
+    "CAST",
     "DECK",
     "FEISTEL_ROUNDS",
     "MAX_KEYED_DECK",

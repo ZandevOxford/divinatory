@@ -46,6 +46,13 @@ request, never on the luck of the draw. Bounds are limited to
 The largest magnitude of a bound. Far beyond any real use, and well inside
 the digits Python will convert to and from a string.
 
+<a id="divinatory.draws.MAX_CASTS"></a>
+
+### divinatory.draws.MAX_CASTS *= 20*
+
+The most casts one call returns. A cast reports all its working, and a
+geomantic chart is a few kilobytes of JSON.
+
 <a id="divinatory.draws.MAX_COUNT"></a>
 
 ### divinatory.draws.MAX_COUNT *= 1000*
@@ -63,6 +70,17 @@ The largest integer every JSON client reads exactly.
 ### divinatory.draws.STREAM_KINDS *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Literal](https://docs.python.org/3/library/typing.html#typing.Literal)['integer', 'float', 'choice', 'deal'], ...]* *= ('integer', 'float', 'choice')*
 
 The kinds a random stream draws; a seeded deal is the `deal` tool instead.
+
+<a id="divinatory.draws.cast"></a>
+
+### divinatory.draws.cast(seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), method: [str](https://docs.python.org/3/builtins/stdtypes.html#str), \*, offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) = 0, count: [int](https://docs.python.org/3/builtins/functions.html#int) = 1) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
+
+Positions `offset` onwards of the `method` casts of `seed`.
+
+Each position is one whole cast from its own generator, so a cast depends
+only on the seed, the method and its position, like a value of a random
+stream. The methods' streams are separate: one seed's third yarrow cast and
+third coin cast share nothing.
 
 <a id="divinatory.draws.deal"></a>
 

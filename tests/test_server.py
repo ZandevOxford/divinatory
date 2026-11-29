@@ -48,6 +48,7 @@ def test_tools_are_registered(server):
         "random",
         "deal",
         "list_decks",
+        "cast",
     }
 
 
@@ -202,6 +203,7 @@ def test_the_server_over_stdio():
         "random",
         "deal",
         "list_decks",
+        "cast",
     }
     dealt = first.structured_content["values"] + rest.structured_content["values"]
     assert sorted(dealt) == list("abcdef")
@@ -239,3 +241,15 @@ def tools_idempotent(server, name) -> bool:
 
 def test_an_unknown_deck_is_refused(server):
     call_expecting_error(server, "deal", seed=SEED, deck="ogham")
+
+
+def test_cast_matches_the_request_layer(server):
+    assert call(server, "cast", seed=SEED, method="iching-yarrow", count=2) == draws.cast(
+        SEED, "iching-yarrow", count=2
+    )
+
+
+def test_cast_offers_only_its_methods(server):
+    schema = list_tools(server)["cast"].input_schema["properties"]
+    assert schema["method"]["enum"] == ["iching-yarrow", "iching-coins", "geomancy"]
+    assert schema["count"]["maximum"] == draws.MAX_CASTS

@@ -41,7 +41,7 @@ from collections.abc import Callable, Sequence
 from random import Random
 from typing import Any, Literal
 
-from . import decks, engine
+from . import casting, decks, engine
 from .errors import DivinationError
 
 Kind = Literal["integer", "float", "choice", "deal"]
@@ -53,6 +53,10 @@ SECURE_KINDS: tuple[Kind, ...] = (*STREAM_KINDS, "deal")
 
 MAX_COUNT = 1000
 """The most values one call returns: a result lands in a context window."""
+
+MAX_CASTS = 20
+"""The most casts one call returns. A cast reports all its working, and a
+geomantic chart is a few kilobytes of JSON."""
 
 SAFE_INTEGER = 2**53 - 1
 """The largest integer every JSON client reads exactly."""
@@ -182,6 +186,23 @@ def deal(
     result["size"] = encode(size)
     result["remaining"] = encode(size - offset - count)
     return result
+
+
+def cast(seed: str, method: str, *, offset: int | str = 0, count: int = 1) -> dict[str, Any]:
+    """Positions ``offset`` onwards of the ``method`` casts of ``seed``.
+
+    Each position is one whole cast from its own generator, so a cast depends
+    only on the seed, the method and its position, like a value of a random
+    stream. The methods' streams are separate: one seed's third yarrow cast and
+    third coin cast share nothing.
+    """
+    procedure = casting.method(method)
+    _check_count(count, MAX_CASTS)
+    offset = _offset(offset)
+    purpose = f"{engine.CAST}/{method}"
+    engine.seeded_source(seed, purpose, offset)  # checks the seed and offset
+    values = [procedure(engine.seeded_source(seed, purpose, offset + n)) for n in range(count)]
+    return _seeded_result(seed, offset, count, values, _integer_encoder(offset + count))
 
 
 # --- Building a draw -------------------------------------------------------
@@ -329,13 +350,13 @@ def _check_kind(kind: str, allowed: tuple[Kind, ...]) -> None:
         raise DivinationError("kind-unknown", kind=kind, kinds=", ".join(allowed))
 
 
-def _check_count(count: int) -> None:
+def _check_count(count: int, limit: int = MAX_COUNT) -> None:
     if not isinstance(count, int) or isinstance(count, bool):
         raise DivinationError("not-an-integer", name="count", value=count)
     if count < 1:
         raise DivinationError("not-positive", name="count", value=count)
-    if count > MAX_COUNT:
-        raise DivinationError("count-too-large", count=count, limit=MAX_COUNT)
+    if count > limit:
+        raise DivinationError("count-too-large", count=count, limit=limit)
 
 
 def _check_arguments(kind: Kind, arguments: dict[str, object]) -> None:
@@ -346,12 +367,14 @@ def _check_arguments(kind: Kind, arguments: dict[str, object]) -> None:
 
 __all__ = [
     "BOUND_LIMIT",
+    "MAX_CASTS",
     "MAX_COUNT",
     "SAFE_INTEGER",
     "SECURE_KINDS",
     "STREAM_KINDS",
     "Kind",
     "StreamKind",
+    "cast",
     "deal",
     "list_decks",
     "secure_random",

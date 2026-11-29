@@ -10,7 +10,8 @@ Entropy
 
 :mod:`divinatory.engine` is the two sources, secure and seeded, and the
 draws made from them. :mod:`divinatory.decks` is the built-in decks, loaded
-from data files in the package. :mod:`divinatory.draws` is the requests the
+from data files in the package, and :mod:`divinatory.casting` the casting
+procedures, the I Ching and geomancy. :mod:`divinatory.draws` is the requests the
 tools answer, checked and drawn, with no MCP in it, so that what a tool does
 can be tested without a server.
 
@@ -19,6 +20,7 @@ can be tested without a server.
 
    engine
    decks
+   casting
    draws
 
 Failures

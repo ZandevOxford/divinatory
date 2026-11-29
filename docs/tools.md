@@ -26,6 +26,10 @@ Built-in decks (list_decks) are named with deck: tarot, runes, playing cards,
 dice and a coin. Each value is then an object with the item's fields, plus any
 attributes drawn with it, such as a tarot card's orientation; these repeat
 with the seed like the items, and can be ignored when not wanted.
+
+cast performs a whole divination by a traditional procedure: the I Ching by
+yarrow stalks or three coins, or a geomantic chart. Each cast reports every
+step of its working along with the outcome, and is seeded like random.
 ```
 
 ## `secure_seed`
@@ -105,6 +109,25 @@ Deal from a deck without repeats: the deck is items, the integers low to high, o
 - `algorithm` (string; required) — Version of the algorithm; results repeat only within one
 - `size` (integer or string; required) — Items in the deck
 - `remaining` (integer or string; required) — Items still to deal for this seed
+
+## `cast`
+
+Cast a divination by a traditional procedure, simulated step by step: 'iching-yarrow' (Zhu Xi's yarrow-stalk method) or 'iching-coins' (three coins) give six lines, the changing lines and the primary and relating hexagrams in King Wen order; 'geomancy' gives the sixteen rows of marks and the whole shield chart, Mothers to Judge and Reconciler. Every step of the working is reported. Seeded: the same seed, method and offset always give the same cast, and casts continue from next_offset.
+
+### Parameters
+
+- `seed` (string; required) — Any string; secure_seed gives a fresh one. The same seed repeats results
+- `method` ("iching-yarrow" or "iching-coins" or "geomancy"; required) — The procedure to follow
+- `offset` (string; default "0") — Position in the stream to start at, from 0, as decimal digits such as "0"; pass the last next_offset back as given
+- `count` (integer; default 1; minimum 1; maximum 20) — How many casts to make, at most 20
+
+### Returns
+
+- `values` (array[value]; required) — The values drawn
+- `seed` (string; required) — The seed drawn from
+- `offset` (integer or string; required) — Position of the first value
+- `next_offset` (integer or string; required) — The offset that continues this stream
+- `algorithm` (string; required) — Version of the algorithm; results repeat only within one
 
 ## `list_decks`
 

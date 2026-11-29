@@ -33,14 +33,18 @@ takes the entries out again.
 * `list_decks`: the built-in decks, which `deal`, `random` and `secure_random`
   take as `deck`: tarot, Elder Futhark runes, playing cards, dice and a coin.
   Tarot cards and runes come upright or reversed, repeatably.
+* `cast`: a whole divination by a traditional procedure, simulated step by
+  step with all the working reported: the I Ching by yarrow stalks or three
+  coins, or a geomantic shield chart. Seeded, like `random`.
 
 ## Documentation
 
 * **[The MCP tools](https://github.com/ZandevOxford/divinatory/blob/main/docs/tools.md)**: every tool's parameters, defaults and
   results, and the instructions the server gives a client.
 * **[The command line](https://github.com/ZandevOxford/divinatory/blob/main/docs/cli.md)**: `divinatory init` and `uninit`.
-* **[The built-in decks](https://github.com/ZandevOxford/divinatory/blob/main/docs/decks.md)**: every deck's items, their
-  fields and ids, and how reversals are drawn.
+* **[Decks and casting methods](https://github.com/ZandevOxford/divinatory/blob/main/docs/decks.md)**: every deck's items,
+  how reversals are drawn, and how each casting method works, with the
+  hexagrams and geomantic figures.
 * **[The API reference](https://github.com/ZandevOxford/divinatory/blob/main/docs/reference.md)**: the Python package, module by
   module.
 

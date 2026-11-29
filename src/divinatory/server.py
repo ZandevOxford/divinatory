@@ -14,8 +14,8 @@ from mcp.server.mcpserver.utilities.func_metadata import ArgModelBase
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, WithJsonSchema
 
-from . import __version__, decks, draws, messages
-from .draws import MAX_COUNT, Kind, StreamKind
+from . import __version__, casting, decks, draws, messages
+from .draws import MAX_CASTS, MAX_COUNT, Kind, StreamKind
 from .errors import DivinationError
 from .install import is_server_marker
 
@@ -35,6 +35,10 @@ Built-in decks (list_decks) are named with deck: tarot, runes, playing cards,
 dice and a coin. Each value is then an object with the item's fields, plus any
 attributes drawn with it, such as a tarot card's orientation; these repeat
 with the seed like the items, and can be ignored when not wanted.
+
+cast performs a whole divination by a traditional procedure: the I Ching by
+yarrow stalks or three coins, or a geomantic chart. Each cast reports every
+step of its working along with the outcome, and is seeded like random.
 """
 
 
@@ -119,6 +123,7 @@ Weights = Annotated[
     Field(description="Non-negative integer weights, one per item; omitted means equal"),
 ]
 DeckName = Literal[*decks.builtin()]  # type: ignore[valid-type]
+MethodName = Literal[*casting.METHODS]  # type: ignore[valid-type]
 Deck = Annotated[
     DeckName | None,
     Field(
@@ -296,6 +301,30 @@ def build_server() -> MCPServer:
                 seed, offset=offset, count=count, items=items, low=low, high=high, deck=deck
             )
         )
+
+    @server.tool(
+        annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
+        description=(
+            "Cast a divination by a traditional procedure, simulated step by step: "
+            "'iching-yarrow' (Zhu Xi's yarrow-stalk method) or 'iching-coins' (three "
+            "coins) give six lines, the changing lines and the primary and relating "
+            "hexagrams in King Wen order; 'geomancy' gives the sixteen rows of marks "
+            "and the whole shield chart, Mothers to Judge and Reconciler. Every step "
+            "of the working is reported. Seeded: the same seed, method and offset "
+            "always give the same cast, and casts continue from next_offset."
+        ),
+    )
+    @_reported
+    def cast(
+        seed: Seed,
+        method: Annotated[MethodName, Field(description="The procedure to follow")],
+        offset: Offset = "0",
+        count: Annotated[
+            StrictInt,
+            Field(description=f"How many casts to make, at most {MAX_CASTS}", ge=1, le=MAX_CASTS),
+        ] = 1,
+    ) -> SeededResult:
+        return SeededResult(**draws.cast(seed, method, offset=offset, count=count))
 
     @server.tool(
         annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
