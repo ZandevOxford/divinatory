@@ -1,0 +1,82 @@
+<a id="module-mcp_divination.draws"></a>
+
+<a id="mcp-divination-draws"></a>
+
+# mcp_divination.draws
+
+The requests the tools answer, checked and drawn, with JSON-ready results.
+
+Between the MCP server and [`mcp_divination.engine`](engine.md#module-mcp_divination.engine), with no MCP in it, so
+that what a tool does can be tested without a server. The server's job is only
+to declare the arguments and render a `DivinationError` as a sentence.
+
+A request names a *kind* of draw and the arguments that kind takes:
+
+* `integer`: `low` and `high`, both included.
+* `float`: nothing; a float in `[0, 1)`.
+* `choice`: `items`, and optionally integer `weights`, one per item.
+* `deal`: a deck, either `items` or the integers `low` to `high`, dealt
+  without repeats. Seeded deals are their own tool, so this kind is only for
+  the secure source.
+
+An argument that does not belong to the kind is refused rather than ignored: a
+caller who sent one meant something by it, and silently dropping it would
+answer a different question from the one asked.
+
+Integers in JSON lose precision above 2\*\*53 in some clients, so a bound or an
+offset may be given as a string of decimal digits, and one given as a JSON
+integer beyond 2\*\*53 - 1 is refused: it may already have been rounded on the
+way, and nothing here could tell. When a range reaches
+beyond that a result gives *every* value in it as a string, along with a
+deck's size, remaining count and offsets: the type of a result depends on the
+request, never on the luck of the draw. Bounds are limited to
+[`BOUND_LIMIT`](#mcp_divination.draws.BOUND_LIMIT), which keeps every value writable as a string.
+
+<a id="mcp_divination.draws.BOUND_LIMIT"></a>
+
+### mcp_divination.draws.BOUND_LIMIT *= 179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216*
+
+The largest magnitude of a bound. Far beyond any real use, and well inside
+the digits Python will convert to and from a string.
+
+<a id="mcp_divination.draws.MAX_COUNT"></a>
+
+### mcp_divination.draws.MAX_COUNT *= 1000*
+
+The most values one call returns: a result lands in a context window.
+
+<a id="mcp_divination.draws.SAFE_INTEGER"></a>
+
+### mcp_divination.draws.SAFE_INTEGER *= 9007199254740991*
+
+The largest integer every JSON client reads exactly.
+
+<a id="mcp_divination.draws.STREAM_KINDS"></a>
+
+### mcp_divination.draws.STREAM_KINDS *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Literal](https://docs.python.org/3/library/typing.html#typing.Literal)['integer', 'float', 'choice', 'deal'], ...]* *= ('integer', 'float', 'choice')*
+
+The kinds a random stream draws; a seeded deal is the `deal` tool instead.
+
+<a id="mcp_divination.draws.deal"></a>
+
+### mcp_divination.draws.deal(seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), \*, offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) = 0, count: [int](https://docs.python.org/3/builtins/functions.html#int) = 1, items: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, low: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, high: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
+
+Positions `offset` onwards of the deck shuffled by `seed`, without repeats.
+
+<a id="mcp_divination.draws.secure_random"></a>
+
+### mcp_divination.draws.secure_random(kind: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)['integer', 'float', 'choice', 'deal'], \*, count: [int](https://docs.python.org/3/builtins/functions.html#int) = 1, low: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, high: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, items: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, weights: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[int](https://docs.python.org/3/builtins/functions.html#int)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
+
+`count` one-off values of `kind` from the secure source.
+
+<a id="mcp_divination.draws.secure_seed"></a>
+
+### mcp_divination.draws.secure_seed() → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
+
+A new seed for the seeded tools.
+
+<a id="mcp_divination.draws.seeded_random"></a>
+
+### mcp_divination.draws.seeded_random(seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), kind: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)['integer', 'float', 'choice', 'deal'], \*, offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) = 0, count: [int](https://docs.python.org/3/builtins/functions.html#int) = 1, low: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, high: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, items: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, weights: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[int](https://docs.python.org/3/builtins/functions.html#int)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
+
+Positions `offset` onwards of the random stream of `seed`, with replacement.

@@ -31,6 +31,23 @@ takes the entries out again.
 * `deal`: a deck (a list, or the integers `low` to `high`) shuffled by a seed
   and dealt without repeats, continued the same way.
 
+## Documentation
+
+* **[The MCP tools](docs/tools.md)**: every tool's parameters, defaults and
+  results, and the instructions the server gives a client.
+* **[The command line](docs/cli.md)**: `mcp-divination init` and `uninit`.
+* **[The API reference](docs/reference.md)**: the Python package, module by
+  module.
+
+All three are generated from the source and committed. After changing a
+docstring, a tool or the command line, regenerate them; the tests fail until
+they match:
+
+```sh
+pip install -e ".[docs]"
+make -C docs documents
+```
+
 ## Development
 
 ```sh

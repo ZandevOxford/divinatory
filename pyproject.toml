@@ -39,6 +39,10 @@ dev = [
     "ruff>=0.6",
     "twine>=5",
 ]
+# For regenerating `docs/` with `make -C docs documents`. `sphinx-markdown-builder`
+# is needed even for the HTML build, because `docs/sphinx/conf.py` names it in
+# `extensions`.
+docs = ["sphinx>=8", "furo", "sphinx-markdown-builder>=0.6.11"]
 
 [project.scripts]
 mcp-divination = "mcp_divination.cli:main"
