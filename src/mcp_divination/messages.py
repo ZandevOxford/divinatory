@@ -45,6 +45,8 @@ MESSAGES: dict[str, str] = {
         "deck once, so take a new seed to deal again"
     ),
     "deal-exceeds-deck": "a deck of {size} cannot deal {count} items without repeating one",
+    "deck-too-large": "a seeded deck may hold at most 2^512 items",
+    "bound-too-large": "{name} must be no larger than 2^1024 either way",
     "deck-ambiguous": "give the deck either as items or as low and high, not both",
     "deck-missing": "give the deck as items, or as both low and high",
     "weights-mismatch": "there are {weights} weights for {items} items: give one weight per item",

@@ -17,10 +17,12 @@ An argument that does not belong to the kind is refused rather than ignored: a
 caller who sent one meant something by it, and silently dropping it would
 answer a different question from the one asked.
 
-Integers in JSON lose precision above 2**53 in some clients, so a bound may be
-given as a string of decimal digits, and when a range reaches beyond that a
-result gives *every* value in it as a string: the type of a result depends on
-the request, never on the luck of the draw.
+Integers in JSON lose precision above 2**53 in some clients, so a bound or an
+offset may be given as a string of decimal digits, and when a range reaches
+beyond that a result gives *every* value in it as a string, along with a
+deck's size, remaining count and offsets: the type of a result depends on the
+request, never on the luck of the draw. Bounds are limited to
+:data:`BOUND_LIMIT`, which keeps every value writable as a string.
 """
 
 from __future__ import annotations
@@ -45,6 +47,10 @@ MAX_COUNT = 1000
 
 SAFE_INTEGER = 2**53 - 1
 """The largest integer every JSON client reads exactly."""
+
+BOUND_LIMIT = 2**1024
+"""The largest magnitude of a bound. Far beyond any real use, and well inside
+the digits Python will convert to and from a string."""
 
 _DECIMAL = re.compile(r"-?[0-9]+")
 
@@ -91,7 +97,7 @@ def seeded_random(
     seed: str,
     kind: Kind,
     *,
-    offset: int = 0,
+    offset: int | str = 0,
     count: int = 1,
     low: int | str | None = None,
     high: int | str | None = None,
@@ -103,15 +109,16 @@ def seeded_random(
     _check_count(count)
     arguments = {"low": low, "high": high, "items": items, "weights": weights}
     _check_arguments(kind, arguments)
+    offset = _offset(offset)
     draw = _drawer(kind, low, high, items, weights)
     values = engine.random_stream(seed, offset, count, draw)
-    return _seeded_result(seed, offset, count, values)
+    return _seeded_result(seed, offset, count, values, _integer_encoder(offset + count))
 
 
 def deal(
     seed: str,
     *,
-    offset: int = 0,
+    offset: int | str = 0,
     count: int = 1,
     items: Sequence[Any] | None = None,
     low: int | str | None = None,
@@ -119,11 +126,13 @@ def deal(
 ) -> dict[str, Any]:
     """Positions ``offset`` onwards of the deck shuffled by ``seed``, without repeats."""
     _check_count(count)
+    offset = _offset(offset)
     size, value_at = _deck(items, low, high)
     indices = engine.deal(seed, size, offset, count)
-    result = _seeded_result(seed, offset, count, [value_at(index) for index in indices])
-    result["size"] = _integer_encoder(size)(size)
-    result["remaining"] = _integer_encoder(size)(size - offset - count)
+    encode = _integer_encoder(size)
+    result = _seeded_result(seed, offset, count, [value_at(index) for index in indices], encode)
+    result["size"] = encode(size)
+    result["remaining"] = encode(size - offset - count)
     return result
 
 
@@ -150,8 +159,8 @@ def _drawer(
     weights = list(weights)
     if len(weights) != len(items):
         raise DivinationError("weights-mismatch", weights=len(weights), items=len(items))
-    engine.check_weights(weights)
-    return lambda rng: items[engine.weighted_index(rng, weights)]
+    chooser = engine.weighted_chooser(weights)
+    return lambda rng: items[chooser(rng)]
 
 
 def _deck(
@@ -182,6 +191,19 @@ def _bound(name: str, value: int | str | None, kind: Kind) -> int:
     """An integer bound, given as a JSON integer or as a string of decimal digits."""
     if value is None:
         raise DivinationError("argument-required", name=name, kind=kind)
+    bound = _integer(name, value)
+    if abs(bound) > BOUND_LIMIT:
+        raise DivinationError("bound-too-large", name=name)
+    return bound
+
+
+def _offset(value: int | str) -> int:
+    """An offset, which the engine checks once it is an integer."""
+    return _integer("offset", value) if isinstance(value, str) else value  # type: ignore[return-value]
+
+
+def _integer(name: str, value: object) -> int:
+    """A JSON integer, or one written as a string of decimal digits."""
     if isinstance(value, str):
         if _DECIMAL.fullmatch(value):
             try:
@@ -209,12 +231,14 @@ def _items(kind: Kind, items: Sequence[Any] | None) -> list[Any]:
     return list(items)
 
 
-def _seeded_result(seed: str, offset: int, count: int, values: list[Any]) -> dict[str, Any]:
+def _seeded_result(
+    seed: str, offset: int, count: int, values: list[Any], encode: Callable[[int], int | str]
+) -> dict[str, Any]:
     return {
         "values": values,
         "seed": seed,
-        "offset": offset,
-        "next_offset": offset + count,
+        "offset": encode(offset),
+        "next_offset": encode(offset + count),
         "algorithm": engine.ALGORITHM,
     }
 
@@ -243,6 +267,7 @@ def _check_arguments(kind: Kind, arguments: dict[str, object]) -> None:
 
 
 __all__ = [
+    "BOUND_LIMIT",
     "MAX_COUNT",
     "SAFE_INTEGER",
     "SECURE_KINDS",

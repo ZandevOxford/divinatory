@@ -24,7 +24,9 @@ Every draw function takes a :class:`random.Random`, and
 
 from __future__ import annotations
 
+import bisect
 import hashlib
+import itertools
 import json
 import random
 import secrets
@@ -43,6 +45,11 @@ larger ones from a keyed permutation, which costs the same at any position."""
 FEISTEL_ROUNDS = 8
 """Rounds of the keyed permutation. Four already make a Feistel network with a
 pseudo-random round function a pseudo-random permutation; eight is margin."""
+
+MAX_KEYED_DECK = 2**512
+"""The largest deck a seeded deal can deal. The keyed permutation's round
+function is one SHA-256 digest, so each half of its width can be at most 256
+bits; a wider deck would be mixed only in part, or not at all."""
 
 SEED_BITS = 128
 
@@ -131,12 +138,18 @@ def weighted_index(rng: random.Random, weights: Sequence[int]) -> int:
     Integer weights only, so that the choice is exact and does not drift with
     floating-point rounding. A zero weight is allowed and never chosen.
     """
-    target = below(rng, check_weights(weights))
-    for position, weight in enumerate(weights):
-        if target < weight:
-            return position
-        target -= weight
-    raise AssertionError("unreachable: target is below the total")
+    return weighted_chooser(weights)(rng)
+
+
+def weighted_chooser(weights: Sequence[int]) -> Callable[[random.Random], int]:
+    """:func:`weighted_index` for ``weights``, checked once and drawn many times.
+
+    The chosen index is the first whose running total of weights exceeds a
+    uniform target below the whole total.
+    """
+    total = check_weights(weights)
+    running = list(itertools.accumulate(weights))
+    return lambda rng: bisect.bisect_right(running, below(rng, total))
 
 
 def check_weights(weights: Sequence[int]) -> int:
@@ -199,6 +212,8 @@ def deal(seed: str, size: int, offset: int, count: int) -> list[int]:
     _check_positive("size", size)
     _check_index("offset", offset)
     _check_index("count", count)
+    if size > MAX_KEYED_DECK:
+        raise DivinationError("deck-too-large", size=size)
     if offset + count > size:
         raise DivinationError("deck-exhausted", size=size, offset=offset, count=count)
     # Pass 0. A reshuffle into further passes would use index ``offset // size``.
@@ -241,6 +256,8 @@ class KeyedPermutation:
 
     def __init__(self, seed: str, size: int, *, pass_index: int = 0) -> None:
         _check_positive("size", size)
+        if size > MAX_KEYED_DECK:
+            raise DivinationError("deck-too-large", size=size)
         self.size = size
         width = max(2, (size - 1).bit_length())
         width += width % 2
@@ -306,6 +323,7 @@ __all__ = [
     "ALGORITHM",
     "DECK",
     "FEISTEL_ROUNDS",
+    "MAX_KEYED_DECK",
     "RANDOM",
     "SEED_BITS",
     "SHUFFLE_LIMIT",
@@ -322,5 +340,6 @@ __all__ = [
     "seeded_source",
     "shuffle",
     "unit_float",
+    "weighted_chooser",
     "weighted_index",
 ]

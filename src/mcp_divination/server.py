@@ -43,8 +43,10 @@ def _forbid_unknown_arguments() -> None:
     ``additionalProperties: false`` into the published schemas.
 
     It reaches into the SDK, which offers no supported way to ask for strict
-    arguments; ``test_unknown_arguments_are_rejected`` fails if a later SDK
-    stops honouring it.
+    arguments, and so it is process-wide: importing this module makes every
+    tool registered afterwards on *any* ``MCPServer`` in the process strict,
+    not only these. ``test_unknown_arguments_are_rejected`` fails if a later
+    SDK stops honouring it.
     """
     ArgModelBase.model_config["extra"] = "forbid"
 
@@ -74,8 +76,13 @@ Seed = Annotated[
 # Strict, so that JSON true is refused rather than read as 1: a boolean where a
 # number belongs is the caller's mistake, and the engine refuses one too.
 Offset = Annotated[
-    StrictInt,
-    Field(description="Position in the stream to start at; pass the last next_offset", ge=0),
+    StrictInt | str,
+    Field(
+        description=(
+            "Position in the stream to start at, from 0; pass the last next_offset. "
+            "A string of decimal digits is accepted, for offsets beyond 2^53"
+        )
+    ),
 ]
 Count = Annotated[
     StrictInt,
@@ -128,8 +135,8 @@ class SecureResult(_Result):
 class SeededResult(_Result):
     values: Annotated[list[Any], Field(description="The values drawn")]
     seed: Annotated[str, Field(description="The seed drawn from")]
-    offset: Annotated[int, Field(description="Position of the first value")]
-    next_offset: Annotated[int, Field(description="The offset that continues this stream")]
+    offset: Annotated[int | str, Field(description="Position of the first value")]
+    next_offset: Annotated[int | str, Field(description="The offset that continues this stream")]
     algorithm: Annotated[
         str, Field(description="Version of the algorithm; results repeat only within one")
     ]

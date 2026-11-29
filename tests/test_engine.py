@@ -273,3 +273,19 @@ def test_secure_deal_past_the_end():
     with pytest.raises(DivinationError) as caught:
         secure_deal(5, 6)
     assert caught.value.code == "deal-exceeds-deck"
+
+
+def test_a_keyed_permutation_past_its_limit_is_refused():
+    with pytest.raises(DivinationError) as caught:
+        KeyedPermutation(SEED, engine.MAX_KEYED_DECK + 1)
+    assert caught.value.code == "deck-too-large"
+
+
+def test_the_weighted_chooser_follows_the_running_totals():
+    # The first index whose running total exceeds the target, so a zero weight
+    # is never chosen, wherever it is.
+    weights = [0, 2, 0, 1, 0]
+    rng = random.Random(1)
+    counts = Counter(engine.weighted_chooser(weights)(rng) for _ in range(3000))
+    assert set(counts) == {1, 3}
+    assert 1800 < counts[1] < 2200
