@@ -2,7 +2,7 @@
 
 Notable changes to `divinatory`. This project follows [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.1.0 - 2026-11-29
 
 First release: an MCP server giving AI agents an entropy source, in two
 halves.
