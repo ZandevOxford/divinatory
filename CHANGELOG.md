@@ -1,0 +1,28 @@
+# Changelog
+
+Notable changes to `divinatory`. This project follows [semantic versioning](https://semver.org).
+
+## Unreleased
+
+First release: an MCP server giving AI agents an entropy source, in two
+halves.
+
+The secure source is the operating system's. `secure_seed` returns a fresh
+128-bit seed as hex, and `secure_random` gives one-off integers, floats,
+choices from a list (optionally weighted), or a deal without repeats.
+
+The seeded tools are repeatable and keep no state between calls. `random`
+draws integers, floats or choices with replacement, and `deal` shuffles a
+deck, either a list or the integers `low` to `high`, and deals it without
+repeats; each seed deals a deck once. The same seed, offset and arguments
+always give the same values, and a stream continues across calls from the
+`next_offset` each result returns. Results name their algorithm, `v1`, which
+is built on `getrandbits` alone so that it does not move with the Python
+version; a change to any seeded value will come with a new algorithm version.
+
+Integers beyond 2^53 travel intact: bounds and offsets are taken as decimal
+strings, and values that may exceed 2^53 are returned as strings.
+
+`divinatory init` registers the server with Claude Code and GitHub Copilot
+CLI (`.mcp.json`), Codex (`.codex/config.toml`) and Cursor
+(`.cursor/mcp.json`), and `divinatory uninit` takes the entries out again.

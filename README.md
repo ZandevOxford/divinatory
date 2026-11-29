@@ -33,10 +33,10 @@ takes the entries out again.
 
 ## Documentation
 
-* **[The MCP tools](docs/tools.md)**: every tool's parameters, defaults and
+* **[The MCP tools](https://github.com/ZandevOxford/divinatory/blob/main/docs/tools.md)**: every tool's parameters, defaults and
   results, and the instructions the server gives a client.
-* **[The command line](docs/cli.md)**: `divinatory init` and `uninit`.
-* **[The API reference](docs/reference.md)**: the Python package, module by
+* **[The command line](https://github.com/ZandevOxford/divinatory/blob/main/docs/cli.md)**: `divinatory init` and `uninit`.
+* **[The API reference](https://github.com/ZandevOxford/divinatory/blob/main/docs/reference.md)**: the Python package, module by
   module.
 
 All three are generated from the source and committed. After changing a
