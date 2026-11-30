@@ -16,7 +16,9 @@ use, and how it was transcribed) and what each field of an entry holds
 `transcription` note says where anything was changed.
 
 A source names what it `applies_to`: deck ids, `iching` or `geomancy`.
-It need not cover every item: there is no traditional reading of a joker.
+It need not cover every item; an item it leaves out gets `None`. Foli gives no
+reading of the jokers, so his source carries a `note` for them instead, which
+its `fields` and `transcription` mark as the package's words, not the book's.
 
 A malformed file is a bug in the package rather than a request to refuse, so
 loading raises [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueError) and the suite loads every source.

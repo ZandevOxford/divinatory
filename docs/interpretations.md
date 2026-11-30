@@ -19,7 +19,7 @@ Interpretations are off unless asked for, because they make a result much longer
 
 A result with interpretations also has `sources`, which credits each book, says where its text
 was read from, and explains what each field of its entries holds. There are no interpretations
-for runes, dice, the coin, the jokers or a caller's own items. Asking for them is refused rather
+for runes, dice, the coin or a caller's own items. Asking for them is refused rather
 than answered with nothing.
 
 - [The books](#the-books)
@@ -62,6 +62,11 @@ II. Foli gives no reversed meanings for a full pack. The sevens to the aces also
 meanings from Chapter III, for the reduced pack of 32: `selected_pack` (upright) and
 `selected_pack_reversed`. Foli writes each pair as one sentence, and it is split at his
 "; reversed,".
+
+Foli says nothing about the jokers, so in `cards-jokers` each joker has only a `note`, which is
+this package's and not his: "Foli gives no reading of the jokers. In card games a joker is
+commonly a wild card, standing for any card." It is the one text in these sources that no book
+printed.
 
 ### I Ching: Legge
 

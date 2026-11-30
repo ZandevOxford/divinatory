@@ -57,9 +57,15 @@ def test_waite_interprets_every_tarot_card():
             assert entry["picture"] and entry["additional"], card
 
 
-def test_foli_interprets_every_card_but_the_jokers():
+def test_foli_interprets_every_card_and_notes_the_jokers():
     foli = SOURCES["foli"]
-    assert set(foli.items) == _ids("cards") == _ids("cards-jokers") - {"joker-red", "joker-black"}
+    jokers = {"joker-red", "joker-black"}
+    assert set(foli.items) == _ids("cards-jokers") == _ids("cards") | jokers
+    # The jokers' entries are the package's note, never Foli's text, and only they have one.
+    noted = {card for card, entry in foli.items.items() if "note" in entry}
+    assert noted == jokers
+    assert all(set(foli.items[card]) == {"note"} for card in jokers)
+    assert foli.fields["note"].startswith("Not Foli's")
     selected = {card for card, entry in foli.items.items() if "selected_pack" in entry}
     # The selected pack of thirty-two: sevens to aces.
     ranks = {"7", "8", "9", "10", "jack", "queen", "king", "ace"}
@@ -158,10 +164,13 @@ def test_a_deal_carries_each_cards_text_and_credits_the_book():
     assert result["sources"]["waite"]["credit"].startswith("Arthur Edward Waite")
 
 
-def test_a_joker_has_no_reading():
+def test_a_joker_carries_the_note_in_a_draw_and_a_lookup_alike():
     result = draws.seeded_random(SEED, "choice", deck="cards-jokers", count=200, interpret=True)
     jokers = [value for value in result["values"] if value["id"].startswith("joker")]
-    assert jokers and all(value["interpretation"] == {"foli": None} for value in jokers)
+    assert jokers
+    for value in jokers:
+        looked_up = interpretations.interpret("cards-jokers", value["id"])["interpretations"]
+        assert value["interpretation"] == looked_up == {"foli": SOURCES["foli"].items[value["id"]]}
 
 
 def test_secure_random_interprets_too():

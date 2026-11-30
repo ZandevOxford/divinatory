@@ -33,6 +33,8 @@ Tarot* for tarot, Foli's *Fortune-Telling by Cards* for playing cards, Legge's
 changing line), and Hartmann's *Astrological Geomancy* for the geomantic
 figures. The new `interpret` tool looks up any item's texts, and `list_decks`
 names the books for each deck. There are none for runes, dice or the coin.
+Foli is silent on the jokers, so each carries a `note` of the package's own,
+marked as not his.
 
 The published schema for `offset` no longer allows a minus sign, which the
 tools always refused.

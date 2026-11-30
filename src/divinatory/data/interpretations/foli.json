@@ -12,12 +12,13 @@
     "pages": "Chapter II, pp. 22-25; Chapter III, pp. 28-29",
     "scan": "https://archive.org/details/fortunetellingby00foli",
     "copyright": "Public domain: published in 1900. Under life plus 70 years, a work whose author cannot be identified passes out of copyright 70 years after publication; and the attribution sometimes made, to Sir Arthur Pearson, would put his death in 1921.",
-    "transcription": "Read from the Boston Public Library scan by eye and checked word by word against two OCRs of it. As printed, except one broken letter: 'orrespondence' (clubs, ace, reversed, in Chapter III) is given as 'correspondence'."
+    "transcription": "Read from the Boston Public Library scan by eye and checked word by word against two OCRs of it. As printed, except one broken letter: 'orrespondence' (clubs, ace, reversed, in Chapter III) is given as 'correspondence'. The jokers' entries are not Foli's: see 'note'."
   },
   "fields": {
     "meaning": "Chapter II, 'Significations of the Cards': the meaning in a full pack of 52. Foli gives no reversed meanings for the full pack.",
     "selected_pack": "Chapter III, 'The Selected Pack of Thirty-two Cards' (sevens to aces only): the meaning upright. Foli gives both in one sentence, upright first, then '; reversed,' and the reversed meaning; they are split there, each as printed.",
-    "selected_pack_reversed": "The same, reversed."
+    "selected_pack_reversed": "The same, reversed.",
+    "note": "Not Foli's: this package's note where his book is silent, given for the jokers only."
   },
   "items": {
     "clubs-ace": {
@@ -239,6 +240,12 @@
       "meaning": "A dark man. Ambitious and successful in the higher walks of life.",
       "selected_pack": "A widower, an unscrupulous lawyer, impossible as a friend and dangerous as an enemy",
       "selected_pack_reversed": "the desire to work evil without the power."
+    },
+    "joker-red": {
+      "note": "Foli gives no reading of the jokers. In card games a joker is commonly a wild card, standing for any card."
+    },
+    "joker-black": {
+      "note": "Foli gives no reading of the jokers. In card games a joker is commonly a wild card, standing for any card."
     }
   }
 }
