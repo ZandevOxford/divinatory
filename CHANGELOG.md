@@ -2,7 +2,7 @@
 
 Notable changes to `divinatory`. This project follows [semantic versioning](https://semver.org).
 
-## Unreleased
+## 0.2.0 - 2026-11-30
 
 Built-in decks. `deal`, `random` and `secure_random` take a `deck` in place
 of a list: `tarot` (Rider-Waite-Smith), `runes` (Elder Futhark), `cards` and
