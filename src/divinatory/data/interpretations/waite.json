@@ -1,0 +1,502 @@
+{
+  "id": "waite",
+  "applies_to": [
+    "tarot"
+  ],
+  "source": {
+    "author": "Arthur Edward Waite",
+    "title": "The Pictorial Key to the Tarot",
+    "publisher": "William Rider & Son, London",
+    "first_published": "1910",
+    "edition": "reprint of 1922",
+    "pages": "Part III, §§ 2-4",
+    "scan": "https://commons.wikimedia.org/wiki/File:The_Pictorial_Key_to_the_Tarot.pdf",
+    "copyright": "Public domain: Waite died in 1942, so the term of life plus 70 years ended in 2012, and the book was published in the United States before 1930.",
+    "transcription": "Taken from the validated Wikisource transcription and checked against the scan, word by word by OCR comparison and by eye where they differed. Two errors of the transcription are corrected from the scan; Waite's own text is otherwise as printed, misprints included."
+  },
+  "fields": {
+    "waite_title": "The trump's name as Waite gives it, where it differs from the deck's (8 Fortitude, 20 The Last Judgment).",
+    "picture": "Waite's description of the card's picture (lesser arcana only).",
+    "meaning": "The divinatory meaning, upright.",
+    "reversed": "The divinatory meaning, reversed. Waite gives none for the Two of Cups.",
+    "additional": "Waite's 'additional meanings' of the lesser arcana (§ 4), upright.",
+    "additional_reversed": "The same, reversed, where given."
+  },
+  "items": {
+    "major-0": {
+      "meaning": "Folly, mania, extravagance, intoxication, delirium, frenzy, bewrayment.",
+      "reversed": "Negligence, absence, distribution, carelessness, apathy, nullity, vanity."
+    },
+    "major-1": {
+      "meaning": "Skill, diplomacy, address, subtlety; sickness, pain, loss, disaster, snares of enemies; self-confidence, will; the Querent, if male.",
+      "reversed": "Physician, Magus, mental disease, disgrace, disquiet."
+    },
+    "major-2": {
+      "meaning": "Secrets, mystery, the future as yet unrevealed; the woman who interests the Querent, if male; the Querent herself, if female; silence, tenacity; mystery, wisdom, science.",
+      "reversed": "Passion, moral or physical ardour, conceit, surface knowledge."
+    },
+    "major-3": {
+      "meaning": "Fruitfulness, action, initiative, length of days; the unknown, clandestine; also difficulty, doubt, ignorance.",
+      "reversed": "Light, truth, the unravelling of involved matters, public rejoicings; according to another reading, vacillation."
+    },
+    "major-4": {
+      "meaning": "Stability, power, protection, realization; a great person; aid, reason, conviction; also authority and will.",
+      "reversed": "Benevolence, compassion, credit; also confusion to enemies, obstruction, immaturity."
+    },
+    "major-5": {
+      "meaning": "Marriage, alliance, captivity, servitude; by another account, mercy and goodness; inspiration; the man to whom the Querent has recourse.",
+      "reversed": "Society, good understanding, concord, over-kindness, weakness."
+    },
+    "major-6": {
+      "meaning": "Attraction, love, beauty, trials overcome.",
+      "reversed": "Failure, foolish designs. Another account speaks of marriage frustrated and contrarieties of all kinds."
+    },
+    "major-7": {
+      "meaning": "Succour, providence; also war, triumph, presumption, vengeance, trouble.",
+      "reversed": "Riot, quarrel, dispute, litigation, defeat."
+    },
+    "major-8": {
+      "waite_title": "Fortitude",
+      "meaning": "Power, energy, action, courage, magnanimity; also complete success and honours.",
+      "reversed": "Despotism, abuse of power, weakness, discord, sometimes even disgrace."
+    },
+    "major-9": {
+      "meaning": "Prudence, circumspection; also and especially treason, dissimulation, roguery, corruption.",
+      "reversed": "Concealment, disguise, policy, fear, unreasoned caution."
+    },
+    "major-10": {
+      "meaning": "Destiny, fortune, success, elevation, luck, felicity.",
+      "reversed": "Increase, abundance, superfluity."
+    },
+    "major-11": {
+      "meaning": "Equity, rightness, probity, executive; triumph of the deserving side in law.",
+      "reversed": "Law in all its departments, legal complications, bigotry, bias, excessive severity."
+    },
+    "major-12": {
+      "meaning": "Wisdom, circumspection, discernment, trials, sacrifice, intuition, divination, prophecy.",
+      "reversed": "Selfishness, the crowd, body politic."
+    },
+    "major-13": {
+      "meaning": "End, mortality, destruction, corruption; also, for a man, the loss of a benefactor; for a woman, many contrarieties; for a maid, failure of marriage projects.",
+      "reversed": "Inertia, sleep, lethargy, petrifaction, somnambulism; hope destroyed."
+    },
+    "major-14": {
+      "meaning": "Economy, moderation, frugality, management, accommodation.",
+      "reversed": "Things connected with churches, religions, sects, the priesthood, sometimes even the priest who will marry the Querent; also disunion, unfortunate combinations, competing interests."
+    },
+    "major-15": {
+      "meaning": "Ravage, violence, vehemence, extraordinary efforts, force, fatality; that which is predestined but is not for this reason evil.",
+      "reversed": "Evil fatality, weakness, pettiness, blindness."
+    },
+    "major-16": {
+      "meaning": "Misery, distress, indigence, adversity, calamity, disgrace, deception, ruin. It is a card in particular of unforeseen catastrophe.",
+      "reversed": "According to one account, the same in a lesser degree; also oppression, imprisonment, tyranny."
+    },
+    "major-17": {
+      "meaning": "Loss, theft, privation, abandonment; another reading says—hope and bright prospects,",
+      "reversed": "Arrogance, haughtiness, impotence."
+    },
+    "major-18": {
+      "meaning": "Hidden enemies, danger, calumny, darkness, terror, deception, occult forces, error.",
+      "reversed": "Instability, inconstancy, silence, lesser degrees of deception and error."
+    },
+    "major-19": {
+      "meaning": "Material happiness, fortunate marriage, contentment.",
+      "reversed": "The same in a lesser sense."
+    },
+    "major-20": {
+      "waite_title": "The Last Judgment",
+      "meaning": "Change of position, renewal, outcome. Another account specifies total loss though lawsuit.",
+      "reversed": "Weakness, pusillanimity; simplicity; also deliberation, decision, sentence."
+    },
+    "major-21": {
+      "meaning": "Assured success, recompense, voyage, route, emigration, flight, change of place.",
+      "reversed": "Inertia, fixity, stagnation, permanence."
+    },
+    "wands-ace": {
+      "picture": "A hand issuing from a cloud grasps a stout wand or club.",
+      "meaning": "Creation, invention, enterprise, the powers which result in these; principle, beginning, source; birth, family, origin, and in a sense the virility which is behind them; the starting point of enterprises; according to another account, money, fortune, inheritance.",
+      "reversed": "Fall, decadence, ruin, perdition, to perish; also a certain clouded joy.",
+      "additional": "Calamities of all kinds.",
+      "additional_reversed": "A sign of birth."
+    },
+    "wands-2": {
+      "picture": "A tall man looks from a battlemented roof over sea and shore; he holds a globe in his right hand, while a staff in his left rests on the battlement; another is fixed in a ring. The Rose and Cross and Lily should be noticed on the left side.",
+      "meaning": "Between the alternative readings there is no marriage possible; on the one hand, riches, fortune, magnificence; on the other, physical suffering, disease, chagrin, sadness, mortification. The design gives one suggestion; here is a lord overlooking his dominion and alternately contemplating a globe; it looks like the malady, the mortification, the sadness of Alexander amidst the grandeur of this world's wealth.",
+      "reversed": "Surprise, wonder, enchantment, emotion, trouble, fear.",
+      "additional": "A young lady may expect trivial disappointments."
+    },
+    "wands-3": {
+      "picture": "A calm, stately personage, with his back turned, looking from a cliff's edge at ships passing over the sea. Three staves are planted in the ground, and he leans slightly on one of them.",
+      "meaning": "He symbolizes established strength, enterprise, effort, trade, commerce, discovery; those are his ships, bearing his merchandise, which are sailing over the sea. The card also signifies able co-operation in business, as if the successful merchant prince were looking from his side towards yours with a view to help you.",
+      "reversed": "The end of troubles, suspension or cessation of adversity, toil and disappointment.",
+      "additional": "A very good card; collaboration will favour enterprise."
+    },
+    "wands-4": {
+      "picture": "From the four great staves planted in the foreground there is a great garland suspended; two female figures uplift nose-gays; at their side is a bridge over a moat, leading to an old manorial house.",
+      "meaning": "They are for once almost on the surface—country life, haven of refuge, a species of domestic harvest-home, repose, concord, harmony, prosperity, peace, and the perfected work of these.",
+      "reversed": "The meaning remains unaltered; it is prosperity, increase, felicity, beauty, embellishment.",
+      "additional": "Unexpected good fortune.",
+      "additional_reversed": "A married woman will have beautiful children."
+    },
+    "wands-5": {
+      "picture": "A posse of youths, who are brandishing staves, as if in sport or strife. It is mimic warfare, and hereto correspond the",
+      "meaning": "Imitation, as, for example, sham fight, but also the strenuous competition and struggle of the search after riches and fortune. In this sense it connects with the battle of life. Hence some attributions say that it is a card of gold, gain, opulence.",
+      "reversed": "Litigation, disputes, trickery, contradiction.",
+      "additional": "Success in financial speculation.",
+      "additional_reversed": "Quarrels may be turned to advantage."
+    },
+    "wands-6": {
+      "picture": "A laurelled horseman bears one staff adorned with a laurel crown; footmen with staves are at his side.",
+      "meaning": "The card has been so designed that it can cover several significations; on the surface, it is a victor triumphing, but it is also great news, such as might be carried in state by the King's courier; it is expectation crowned with its own desire, the crown of hope, and so forth.",
+      "reversed": "Apprehension, fear, as of a victorious enemy at the gate; treachery, disloyalty, as of gates being opened to the enemy; also indefinite delay.",
+      "additional": "Servants may lose the confidence of their masters; a young lady may be betrayed by a friend.",
+      "additional_reversed": "Fulfilment of deferred hope."
+    },
+    "wands-7": {
+      "picture": "A young man on a craggy eminence brandishing a staff; six other staves are raised towards him from below.",
+      "meaning": "It is a card of valour, for, on the surface, six are attacking one, who has, however, the vantage position. On the intellectual plane, it signifies discussion, wordy strife; in business—negotiations, war of trade, barter, competition. It is further a card of success, for the combatant is on the top and his enemies may be unable to reach him.",
+      "reversed": "Perplexity, embarrassments, anxiety. It is also a caution against indecision.",
+      "additional": "A dark child."
+    },
+    "wands-8": {
+      "picture": "The card represents motion through the immovable—a flight of wands through an open country; but they draw to the term of their course. That which they signify is at hand; it may be even on the threshold.",
+      "meaning": "Activity in undertakings, the path of such activity, swiftness, as that of an express messenger; great haste, great hope, speed towards an end which promises assured felicity; generally, that which is on the move; also the arrows of love.",
+      "reversed": "Arrows of jealousy, internal dispute, stingings of conscience, quarrels; and domestic disputes for persons who are married.",
+      "additional": "Domestic disputes for a married person."
+    },
+    "wands-9": {
+      "picture": "The figure leans upon his staff and has an expectant look, as if awaiting an enemy. Behind are eight other staves—erect, in orderly disposition, like a palisade.",
+      "meaning": "The card signifies strength in opposition. If attacked, the person will meet an onslaught boldly; and his build shews that he may prove a formidable antagonist. With this main significance there are all its possible adjuncts—delay, suspension, adjournment.",
+      "reversed": "Obstacles, adversity, calamity.",
+      "additional": "Generally speaking, a bad card."
+    },
+    "wands-10": {
+      "picture": "A man oppressed by the weight of the ten staves which he is carrying.",
+      "meaning": "A card of many significances, and some of the readings cannot be harmonized. I set aside that which connects it with honour and good faith. The chief meaning is oppression simply, but it is also fortune, gain, any kind of success, and then it is the oppression of these things. It is also a card of false-seeming, disguise, perfidy. The place which the figure is approaching may suffer from the rods that he carries. Success is stultified if the Nine of Swords follows, and if it is a question of a lawsuit, there will be certain loss.",
+      "reversed": "Contrarieties, difficulties, intrigues, and their analogies.",
+      "additional": "Difficulties and contradictions, if near a good card."
+    },
+    "wands-page": {
+      "picture": "In a scene similar to the former, a young man stands in the act of proclamation. He is unknown but faithful, and his tidings are strange.",
+      "meaning": "Dark young man, faithful, a lover, an envoy, a postman. Beside a man, he will bear favourable testimony concerning him. A dangerous rival, if followed by the Page of Cups. Has the chief qualities of his suit. He may signify family intelligence.",
+      "reversed": "Anecdotes, announcements, evil news. Also indecision and the instability which accompanies it.",
+      "additional": "Young man of family in search of young lady.",
+      "additional_reversed": "Bad news."
+    },
+    "wands-knight": {
+      "picture": "He is shewn as if upon a journey, armed with a short wand, and although mailed is not on a warlike errand. He is passing mounds or pyramids. The motion of the horse is a key to the character of its rider, and suggests the precipitate mood, or things connected therewith.",
+      "meaning": "Departure, absence, flight, emigration. A dark young man, friendly. Change of residence.",
+      "reversed": "Rupture, division, interruption, discord.",
+      "additional": "A bad card; according to some readings, alienation.",
+      "additional_reversed": "For a woman, marriage, but probably frustrated."
+    },
+    "wands-queen": {
+      "picture": "The Wands throughout this suit are always in leaf, as it is a suit of life and animation. Emotionally and otherwise, the Queen's personality corresponds to that of the King, but is more magnetic.",
+      "meaning": "A dark woman, countrywoman, friendly, chaste, loving, honourable. If the card beside her signifies a man, she is well disposed towards him; if a woman, she is interested in the Querent. Also, love of money, or a certain success in business.",
+      "reversed": "Good, economical, obliging, serviceable. Signifies also—but in certain positions and in the neighbourhood of other cards tending in such directions—opposition, jealousy, even deceit and infidelity.",
+      "additional": "A good harvest, which may be taken in several senses.",
+      "additional_reversed": "Good-will towards the Querent, but without the opportunity to exercise it."
+    },
+    "wands-king": {
+      "picture": "The physical and emotional nature to which this card is attributed is dark, ardent, lithe, animated, impassioned, noble. The King uplifts a flowering wand, and wears, like his three correspondences in the remaining suits, what is called a cap of maintenance beneath his crown. He connects with the symbol of the lion, which is emblazoned on the back of his throne.",
+      "meaning": "Dark man, friendly, countryman, generally married, honest and conscientious. The card always signifies honesty, and may mean news concerning an unexpected heritage to fall in before very long.",
+      "reversed": "Good, but severe; austere, yet tolerant.",
+      "additional": "Generally favourable; may signify a good marriage.",
+      "additional_reversed": "Advice that should be followed."
+    },
+    "cups-ace": {
+      "picture": "The waters are beneath, and thereon are water-lilies; the hand issues from the cloud, holding in its palm the cup, from which four streams are pouring; a dove, bearing in its bill a cross-marked Host, descends to place the Wafer in the Cup; the dew of water is falling on all sides. It is an intimation of that which may lie behind the Lesser Arcana",
+      "meaning": "House of the true heart, joy, content, abode, nourishment, abundance, fertility; Holy Table, felicity hereof.",
+      "reversed": "House of the false heart, mutation, instability, revolution.",
+      "additional": "Inflexible will, unalterable law.",
+      "additional_reversed": "Unexpected change of position."
+    },
+    "cups-2": {
+      "picture": "A youth and maiden are pledging one another, and above their cups rises the Caduceus of Hermes, between the great wings of which there appears a lion's head. It is a variant of a sign which is found in a few old examples of this card. Some curious emblematical meanings are attached to it, but they do not concern us in this place.",
+      "meaning": "Love, passion, friendship, affinity, union, concord, sympathy, the interrelation of the sexes, and—as a suggestion apart from all offices of divination—that desire which is not in Nature, but by which Nature is sanctified.",
+      "additional": "Favourable in things of pleasure and business, as well as love; also wealth and honour.",
+      "additional_reversed": "Passion."
+    },
+    "cups-3": {
+      "picture": "Maidens in a garden-ground with cups uplifted, as if pledging one another.",
+      "meaning": "The conclusion of any matter in plenty, perfection and merriment; happy issue, victory, fulfilment, solace, healing.",
+      "reversed": "Expedition, dispatch, achievement, end. It signifies also the side of excess in physical enjoyment, and the pleasures of the senses.",
+      "additional": "Unexpected advancement for a military man.",
+      "additional_reversed": "Consolation, cure. end of the business."
+    },
+    "cups-4": {
+      "picture": "A young man is seated under a tree and contemplates three cups set on the grass before him; an arm issuing from a cloud offers him another cup. His expression notwithstanding is one of discontent with his environment.",
+      "meaning": "Weariness, disgust, aversion, imaginary vexations, as if the wine of this world had caused satiety only; another wine, as if a fairy gift, is now offered the wastrel, but he sees no consolation therein. This is also a card of blended pleasure.",
+      "reversed": "Novelty, presage, new instruction, new relations.",
+      "additional": "Contrarieties.",
+      "additional_reversed": "Presentiment."
+    },
+    "cups-5": {
+      "picture": "A dark, cloaked figure, looking sideways at three prone cups; two others stand upright behind him; a bridge is in the background, leading to a small keep or holding.",
+      "meaning": "It is a card of loss, but something remains over; three have been taken, but two are left; it is a card of inheritance, patrimony, transmission, but not corresponding to expectations; with some interpreters it is a card of marriage, but not without bitterness or frustration.",
+      "reversed": "News, alliances, affinity, consanguinity, ancestry, return, false projects.",
+      "additional": "Generally favourable; a happy marriage; also patrimony, legacies, gifts, success in enterprise.",
+      "additional_reversed": "Return of some relative who has not been seen for long."
+    },
+    "cups-6": {
+      "picture": "Children in an old garden, their cups filled with flowers.",
+      "meaning": "A card of the past and of memories, looking back, as—for example—on childhood; happiness, enjoyment, but coming rather from the past; things that have vanished. Another reading reverses this, giving new relations, new knowledge, new environment, and then the children are disporting in an unfamiliar precinct.",
+      "reversed": "The future, renewal, that which will come to pass presently.",
+      "additional": "Pleasant memories.",
+      "additional_reversed": "Inheritance to fall in quickly."
+    },
+    "cups-7": {
+      "picture": "Strange chalices of vision, but the images are more especially those of the fantastic spirit.",
+      "meaning": "Fairy favours, images of reflection, sentiment, imagination, things seen in the glass of contemplation; some attainment in these degrees, but nothing permanent or substantial is suggested.",
+      "reversed": "Desire, will, determination, project.",
+      "additional": "Fair child; idea, design, resolve, movement.",
+      "additional_reversed": "Success, if accompanied by the Three of Cups."
+    },
+    "cups-8": {
+      "picture": "A man of dejected aspect is deserting the cups of his felicity, enterprise, under-taking or previous concern.",
+      "meaning": "The card speaks for itself on the surface, but other readings are entirely antithetical—giving joy, mildness, timidity, honour, modesty. In practice, it is usually found that the card shews the decline of a matter, or that a matter which has been thought to be important is really of slight consequence—either for good or evil.",
+      "reversed": "Great joy, happiness, feasting.",
+      "additional": "Marriage with a fair woman.",
+      "additional_reversed": "Perfect satisfaction."
+    },
+    "cups-9": {
+      "picture": "A goodly personage has feasted to his heart's content, and abundant refreshment of wine is on the arched counter behind him, seeming to indicate that the future is also assured. The picture offers the material side only, but there are other aspects.",
+      "meaning": "Concord, contentment, physical *bien-être;* also victory, success, advantage; satisfaction for the Querent or person for whom the consultation is made.",
+      "reversed": "Truth, loyalty, liberty; but the readings vary and include mistakes, imperfections, etc.",
+      "additional": "Of good augury for military men.",
+      "additional_reversed": "Good business."
+    },
+    "cups-10": {
+      "picture": "Appearance of Cups in a rainbow; it is contemplated in wonder and ecstacy by a man and woman below, evidently husband and wife. His right arm is about her; his left is raised upward; she raises her right arm. The two children dancing near them have not observed the prodigy but are happy after their own manner. There is a home-scene beyond.",
+      "meaning": "Contentment, repose of the entire heart; the perfection of that state; also perfection of human love and friendship; if with several picture-cards, a person who is taking charge of the Querent's interests; also the town, village or country inhabited by the Querent.",
+      "reversed": "Repose of the false heart, indignation, violence.",
+      "additional": "For a male Querent, a good marriage and one beyond his expectations.",
+      "additional_reversed": "Sorrow; also a serious quarrel."
+    },
+    "cups-page": {
+      "picture": "A fair, pleasing, somewhat effeminate page, of studious and intent aspect, contemplates a fish rising from a cup to look at him. It is the pictures of the mind taking form.",
+      "meaning": "Fair young man, one impelled to render service and with whom the Querent will be connected; a studious youth; news, message; application, reflection, meditation; also these things directed to business.",
+      "reversed": "Taste, inclination, attachment, seduction, deception, artifice.",
+      "additional": "Good augury; also a young man who is unfortunate in love.",
+      "additional_reversed": "Obstacles of all kinds."
+    },
+    "cups-knight": {
+      "picture": "Graceful, but not warlike; riding quietly, wearing a winged helmet, referring to those higher graces of the imagination which sometimes characterize this card. He too is a dreamer, but the images of the side of sense haunt him in his vision.",
+      "meaning": "Arrival, approach—sometimes that of a messenger; advances, proposition, demeanour, invitation, incitement.",
+      "reversed": "Trickery, artifice, subtlety, swindling, duplicity, fraud.",
+      "additional": "A visit from a friend, who will bring unexpected money to the Querent.",
+      "additional_reversed": "Irregularity."
+    },
+    "cups-queen": {
+      "picture": "Beautiful, fair, dreamy—as one who sees visions in a cup. This is, however, only one of her aspects; she sees, but she also acts, and her activity feeds her dream.",
+      "meaning": "Good, fair woman; honest, devoted woman, who will do service to the Querent; loving intelligence, and hence the gift of vision; success, happiness, pleasure; also wisdom, virtue; a perfect spouse and a good mother.",
+      "reversed": "The accounts vary; good woman; otherwise, distinguished woman but one not to be trusted; perverse woman; vice, dishonour, depravity.",
+      "additional": "Sometimes denotes a woman of equivocal character.",
+      "additional_reversed": "A rich marriage for a man and a distinguished one for a woman."
+    },
+    "cups-king": {
+      "picture": "He holds a short sceptre in his left hand and a great cup in his right; his throne is set upon the sea; on one side a ship is riding and on the other a dolphin is leaping. The implicit is that the Sign of the Cup naturally refers to water, which appears in all the court cards.",
+      "meaning": "Fair man, man of business, law, or divinity; responsible, disposed to oblige the Querent; also equity, art and science, including those who profess science, law and art; creative intelligence.",
+      "reversed": "Dishonest, double-dealing man; roguery, exaction, injustice, vice, scandal, pillage, considerable loss.",
+      "additional": "Beware of ill-will on the part of a man of position, and of hypocrisy pretending to help.",
+      "additional_reversed": "Loss."
+    },
+    "swords-ace": {
+      "picture": "A hand issues from a cloud, grasping a sword, the point of which is encircled by a crown.",
+      "meaning": "Triumph, the excessive degree in everything, conquest, triumph of force. It is a card of great force, in love as well as in hatred. The crown may carry a much higher significance than comes usually within the sphere of fortune-telling.",
+      "reversed": "The same, but the results are disastrous; another account says—conception, childbirth, augmentation, multiplicity.",
+      "additional": "Great prosperity or great misery.",
+      "additional_reversed": "Marriage broken off, for a woman, through her own imprudence."
+    },
+    "swords-2": {
+      "picture": "A hoodwinked female figure balances two swords upon her shoulders.",
+      "meaning": "Conformity and the equipoise which it suggests, courage, friendship, concord in a state of arms; another reading gives tenderness, affection, intimacy. The suggestion of harmony and other favourable readings must be considered in a qualified manner, as Swords generally are not symbolical of beneficent forces in human affairs.",
+      "reversed": "Imposture, falsehood, duplicity, disloyalty.",
+      "additional": "Gifts for a lady, influential protection for a man in search of help.",
+      "additional_reversed": "Dealings with rogues."
+    },
+    "swords-3": {
+      "picture": "Three swords piercing a heart; cloud and rain behind.",
+      "meaning": "Removal, absence, delay, division, rupture, dispersion, and all that the design signifies naturally, being too simple and obvious to call for specific enumeration.",
+      "reversed": "Mental alienation, error, loss, distraction, disorder, confusion.",
+      "additional": "For a woman, the flight of her lover.",
+      "additional_reversed": "A meeting with one whom the Querent has compromised; also a nun."
+    },
+    "swords-4": {
+      "picture": "The effigy of a knight in the attitude of prayer, at full length upon his tomb.",
+      "meaning": "Vigilance, retreat, solitude, hermit's repose, exile, tomb and coffin. It is these last that have suggested the design.",
+      "reversed": "Wise administration, circumspection, economy, avarice, precaution, testament.",
+      "additional": "A bad card, but if reversed a qualified success may be expected by wise administration of affairs.",
+      "additional_reversed": "A certain success following wise administration."
+    },
+    "swords-5": {
+      "picture": "A disdainful man looks after two retreating and dejected figures. Their swords lie upon the ground. He carries two others on his left shoulder, and a third sword is in his right hand, point to earth. He is the master in possession of the field.",
+      "meaning": "Degradation, destruction, revocation, infamy, dishonour, loss, with the variants and analogues of these.",
+      "reversed": "The same; burial and obsequies.",
+      "additional": "An attack on the fortune of the Querent.",
+      "additional_reversed": "A sign of sorrow and mourning."
+    },
+    "swords-6": {
+      "picture": "A ferryman carrying passengers in his punt to the further shore. The course is smooth, and seeing that the freight is light, it may be noted that the work is not beyond his strength.",
+      "meaning": "Journey by water, route, way, envoy, commissionary, expedient.",
+      "reversed": "Declaration, confession, publicity; one account says that it is a proposal of love.",
+      "additional": "The voyage will be pleasant.",
+      "additional_reversed": "Unfavourable issue of lawsuit."
+    },
+    "swords-7": {
+      "picture": "A man in the act of carrying away five swords rapidly; the two others of the card remain stuck in the ground. A camp is close at hand.",
+      "meaning": "Design, attempt, wish, hope, confidence; also quarrelling, a plan that may fail, annoyance. The design is uncertain in its import, because the significations are widely at variance with each other.",
+      "reversed": "Good advice, counsel, instruction, slander, babbling.",
+      "additional": "Dark girl; a good card; it promises a country life after a competence has been secured.",
+      "additional_reversed": "Good advice, probably neglected."
+    },
+    "swords-8": {
+      "picture": "A woman, bound and hoodwinked, with the swords of the card about her. Yet it is rather a card of temporary durance than of irretrievable bondage.",
+      "meaning": "Bad news, violent chagrin, crisis, censure, power in trammels, conflict, calumny; also sickness.",
+      "reversed": "Disquiet, difficulty, opposition, accident, treachery; what is unforeseen; fatality.",
+      "additional": "For a woman, scandal spread in her respect.",
+      "additional_reversed": "Departure of a relative."
+    },
+    "swords-9": {
+      "picture": "One seated on her couch in lamentation, with the swords over her. She is as one who knows no sorrow which is like unto hers. It is a card of utter desolation.",
+      "meaning": "Death, failure, miscarriage, delay, deception, disappointment, despair.",
+      "reversed": "Imprisonment, suspicion, doubt, reasonable fear, shame.",
+      "additional": "An ecclesiastic, a priest; generally, a card of bad omen.",
+      "additional_reversed": "Good ground for suspicion against a doubtful person."
+    },
+    "swords-10": {
+      "picture": "A prostrate figure, pierced by all the swords belonging to the card.",
+      "meaning": "Whatsoever is intimated by the design; also pain, affliction, tears, sadness, desolation. It is not especially a card of violent death.",
+      "reversed": "Advantage, profit, success, favour, but none of these are permanent; also power and authority.",
+      "additional": "Followed by Ace and King, imprisonment; for girl or wife, treason on the part of friends.",
+      "additional_reversed": "Victory and consequent fortune for a soldier in war."
+    },
+    "swords-page": {
+      "picture": "A lithe, active figure holds a sword upright in both hands, while in the act of swift walking. He is passing over rugged land, and about his way the clouds are collocated wildly. He is alert and lithe, looking this way and that, as if an expected enemy might appear at any moment.",
+      "meaning": "Authority, overseeing, secret service, vigilance, spying, examination, and the qualities thereto belonging.",
+      "reversed": "More evil side of these qualities; what is unforeseen, unprepared state; sickness is also intimated.",
+      "additional": "An indiscreet person will pry into the Querent's secrets.",
+      "additional_reversed": "Astonishing news."
+    },
+    "swords-knight": {
+      "picture": "He is riding in full course, as if scattering his enemies. In the design he is really a prototypical hero of romantic chivalry. He might almost be Galahad, whose sword is swift and sure because he is clean of heart.",
+      "meaning": "Skill, bravery, capacity, defence, address, enmity, wrath, war, destruction, opposition, resistance, ruin. There is therefore a sense in which the card signifies death, but it carries this meaning only in its proximity to other cards of fatality.",
+      "reversed": "Imprudence, incapacity, extravagance.",
+      "additional": "A soldier, man of arms, satellite, stipendiary; heroic action predicted for soldier.",
+      "additional_reversed": "Dispute with an imbecile person; for a woman, struggle with a rival, who will be conquered."
+    },
+    "swords-queen": {
+      "picture": "Her right hand raises the weapon vertically and the hilt rests on an arm of her royal chair; the left hand is extended, the arm raised; her countenance is severe but chastened; it suggests familiarity with sorrow. It does not represent mercy, and, her sword notwithstanding, she is scarcely a symbol of power.",
+      "meaning": "Widowhood, female sadness and embarrassment, absence, sterility, mourning, privation, separation.",
+      "reversed": "Malice, bigotry, artifice, prudery, bale, deceit.",
+      "additional": "A widow.",
+      "additional_reversed": "A bad woman, with ill-will towards the Querent."
+    },
+    "swords-king": {
+      "picture": "He sits in judgment, holding the unsheathed sign of his suit. He recalls, of course, the conventional Symbol of Justice in the Trumps Major, and he may represent this virtue, but he is rather the power of life and death, in virtue of his office.",
+      "meaning": "Whatsoever arises out of the idea of judgment and all its connexions—power, command, authority, militant intelligence, law, offices of the crown, and so forth.",
+      "reversed": "Cruelty, perversity, barbarity, perfidy, evil intention.",
+      "additional": "A lawyer, senator, doctor.",
+      "additional_reversed": "A bad man; also a caution to put an end to a ruinous lawsuit."
+    },
+    "pentacles-ace": {
+      "picture": "A hand—issuing, as usual, from a cloud—holds up a pentacle.",
+      "meaning": "Perfect contentment, felicity, ecstasy; also speedy intelligence; gold.",
+      "reversed": "The evil side of wealth, bad intelligence; also great riches. In any case it shews prosperity, comfortable material conditions, but whether these are of advantage to the possessor will depend on whether the card is reversed or not.",
+      "additional": "The most favourable of all cards.",
+      "additional_reversed": "A share in the finding of treasure."
+    },
+    "pentacles-2": {
+      "picture": "A young man, in the act of dancing, has a pentacle in either hand, and they are joined by that endless cord which is like the number 8 reversed.",
+      "meaning": "On the one hand it is represented as a card of gaiety, recreation and its connexions, which is the subject of the design; but it is read also as news and messages in writing, as obstacles, agitation, trouble, embroilment.",
+      "reversed": "Enforced gaiety, simulated enjoyment, literal sense, handwriting, composition, letters of exchange.",
+      "additional": "Troubles are more imaginary than real.",
+      "additional_reversed": "Bad omen, ignorance, injustice."
+    },
+    "pentacles-3": {
+      "picture": "A sculptor at his work in a monastery. Compare the design which illustrates the Eight of Pentacles. The apprentice or amateur therein has received his reward and is now at work in earnest.",
+      "meaning": "Métier, trade, skilled labour; usually, how-ever, regarded as a card of nobility, aristocracy, renown, glory.",
+      "reversed": "Mediocrity, in work and otherwise, puerility, pettiness, weakness.",
+      "additional": "If for a man, celebrity for his eldest son.",
+      "additional_reversed": "Depends on neighbouring cards."
+    },
+    "pentacles-4": {
+      "picture": "A crowned figure, having a pentacle over his crown, clasps another with hands and arms; two pentacles are under his feet. He holds to that which he has.",
+      "meaning": "The surety of possessions, cleaving to that which one has, gift, legacy, inheritance.",
+      "reversed": "Suspense, delay, opposition.",
+      "additional": "For a bachelor, pleasant news from a lady.",
+      "additional_reversed": "Observation, hindrances."
+    },
+    "pentacles-5": {
+      "picture": "Two mendicants in a snow-storm pass a lighted casement.",
+      "meaning": "The card foretells material trouble above all, whether in the form illustrated—that is, destitution—or otherwise. For some cartomancists, it is a card of love and lovers—wife, husband, friend, mistress; also concordance, affinities. These alternatives cannot be harmonized.",
+      "reversed": "Disorder, chaos, ruin, discord, profligacy.",
+      "additional": "Conquest of fortune by reason.",
+      "additional_reversed": "Troubles in love."
+    },
+    "pentacles-6": {
+      "picture": "A person in the guise of a merchant weighs money in a pair of scales and distributes it to the needy and distressed. It is a testimony to his own success in life, as well as to his goodness of heart.",
+      "meaning": "Presents, gifts, gratification; another account says attention, vigilance; now is the accepted time, present prosperity, etc.",
+      "reversed": "Desire, cupidity, envy, jealousy, illusion.",
+      "additional": "The present must not be relied on.",
+      "additional_reversed": "A check on the Querent's ambition."
+    },
+    "pentacles-7": {
+      "picture": "A young man, leaning on his staff, looks intently at seven pentacles attached to a clump of greenery on his right; one would say that these were his treasures and that his heart was there.",
+      "meaning": "These are exceedingly contradictory; in the main, it is a card of money, business, barter; but one reading gives altercation, quarrel—and another innocence, ingenuity, purgation.",
+      "reversed": "Cause for anxiety regarding money which it may be proposed to lend.",
+      "additional": "Improved position for a lady's future husband.",
+      "additional_reversed": "Impatience, apprehension, suspicion."
+    },
+    "pentacles-8": {
+      "picture": "An artist in stone at his work, which he exhibits in the form of trophies.",
+      "meaning": "Work, employment, commission, craftsmanship, skill in craft and business, perhaps in the preparatory stage.",
+      "reversed": "Voided ambition, vanity, cupidity, exaction, usury. It may also signify the possession of skill, in the sense of the ingenious mind turned to cunning and intrigue.",
+      "additional": "A young man in business who has relations with the Querent; a dark girl.",
+      "additional_reversed": "The Querent will be compromised in a matter of money-lending."
+    },
+    "pentacles-9": {
+      "picture": "A woman, with a bird upon her wrist, stands amidst a great abundance of grapevines in the garden of a manorial house. It is a wide domain, suggesting plenty in all things. Possibly it is her own possession and testifies to material well-being.",
+      "meaning": "Prudence, safety, success, accomplishment, certitude, discernment.",
+      "reversed": "Roguery, deception, voided project, bad faith.",
+      "additional": "Prompt fulfilment of what is presaged by neighbouring cards.",
+      "additional_reversed": "Vain hopes."
+    },
+    "pentacles-10": {
+      "picture": "A man and woman beneath an archway which gives entrance to a house and domain. They are accompanied by a child, who looks curiously at two dogs accosting an ancient personage seated in the foreground. The child's hand is on one of them.",
+      "meaning": "Gain, riches; family matters, archives, extraction, the abode of a family.",
+      "reversed": "Chance, fatality, loss, robbery, games of hazard; sometimes gift, dowry, pension.",
+      "additional": "Represents house or dwelling, and derives its value from other cards.",
+      "additional_reversed": "An occasion which may be fortunate or otherwise."
+    },
+    "pentacles-page": {
+      "picture": "A youthful figure, looking intently at the pentacle which hovers over his raised hands. He moves slowly, insensible of that which is about him.",
+      "meaning": "Application, study, scholarship, reflection; another reading says news, messages and the bringer thereof; also rule, management.",
+      "reversed": "Prodigality, dissipation, liberality. luxury; unfavourable news.",
+      "additional": "A dark youth; a young officer or soldier; a child.",
+      "additional_reversed": "Sometimes degradation and sometimes pillage."
+    },
+    "pentacles-knight": {
+      "picture": "He rides a slow, enduring, heavy horse, to which his own aspect corresponds. He exhibits his symbol, but does not look therein.",
+      "meaning": "Utility, serviceableness, interest, responsibility, rectitude—all on the normal and external plane.",
+      "reversed": "inertia, idleness, repose of that kind, stagnation; also placidity, discouragement, carelessness.",
+      "additional": "An useful man; useful discoveries.",
+      "additional_reversed": "A brave man out of employment."
+    },
+    "pentacles-queen": {
+      "picture": "The face suggests that of a dark woman, whose qualities might be summed up in the idea of greatness of soul; she has also the serious cast of intelligence; she contemplates her symbol and may see worlds therein.",
+      "meaning": "Opulence, generosity, magnificence, security, liberty.",
+      "reversed": "Evil, suspicion, suspense, fear, mistrust.",
+      "additional": "Dark woman; presents from a rich relative; rich and happy marriage for a young man.",
+      "additional_reversed": "An illness."
+    },
+    "pentacles-king": {
+      "picture": "The figure calls for no special description; the face is rather dark, suggesting also courage, but somewhat lethargic in tendency. The bull's head should be noted as a recurrent symbol on the throne. The sign of this suit is represented throughout as engraved or blazoned with the pentagram, typifying the correspondence of the four elements in human nature and that by which they may be governed. In many old Tarot packs this suit stood for current coin, money, *deniers*. I have not invented the substitution of pentacles and I have no special cause to sustain in respect of the alternative. But the consensus of divinatory meanings is on the side of some change, because the cards do not happen to deal especially with questions of money.",
+      "meaning": "Valour, realizing intelligence, business and normal intellectual aptitude, sometimes mathematical gifts and attainments of this kind; success in these paths.",
+      "reversed": "Vice, weakness, ugliness, perversity, corruption, peril.",
+      "additional": "A rather dark man, a merchant, master, professor.",
+      "additional_reversed": "An old and vicious man."
+    }
+  }
+}

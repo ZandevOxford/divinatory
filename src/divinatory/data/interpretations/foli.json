@@ -1,0 +1,244 @@
+{
+  "id": "foli",
+  "applies_to": [
+    "cards",
+    "cards-jokers"
+  ],
+  "source": {
+    "author": "\"P. R. S. Foli\" (a pseudonym; the author is unknown)",
+    "title": "Fortune-Telling by Cards",
+    "publisher": "Diehl, Landau & Pettit, New York",
+    "first_published": "1900",
+    "pages": "Chapter II, pp. 22-25; Chapter III, pp. 28-29",
+    "scan": "https://archive.org/details/fortunetellingby00foli",
+    "copyright": "Public domain: published in 1900. Under life plus 70 years, a work whose author cannot be identified passes out of copyright 70 years after publication; and the attribution sometimes made, to Sir Arthur Pearson, would put his death in 1921.",
+    "transcription": "Read from the Boston Public Library scan by eye and checked word by word against two OCRs of it. As printed, except one broken letter: 'orrespondence' (clubs, ace, reversed, in Chapter III) is given as 'correspondence'."
+  },
+  "fields": {
+    "meaning": "Chapter II, 'Significations of the Cards': the meaning in a full pack of 52. Foli gives no reversed meanings for the full pack.",
+    "selected_pack": "Chapter III, 'The Selected Pack of Thirty-two Cards' (sevens to aces only): the meaning upright. Foli gives both in one sentence, upright first, then '; reversed,' and the reversed meaning; they are split there, each as printed.",
+    "selected_pack_reversed": "The same, reversed."
+  },
+  "items": {
+    "clubs-ace": {
+      "meaning": "Wealth, a peaceful home, industry, and general prosperity.",
+      "selected_pack": "Good luck, letters or papers relating to money, pleasant tidings",
+      "selected_pack_reversed": "short-lived happiness, a tiresome correspondence."
+    },
+    "clubs-2": {
+      "meaning": "Care is needed to avert disappointment, and to avoid opposition."
+    },
+    "clubs-3": {
+      "meaning": "Two or possibly three marriages, with money."
+    },
+    "clubs-4": {
+      "meaning": "A warning against falsehood and double-dealing."
+    },
+    "clubs-5": {
+      "meaning": "An advantageous marriage."
+    },
+    "clubs-6": {
+      "meaning": "Success in business both for self and children."
+    },
+    "clubs-7": {
+      "meaning": "Great happiness and good fortune. If troubles come they will be caused by one of the opposite sex to the inquirer.",
+      "selected_pack": "Trifling financial matters",
+      "selected_pack_reversed": "money troubles."
+    },
+    "clubs-8": {
+      "meaning": "Love of money, and a passion for speculating.",
+      "selected_pack": "Love of a dark man or woman which, if accepted and reciprocated, will bring joy and well-being",
+      "selected_pack_reversed": "an unworthy affection calculated to cause trouble."
+    },
+    "clubs-9": {
+      "meaning": "Friction through opposition to the wishes of friends.",
+      "selected_pack": "An unlooked-for inheritance, money acquired under a will",
+      "selected_pack_reversed": "a small, friendly gift."
+    },
+    "clubs-10": {
+      "meaning": "Riches suddenly acquired, probably through the death of a relation or friend.",
+      "selected_pack": "Prosperity and luxury",
+      "selected_pack_reversed": "a sea voyage."
+    },
+    "clubs-jack": {
+      "meaning": "A generous, trusty friend, who will take trouble on behalf of the inquirer. It may also mean a dark man's thoughts.",
+      "selected_pack": "A ready-witted young man, clever at his work and ardent in his love",
+      "selected_pack_reversed": "irresponsible and fickle."
+    },
+    "clubs-queen": {
+      "meaning": "A dark woman, with a trustful, affectionate disposition, with great charm for the opposite sex, and susceptible to male attractions.",
+      "selected_pack": "A dark woman, loving but hasty, and bearing no malice",
+      "selected_pack_reversed": "harassed by jealousy."
+    },
+    "clubs-king": {
+      "meaning": "A dark man of upright, high-minded nature, calculated to make an excellent husband, faithful and true in his affections.",
+      "selected_pack": "A dark man, warm-hearted and true as a friend, straight in his dealings",
+      "selected_pack_reversed": "good intentions frustrated."
+    },
+    "diamonds-ace": {
+      "meaning": "A ring or paper money.",
+      "selected_pack": "A letter, an offer of marriage",
+      "selected_pack_reversed": "evil tidings."
+    },
+    "diamonds-2": {
+      "meaning": "An unsatisfactory love affair, awakening opposition from relatives or friends."
+    },
+    "diamonds-3": {
+      "meaning": "Legal and domestic quarrels, and probable unhappiness caused by wife's or husband's temper."
+    },
+    "diamonds-4": {
+      "meaning": "Breach of confidence. Troubles caused by inconstant friends, vexations and disagreeables."
+    },
+    "diamonds-5": {
+      "meaning": "To young married people this portends good children. In a general way it means unexpected news, or success in business enterprises."
+    },
+    "diamonds-6": {
+      "meaning": "An early marriage and speedy widowhood. A warning with regard to second marriage is also included."
+    },
+    "diamonds-7": {
+      "meaning": "This card has various meanings. It enjoins the need for careful action. It may imply a decrease of prosperity. Another reading connects it with uncharitable tongues.",
+      "selected_pack": "Unkindly chaff, cynicism",
+      "selected_pack_reversed": "stupid and unfounded slander."
+    },
+    "diamonds-8": {
+      "meaning": "A marriage late in life, which will probably be somewhat chequered.",
+      "selected_pack": "Love passages",
+      "selected_pack_reversed": "blighted affections."
+    },
+    "diamonds-9": {
+      "meaning": "This card is influenced by the one accompanying it; if the latter be a court card, the person referred to will have his capacities discounted by a restless, wandering disposition. It may imply a surprise connected with money, or if in conjunction with the eight of spades it signifies cross swords.",
+      "selected_pack": "Vexation, hindrances",
+      "selected_pack_reversed": "domestic wrangling, or disagreement between lovers."
+    },
+    "diamonds-10": {
+      "meaning": "Plenty of money, a husband or wife from the country, and several children.",
+      "selected_pack": "Travelling or a removal",
+      "selected_pack_reversed": "ill-luck will attend the step."
+    },
+    "diamonds-jack": {
+      "meaning": "A near relative who puts his own interests first, is self-opinionated, easily offended, and not always quite straight. It may mean a fair person's thoughts.",
+      "selected_pack": "Subordinate official, who is untrustworthy",
+      "selected_pack_reversed": "a mischief-maker."
+    },
+    "diamonds-queen": {
+      "meaning": "A fair woman, given to flirtation, fond of society and admiration.",
+      "selected_pack": "A fair woman, given to gossip and wanting in refinement",
+      "selected_pack_reversed": "rather a spiteful flirt."
+    },
+    "diamonds-king": {
+      "meaning": "A fair man, with violent temper, and a vindictive, obstinate turn of mind.",
+      "selected_pack": "A very fair or white-haired man, a soldier by profession, and of a deceitful turn of mind",
+      "selected_pack_reversed": "a treacherous schemer."
+    },
+    "hearts-ace": {
+      "meaning": "An important card, whose meaning is affected by its environment. Among hearts it implies love, friendship, and affection; with diamonds, money and news of distant friends; with clubs, festivities, and social or domestic rejoicing; with spades, disagreements, misunderstandings, contention, or misfortune; individually, it stands for the house.",
+      "selected_pack": "A love letter, good news",
+      "selected_pack_reversed": "a removal or a visit from a friend."
+    },
+    "hearts-2": {
+      "meaning": "Prosperity and success in a measure dependent on the surrounding cards; endearments and wedding bells."
+    },
+    "hearts-3": {
+      "meaning": "A warning card as to the possible results of the inquirer's own want of prudence and tact."
+    },
+    "hearts-4": {
+      "meaning": "One who has remained single till middle life from being too hard to please."
+    },
+    "hearts-5": {
+      "meaning": "Causeless jealousy in a person of weak, unsettled character."
+    },
+    "hearts-6": {
+      "meaning": "A confiding nature, liberal, open-handed, and an easy prey for swindlers; courtship, and a possible proposal."
+    },
+    "hearts-7": {
+      "meaning": "A faithless, inconstant friend who may prove an enemy.",
+      "selected_pack": "Calm content",
+      "selected_pack_reversed": "boredom, satiety."
+    },
+    "hearts-8": {
+      "meaning": "The pleasures of the table, convivial society. Another meaning implies love and marriage.",
+      "selected_pack": "Thoughts of marriage, affections of a fair person",
+      "selected_pack_reversed": "unresponsiveness."
+    },
+    "hearts-9": {
+      "meaning": "The wish card. It is the sign of riches, and of high social position accompanied by influence and esteem. It may be affected by the neighbourhood of bad cards.",
+      "selected_pack": "The wish card, good luck",
+      "selected_pack_reversed": "short sorrow."
+    },
+    "hearts-10": {
+      "meaning": "A sign of good fortune. It implies a good heart, happiness, and the prospect of a large family. It counteracts bad cards and confirms good ones in its vicinity.",
+      "selected_pack": "Antidote to bad cards; happiness and success",
+      "selected_pack_reversed": "passing worries."
+    },
+    "hearts-jack": {
+      "meaning": "Not endowed with any sex. Sometimes taken as Cupid; also as the best friend of the inquirer, or as a fair person's thoughts. The cards on either side of the knave are indicative of the good or bad nature of its intentions.",
+      "selected_pack": "A young bachelor devoted to enjoyment",
+      "selected_pack_reversed": "a military lover with a grievance."
+    },
+    "hearts-queen": {
+      "meaning": "A fair woman, loving and lovable, domesticated, prudent, and faithful.",
+      "selected_pack": "Fair, good-natured woman",
+      "selected_pack_reversed": "she has had an unhappy love affair."
+    },
+    "hearts-king": {
+      "meaning": "A good-hearted man, with strong affections, emotional, and given to rash judgments, possessing more zeal than discretion.",
+      "selected_pack": "Fair man of generous disposition",
+      "selected_pack_reversed": "a disappointing person."
+    },
+    "spades-ace": {
+      "meaning": "It may concern love affairs, or convey a warning that troubles await the inquirer through bad speculations or ill-chosen friends.",
+      "selected_pack": "Emotional enjoyment",
+      "selected_pack_reversed": "news of a death, sorrow."
+    },
+    "spades-2": {
+      "meaning": "A removal, or possibly death."
+    },
+    "spades-3": {
+      "meaning": "A marriage that will be marred by the inconstancy of the inquirer's wife or husband; or a journey."
+    },
+    "spades-4": {
+      "meaning": "Illness and the need for great attention to business."
+    },
+    "spades-5": {
+      "meaning": "Bad temper and a tendency to interfere in the inquirer, but happiness to be found in the chosen wife or husband."
+    },
+    "spades-6": {
+      "meaning": "Hard work brings wealth and rest after toil."
+    },
+    "spades-7": {
+      "meaning": "Sorrow caused by the loss of a dear friend.",
+      "selected_pack": "Everyday worries, or a resolve taken",
+      "selected_pack_reversed": "silly stratagems in love-making."
+    },
+    "spades-8": {
+      "meaning": "A warning with regard to any enterprise in hand. This card close to the inquirer means evil; also opposition from friends.",
+      "selected_pack": "Coming illness",
+      "selected_pack_reversed": "an engagement cancelled or a rejected proposal, dissipation."
+    },
+    "spades-9": {
+      "meaning": "An ill-fated card, meaning sickness, losses, troubles, and family dissensions.",
+      "selected_pack": "A bad omen, news of failure or death",
+      "selected_pack_reversed": "loss of one near and dear by death."
+    },
+    "spades-10": {
+      "meaning": "An evil omen; grief or imprisonment. Has power to detract from the good signified by cards near it.",
+      "selected_pack": "Grief, loss of freedom",
+      "selected_pack_reversed": "passing trouble or illness."
+    },
+    "spades-jack": {
+      "meaning": "A well-meaning, inert person, unready in action though kindly in thought.",
+      "selected_pack": "Legal or medical student, wanting in refinement of mind and manners",
+      "selected_pack_reversed": "a treacherous character, fond of underhand measures."
+    },
+    "spades-queen": {
+      "meaning": "A widow, of malicious and unscrupulous nature, fond of scandal and open to bribes.",
+      "selected_pack": "Widow, a very dark woman",
+      "selected_pack_reversed": "an intriguing, spiteful woman."
+    },
+    "spades-king": {
+      "meaning": "A dark man. Ambitious and successful in the higher walks of life.",
+      "selected_pack": "A widower, an unscrupulous lawyer, impossible as a friend and dangerous as an enemy",
+      "selected_pack_reversed": "the desire to work evil without the power."
+    }
+  }
+}

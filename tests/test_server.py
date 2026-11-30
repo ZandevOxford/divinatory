@@ -49,6 +49,7 @@ def test_tools_are_registered(server):
         "deal",
         "list_decks",
         "cast",
+        "interpret",
     }
 
 
@@ -212,6 +213,7 @@ def test_the_server_over_stdio():
         "deal",
         "list_decks",
         "cast",
+        "interpret",
     }
     dealt = first.structured_content["values"] + rest.structured_content["values"]
     assert sorted(dealt) == list("abcdef")

@@ -45,6 +45,8 @@ takes the entries out again.
 * **[Decks and casting methods](https://github.com/ZandevOxford/divinatory/blob/main/docs/decks.md)**: every deck's items,
   how reversals are drawn, and how each casting method works, with the
   hexagrams and geomantic figures.
+* **[Interpretations](https://github.com/ZandevOxford/divinatory/blob/main/docs/interpretations.md)**: the public-domain books
+  whose texts `interpret` adds, where each text came from, and how it was checked.
 * **[The API reference](https://github.com/ZandevOxford/divinatory/blob/main/docs/reference.md)**: the Python package, module by
   module.
 

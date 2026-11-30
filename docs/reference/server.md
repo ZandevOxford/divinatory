@@ -24,7 +24,7 @@ Configuration for the model, should be a dictionary conforming to [ConfigDict][p
 
 <a id="divinatory.server.DeckSummary"></a>
 
-### *class* divinatory.server.DeckSummary(\*, id: [str](https://docs.python.org/3/builtins/stdtypes.html#str), name: [str](https://docs.python.org/3/builtins/stdtypes.html#str), description: [str](https://docs.python.org/3/builtins/stdtypes.html#str), size: [int](https://docs.python.org/3/builtins/functions.html#int), attributes: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], items: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
+### *class* divinatory.server.DeckSummary(\*, id: [str](https://docs.python.org/3/builtins/stdtypes.html#str), name: [str](https://docs.python.org/3/builtins/stdtypes.html#str), description: [str](https://docs.python.org/3/builtins/stdtypes.html#str), size: [int](https://docs.python.org/3/builtins/functions.html#int), attributes: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]], interpretations: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], items: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: `_Result`
 
@@ -47,6 +47,10 @@ Bases: `_Result`
 <a id="divinatory.server.DeckSummary.attributes"></a>
 
 #### attributes *: Annotated[[list](https://docs.python.org/3/builtins/stdtypes.html#list)[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any]], Field(description='Drawn with each item: name, possible values, and any item ids it skips (given as null for those)')]*
+
+<a id="divinatory.server.DeckSummary.interpretations"></a>
+
+#### interpretations *: Annotated[[list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)], Field(description='The books whose interpretations interpret=true adds, if any')]*
 
 <a id="divinatory.server.DeckSummary.items"></a>
 
@@ -76,13 +80,17 @@ Configuration for the model, should be a dictionary conforming to [ConfigDict][p
 
 <a id="divinatory.server.SecureResult"></a>
 
-### *class* divinatory.server.SecureResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)])
+### *class* divinatory.server.SecureResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)], sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: `_Result`
 
 <a id="divinatory.server.SecureResult.values"></a>
 
 #### values *: Annotated[[list](https://docs.python.org/3/builtins/stdtypes.html#list)[Any], Field(description='The values drawn')]*
+
+<a id="divinatory.server.SecureResult.sources"></a>
+
+#### sources *: Sources*
 
 <a id="divinatory.server.SecureResult.model_config"></a>
 
@@ -92,7 +100,7 @@ Configuration for the model, should be a dictionary conforming to [ConfigDict][p
 
 <a id="divinatory.server.SeededResult"></a>
 
-### *class* divinatory.server.SeededResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)], seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), next_offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), algorithm: [str](https://docs.python.org/3/builtins/stdtypes.html#str))
+### *class* divinatory.server.SeededResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)], seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), next_offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), algorithm: [str](https://docs.python.org/3/builtins/stdtypes.html#str), sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: `_Result`
 
@@ -116,7 +124,39 @@ Bases: `_Result`
 
 #### algorithm *: Annotated[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Field(description='Version of the algorithm; results repeat only within one')]*
 
+<a id="divinatory.server.SeededResult.sources"></a>
+
+#### sources *: Sources*
+
 <a id="divinatory.server.SeededResult.model_config"></a>
+
+#### model_config *= {'extra': 'forbid'}*
+
+Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
+
+<a id="divinatory.server.InterpretResult"></a>
+
+### *class* divinatory.server.InterpretResult(\*, of: [str](https://docs.python.org/3/builtins/stdtypes.html#str), sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)], item: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, interpretations: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
+
+Bases: `_Result`
+
+<a id="divinatory.server.InterpretResult.of"></a>
+
+#### of *: Annotated[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Field(description='The deck or system interpreted')]*
+
+<a id="divinatory.server.InterpretResult.sources"></a>
+
+#### sources *: Annotated[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any], Field(description='Each book that interprets it: credit, provenance and fields')]*
+
+<a id="divinatory.server.InterpretResult.item"></a>
+
+#### item *: Annotated[[str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None), Field(description='The item looked up')]*
+
+<a id="divinatory.server.InterpretResult.interpretations"></a>
+
+#### interpretations *: Annotated[[dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Any] | [None](https://docs.python.org/3/builtins/constants.html#None), Field(description="Each book's text for the item, by source; null where it has none")]*
+
+<a id="divinatory.server.InterpretResult.model_config"></a>
 
 #### model_config *= {'extra': 'forbid'}*
 
@@ -124,7 +164,7 @@ Configuration for the model, should be a dictionary conforming to [ConfigDict][p
 
 <a id="divinatory.server.DealResult"></a>
 
-### *class* divinatory.server.DealResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)], seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), next_offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), algorithm: [str](https://docs.python.org/3/builtins/stdtypes.html#str), size: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), remaining: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str))
+### *class* divinatory.server.DealResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)], seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), next_offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), algorithm: [str](https://docs.python.org/3/builtins/stdtypes.html#str), sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, size: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), remaining: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str))
 
 Bases: [`SeededResult`](#divinatory.server.SeededResult)
 

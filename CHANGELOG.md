@@ -25,6 +25,15 @@ Mothers to the Judge and Reconciler. Casts are seeded and continue from
 Chinese characters, with its pinyin, James Legge's romanisation (1882), and a
 literal English rendering of the package's own.
 
+Interpretations. `deal`, `random`, `secure_random` and `cast` take
+`interpret: true` to add what the tradition says each result means, word for
+word from public-domain books, and credit them: Waite's *Pictorial Key to the
+Tarot* for tarot, Foli's *Fortune-Telling by Cards* for playing cards, Legge's
+*Yî King* for the I Ching (each hexagram's judgement, and the text of each
+changing line), and Hartmann's *Astrological Geomancy* for the geomantic
+figures. The new `interpret` tool looks up any item's texts, and `list_decks`
+names the books for each deck. There are none for runes, dice or the coin.
+
 The published schema for `offset` no longer allows a minus sign, which the
 tools always refused.
 

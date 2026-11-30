@@ -61,6 +61,14 @@ MESSAGES: dict[str, str] = {
     "argument-not-for-kind": "{name} does not apply when kind is {kind!r}",
     "kind-unknown": "there is no kind {kind!r} here: the kinds are {kinds}",
     "count-too-large": "count may be at most {limit}, but is {count}",
+    "interpretation-needs-deck": (
+        "interpret needs a built-in deck: there are no interpretations of a caller's own "
+        "items or of numbers"
+    ),
+    "interpretation-unavailable": (
+        "there are no interpretations of {target!r}: the decks and systems with some are {targets}"
+    ),
+    "interpretation-item-unknown": "no interpretation of {target!r} has an item {item!r}",
 }
 
 

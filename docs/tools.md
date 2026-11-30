@@ -30,6 +30,11 @@ with the seed like the items, and can be ignored when not wanted.
 cast performs a whole divination by a traditional procedure: the I Ching by
 yarrow stalks or three coins, or a geomantic chart. Each cast reports every
 step of its working along with the outcome, and is seeded like random.
+
+Interpretations are off by default. With interpret=true, values drawn from
+tarot or playing cards, and the hexagrams or figures of a cast, carry the
+text of public-domain books on their meaning (Waite, Foli, Legge, Hartmann),
+and the result credits each book. interpret looks up any item's texts.
 ```
 
 ## `secure_seed`
@@ -57,10 +62,12 @@ One-off values from the operating system's secure source: integers, floats, choi
 - `items` (array[value] or null; default null) — The items to draw from: any JSON values, returned as given
 - `weights` (array[integer] or null; default null) — Non-negative integer weights, one per item; omitted means equal
 - `deck` ("cards" or "cards-jokers" or "coin" or "d10" or "d12" or "d20" or "d4" or "d6" or "d8" or "runes" or "tarot" or null; default null) — A built-in deck to draw from instead of items; values are then objects. list_decks describes them
+- `interpret` (boolean; default false) — Add each value's traditional interpretation, from public-domain books, and credit the books. Only for built-in decks that have some: tarot, cards
 
 ### Returns
 
 - `values` (array[value]; required) — The values drawn
+- `sources` (object or null; optional) — With interpret: each book interpreted from, by the key used in each value's interpretation, with its credit, provenance and what its fields hold
 
 ## `random`
 
@@ -77,6 +84,7 @@ Values from the seeded random stream, with replacement: integers, floats, or cho
 - `items` (array[value] or null; default null) — The items to draw from: any JSON values, returned as given
 - `weights` (array[integer] or null; default null) — Non-negative integer weights, one per item; omitted means equal
 - `deck` ("cards" or "cards-jokers" or "coin" or "d10" or "d12" or "d20" or "d4" or "d6" or "d8" or "runes" or "tarot" or null; default null) — A built-in deck to draw from instead of items; values are then objects. list_decks describes them
+- `interpret` (boolean; default false) — Add each value's traditional interpretation, from public-domain books, and credit the books. Only for built-in decks that have some: tarot, cards
 
 ### Returns
 
@@ -85,6 +93,7 @@ Values from the seeded random stream, with replacement: integers, floats, or cho
 - `offset` (integer or string; required) — Position of the first value
 - `next_offset` (integer or string; required) — The offset that continues this stream
 - `algorithm` (string; required) — Version of the algorithm; results repeat only within one
+- `sources` (object or null; optional) — With interpret: each book interpreted from, by the key used in each value's interpretation, with its credit, provenance and what its fields hold
 
 ## `deal`
 
@@ -99,6 +108,7 @@ Deal from a deck without repeats: the deck is items, the integers low to high, o
 - `low` (string or null; default null) — Integer bound, included in the range, as decimal digits such as "6". Ranges beyond 2^53 give their values as strings
 - `high` (string or null; default null) — Integer bound, included in the range, as decimal digits such as "6". Ranges beyond 2^53 give their values as strings
 - `deck` ("cards" or "cards-jokers" or "coin" or "d10" or "d12" or "d20" or "d4" or "d6" or "d8" or "runes" or "tarot" or null; default null) — A built-in deck to draw from instead of items; values are then objects. list_decks describes them
+- `interpret` (boolean; default false) — Add each value's traditional interpretation, from public-domain books, and credit the books. Only for built-in decks that have some: tarot, cards
 
 ### Returns
 
@@ -107,6 +117,7 @@ Deal from a deck without repeats: the deck is items, the integers low to high, o
 - `offset` (integer or string; required) — Position of the first value
 - `next_offset` (integer or string; required) — The offset that continues this stream
 - `algorithm` (string; required) — Version of the algorithm; results repeat only within one
+- `sources` (object or null; optional) — With interpret: each book interpreted from, by the key used in each value's interpretation, with its credit, provenance and what its fields hold
 - `size` (integer or string; required) — Items in the deck
 - `remaining` (integer or string; required) — Items still to deal for this seed
 
@@ -120,6 +131,7 @@ Cast a divination by a traditional procedure, simulated step by step: 'iching-ya
 - `method` ("iching-yarrow" or "iching-coins" or "geomancy"; required) — The procedure to follow
 - `offset` (string; default "0") — Position in the stream to start at, from 0, as decimal digits such as "0"; pass the last next_offset back as given
 - `count` (integer; default 1; minimum 1; maximum 20) — How many casts to make, at most 20
+- `interpret` (boolean; default false) — Add Legge's I Ching text (the judgement, and each changing line) or Hartmann's geomantic significations, crediting the books
 
 ### Returns
 
@@ -128,6 +140,7 @@ Cast a divination by a traditional procedure, simulated step by step: 'iching-ya
 - `offset` (integer or string; required) — Position of the first value
 - `next_offset` (integer or string; required) — The offset that continues this stream
 - `algorithm` (string; required) — Version of the algorithm; results repeat only within one
+- `sources` (object or null; optional) — With interpret: each book interpreted from, by the key used in each value's interpretation, with its credit, provenance and what its fields hold
 
 ## `list_decks`
 
@@ -148,4 +161,21 @@ The built-in decks that deal, random and secure_random take as deck, with the at
 - `description` (string; required) — No description.
 - `size` (integer; required) — Items in the deck
 - `attributes` (array[object]; required) — Drawn with each item: name, possible values, and any item ids it skips (given as null for those)
+- `interpretations` (array[string]; required) — The books whose interpretations interpret=true adds, if any
 - `items` (array[object] or null; optional) — Every item in deck order, when one deck was asked for
+
+## `interpret`
+
+The traditional interpretations of a deck's items or a casting system's results, from public-domain books, each credited: tarot (Waite), cards (Foli), iching (Legge; items are hexagram numbers) and geomancy (Hartmann; items are figure ids). Without item, describes the books.
+
+### Parameters
+
+- `of` ("cards" or "cards-jokers" or "geomancy" or "iching" or "tarot"; required) — The deck or system
+- `item` (string or null; default null) — An item id, a hexagram number such as "1", or a figure id
+
+### Returns
+
+- `of` (string; required) — The deck or system interpreted
+- `sources` (object; required) — Each book that interprets it: credit, provenance and fields
+- `item` (string or null; optional) — The item looked up
+- `interpretations` (object or null; optional) — Each book's text for the item, by source; null where it has none

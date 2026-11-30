@@ -75,6 +75,12 @@ The range of marks struck in a geomantic row: sixteen counts, half of them odd.
 
 Each casting method by name, as a cast from one generator.
 
+<a id="divinatory.casting.SYSTEM"></a>
+
+### divinatory.casting.SYSTEM *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= {'geomancy': 'geomancy', 'iching-coins': 'iching', 'iching-yarrow': 'iching'}*
+
+The divination system each method casts in, as interpretations are keyed.
+
 <a id="divinatory.casting.YARROW_STALKS"></a>
 
 ### divinatory.casting.YARROW_STALKS *= 49*

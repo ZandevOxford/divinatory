@@ -251,6 +251,13 @@ METHODS: dict[str, Callable[[Random], dict[str, Any]]] = {
 }
 """Each casting method by name, as a cast from one generator."""
 
+SYSTEM: dict[str, str] = {
+    "iching-yarrow": "iching",
+    "iching-coins": "iching",
+    "geomancy": "geomancy",
+}
+"""The divination system each method casts in, as interpretations are keyed."""
+
 
 def method(name: object) -> Callable[[Random], dict[str, Any]]:
     """The casting method called ``name``, or the refusal naming those there are."""
@@ -268,6 +275,7 @@ __all__ = [
     "MARKS_HIGH",
     "MARKS_LOW",
     "METHODS",
+    "SYSTEM",
     "YARROW_STALKS",
     "figures",
     "hexagrams",

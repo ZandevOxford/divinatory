@@ -20,6 +20,13 @@ orientation. In a seeded result an attribute comes from a stream of its own at
 the item's position, so it repeats with the seed, continues across calls like
 the items, and never changes which items are drawn.
 
+With ``interpret``, each value from a built-in deck, and each hexagram or
+figure of a cast, also carries an ``interpretation``: every source's text for
+it (:mod:`divinatory.interpretations`), keyed by source. The result then names
+the ``sources``, crediting each book and saying what its fields hold. Asking
+for one where no source has anything to say, for a caller's own items, dice or
+runes, is refused rather than answered with nothing.
+
 An argument that does not belong to the kind is refused rather than ignored: a
 caller who sent one meant something by it, and silently dropping it would
 answer a different question from the one asked.
@@ -41,7 +48,7 @@ from collections.abc import Callable, Sequence
 from random import Random
 from typing import Any, Literal
 
-from . import casting, decks, engine
+from . import casting, decks, engine, interpretations
 from .errors import DivinationError
 
 Kind = Literal["integer", "float", "choice", "deal"]
@@ -87,9 +94,14 @@ def secure_seed() -> dict[str, Any]:
 def list_decks(deck: str | None = None) -> dict[str, Any]:
     """The built-in decks, or the one named by ``deck`` with all its items."""
     if deck is None:
-        return {"decks": [chosen.summary() for chosen in decks.builtin().values()]}
+        return {"decks": [_deck_summary(chosen) for chosen in decks.builtin().values()]}
     chosen = decks.get(deck)
-    return {"decks": [{**chosen.summary(), "items": [dict(item) for item in chosen.items]}]}
+    return {"decks": [{**_deck_summary(chosen), "items": [dict(item) for item in chosen.items]}]}
+
+
+def _deck_summary(deck: decks.Deck) -> dict[str, Any]:
+    sources = interpretations.sources_for(deck.id)
+    return {**deck.summary(), "interpretations": [source.credit() for source in sources]}
 
 
 def secure_random(
@@ -101,12 +113,14 @@ def secure_random(
     items: Sequence[Any] | None = None,
     weights: Sequence[int] | None = None,
     deck: str | None = None,
+    interpret: bool = False,
 ) -> dict[str, Any]:
     """``count`` one-off values of ``kind`` from the secure source."""
     _check_kind(kind, SECURE_KINDS)
     _check_count(count)
     arguments = {"low": low, "high": high, "items": items, "weights": weights, "deck": deck}
     _check_arguments(kind, arguments)
+    sources = _sources(deck, interpret)
     if deck is not None:
         chosen = _builtin(deck, items, low, high)
         rng = engine.secure_source()
@@ -115,7 +129,8 @@ def secure_random(
         else:
             pick = _index_drawer(len(chosen), weights)
             indices = [pick(rng) for _ in range(count)]
-        return {"values": [chosen.value(index, lambda _name: rng) for index in indices]}
+        values = [chosen.value(index, lambda _name: rng) for index in indices]
+        return _interpreted({"values": values}, sources)
     if kind == "deal":
         size, value_at = _deck(items, low, high)
         return {"values": [value_at(index) for index in engine.secure_deal(size, count)]}
@@ -135,12 +150,14 @@ def seeded_random(
     items: Sequence[Any] | None = None,
     weights: Sequence[int] | None = None,
     deck: str | None = None,
+    interpret: bool = False,
 ) -> dict[str, Any]:
     """Positions ``offset`` onwards of the random stream of ``seed``, with replacement."""
     _check_kind(kind, STREAM_KINDS)
     _check_count(count)
     arguments = {"low": low, "high": high, "items": items, "weights": weights, "deck": deck}
     _check_arguments(kind, arguments)
+    sources = _sources(deck, interpret)
     offset = _offset(offset)
     if deck is not None:
         chosen = _builtin(deck, items, low, high)
@@ -153,7 +170,8 @@ def seeded_random(
     else:
         draw = _drawer(kind, low, high, items, weights)
         values = engine.random_stream(seed, offset, count, draw)
-    return _seeded_result(seed, offset, count, values, _integer_encoder(offset + count))
+    encode = _integer_encoder(offset + count)
+    return _interpreted(_seeded_result(seed, offset, count, values, encode), sources)
 
 
 def deal(
@@ -165,9 +183,11 @@ def deal(
     low: int | str | None = None,
     high: int | str | None = None,
     deck: str | None = None,
+    interpret: bool = False,
 ) -> dict[str, Any]:
     """Positions ``offset`` onwards of the deck shuffled by ``seed``, without repeats."""
     _check_count(count)
+    sources = _sources(deck, interpret)
     offset = _offset(offset)
     if deck is not None:
         chosen = _builtin(deck, items, low, high)
@@ -185,24 +205,95 @@ def deal(
     result = _seeded_result(seed, offset, count, values, encode)
     result["size"] = encode(size)
     result["remaining"] = encode(size - offset - count)
-    return result
+    return _interpreted(result, sources)
 
 
-def cast(seed: str, method: str, *, offset: int | str = 0, count: int = 1) -> dict[str, Any]:
+def cast(
+    seed: str, method: str, *, offset: int | str = 0, count: int = 1, interpret: bool = False
+) -> dict[str, Any]:
     """Positions ``offset`` onwards of the ``method`` casts of ``seed``.
 
     Each position is one whole cast from its own generator, so a cast depends
     only on the seed, the method and its position, like a value of a random
     stream. The methods' streams are separate: one seed's third yarrow cast and
     third coin cast share nothing.
+
+    With ``interpret``, the primary hexagram carries each source's judgement and
+    its text for every changing line (and, when all six change in a hexagram
+    whose book has a text for that, the text on all the lines together); the
+    relating hexagram carries its judgement. In a geomantic chart every figure
+    carries its signification.
     """
     procedure = casting.method(method)
+    sources = interpretations.require(casting.SYSTEM[method]) if interpret else []
     _check_count(count, MAX_CASTS)
     offset = _offset(offset)
     purpose = f"{engine.CAST}/{method}"
     engine.seeded_source(seed, purpose, offset)  # checks the seed and offset
     values = [procedure(engine.seeded_source(seed, purpose, offset + n)) for n in range(count)]
-    return _seeded_result(seed, offset, count, values, _integer_encoder(offset + count))
+    result = _seeded_result(seed, offset, count, values, _integer_encoder(offset + count))
+    if sources:
+        for value in values:
+            _interpret_cast(value, sources)
+        result["sources"] = {source.id: source.summary() for source in sources}
+    return result
+
+
+# --- Interpretations -------------------------------------------------------
+
+
+def _sources(deck: str | None, interpret: bool) -> list[interpretations.Source]:
+    """The sources to interpret ``deck`` by, when asked: refused for anything else."""
+    if not interpret:
+        return []
+    if deck is None:
+        raise DivinationError("interpretation-needs-deck")
+    decks.get(deck)  # an unknown deck is refused as such, not as uninterpreted
+    return interpretations.require(deck)
+
+
+def _interpreted(
+    result: dict[str, Any], sources: Sequence[interpretations.Source]
+) -> dict[str, Any]:
+    """``result`` with each deck value's interpretation and the sources named."""
+    if sources:
+        for value in result["values"]:
+            value["interpretation"] = {source.id: source.entry(value["id"]) for source in sources}
+        result["sources"] = {source.id: source.summary() for source in sources}
+    return result
+
+
+def _interpret_cast(cast: dict[str, Any], sources: Sequence[interpretations.Source]) -> None:
+    if "primary" in cast:
+        changing = cast["changing"]
+        primary, relating = cast["primary"], cast["relating"]
+        primary["interpretation"] = {}
+        for source in sources:
+            entry = source.entry(str(primary["number"]))
+            if entry is None:
+                primary["interpretation"][source.id] = None
+                continue
+            lines = entry["lines"]
+            reading = {
+                "judgement": entry["judgement"],
+                "changing_lines": {str(position): lines[position - 1] for position in changing},
+            }
+            if len(changing) == 6 and len(lines) > 6:
+                reading["all_lines"] = lines[6]
+            primary["interpretation"][source.id] = reading
+        if relating is not None:
+            relating["interpretation"] = {
+                source.id: _judgement(source.entry(str(relating["number"]))) for source in sources
+            }
+        return
+    for key, figure in cast.items():
+        for one in figure if isinstance(figure, list) else [figure]:
+            if isinstance(one, dict) and "id" in one and key != "rows":
+                one["interpretation"] = {source.id: source.entry(one["id"]) for source in sources}
+
+
+def _judgement(entry: dict[str, Any] | None) -> dict[str, Any] | None:
+    return None if entry is None else {"judgement": entry["judgement"]}
 
 
 # --- Building a draw -------------------------------------------------------

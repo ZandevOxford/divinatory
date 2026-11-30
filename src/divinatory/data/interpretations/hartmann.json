@@ -1,0 +1,70 @@
+{
+  "id": "hartmann",
+  "applies_to": [
+    "geomancy"
+  ],
+  "source": {
+    "author": "Franz Hartmann",
+    "title": "The Principles of Astrological Geomancy: the Art of Divining by Punctuation, according to Cornelius Agrippa and others",
+    "publisher": "Theosophical Publishing Company, London",
+    "first_published": "1889",
+    "pages": "pp. 32-33, 'Significations'",
+    "scan": "https://wellcomecollection.org/works/wstezbaf",
+    "copyright": "Public domain: Hartmann died in 1912. Wellcome Collection marks the scan with the Public Domain Mark.",
+    "transcription": "Read from the scan by eye and checked word by word against an OCR of it. Printed as Hartmann has it, misprints included ('and it number 7', 'It nature'); his planetary and zodiacal signs are given as Unicode symbols."
+  },
+  "general": "The significations of these symbols differ to a certain extent according to the nature of their origin. A good figure made of two good ones is good. A bad figure made of two bad ones is bad. A good figure made of one good and one bad figure means success, but delay and vexation. If the two witnesses are good and the judge bad, the result will be obtained; but it will be unfortunate in the end. If the first witness is good and the second bad, the success will be very doubtful. If the first witness is bad and the second one good, the unfortunate beginning will take a good turn.",
+  "fields": {
+    "signification": "Hartmann's entry for the figure: its meanings, whether it is good or bad, and its planet, element, zodiacal sign and number."
+  },
+  "items": {
+    "via": {
+      "signification": "Via, Street or Way, is neither good nor bad; its quality, like those of all the rest, is determined by its position in the house of the astrological figure. Its nature corresponds to ☽, its element is watery, its zodiacal sign ♌, and its number 7."
+    },
+    "populus": {
+      "signification": "Populus, People, is likewise indifferent. Its nature corresponds to ●, its element is watery, its zodiacal sign ♑, and its number 16."
+    },
+    "conjunctio": {
+      "signification": "Conjunctio, union or coming together, is rather good than bad. Its nature corresponds to ☿, its element is airy, its zodiacal sign ♍, and its number 11."
+    },
+    "carcer": {
+      "signification": "Carcer, prison, or to be bound, is good or bad, according to the nature of the question. Its nature corresponds to ♄, its element is earthy, its zodiacal sign ♓, and its number 10."
+    },
+    "fortuna-major": {
+      "signification": "Fortuna major, Great Fortune, success, interior aid and protection, is a very good sign. Its nature corresponds to ☉, its element is earthy, its zodiacal sign ♒, its number 12."
+    },
+    "fortuna-minor": {
+      "signification": "Fortuna minor, Little Fortune, external aid and protection, is not a very good figure. Its nature corresponds to ☉, its element is fiery, its zodiacal sign ♉, and its number 10."
+    },
+    "acquisitio": {
+      "signification": "Acquisitio, Success, obtaining, absorbing, receiving, is a good figure. Its nature corresponds to ♃, its element is airy, its zodiacal sign ♈, and it number 7."
+    },
+    "amissio": {
+      "signification": "Amissio, Loss, that which is taken away. It is a bad figure. It nature corresponds to ♀, its element is fiery, its zodiacal sign ♎, and its number 8."
+    },
+    "laetitia": {
+      "signification": "Laetitia, Joy, health, laughing, is good. Its nature corresponds to ♃, its element is airy, its zodiacal sign ♉, and its number 15."
+    },
+    "tristitia": {
+      "signification": "Tristitia, Sorrow, grief, perversion, condemnation, is bad. Its nature corresponds to ♄, its element is earthy, its zodiacal sign ♒, and its number 14."
+    },
+    "puella": {
+      "signification": "Puella, Girl, pretty face, is pleasant but not very fortunate. Its nature corresponds to ♀, its element is watery, its zodiacal sign ♎, and its number 2."
+    },
+    "puer": {
+      "signification": "Puer, Boy, rash and inconsiderate, is rather good than bad. Its nature corresponds to ♂, its element is fiery, its zodiacal sign ♈, and its number 3."
+    },
+    "albus": {
+      "signification": "Albus, White Head, wisdom, sagacity, clear thought, is a good figure. Its nature corresponds to ☿, its element is watery, its zodiacal sign ♋, and its number 12."
+    },
+    "rubeus": {
+      "signification": "Rubeus, Redhead, passion, vice, fiery temper, is a bad figure. Its nature corresponds to ♂, its element is fiery, its zodiacal sign ♊, and its number 13."
+    },
+    "caput-draconis": {
+      "signification": "Caput Draconis, Dragon's head, entrance, threshold, upper kingdom, is good. Its symbol is ☊, its zodiacal sign ♍, its element earthy, and its number 4."
+    },
+    "cauda-draconis": {
+      "signification": "Cauda Draconis, Dragon's tail, exit, lower kingdom, is bad. Its symbol is ☋, its zodiacal sign ♐, its element fiery, and its number 5."
+    }
+  }
+}

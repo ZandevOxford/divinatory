@@ -12,9 +12,9 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.server.mcpserver.utilities.func_metadata import ArgModelBase
 from mcp.types import ToolAnnotations
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, WithJsonSchema
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, WithJsonSchema, model_serializer
 
-from . import __version__, casting, decks, draws, messages
+from . import __version__, casting, decks, draws, interpretations, messages
 from .draws import MAX_CASTS, MAX_COUNT, Kind, StreamKind
 from .errors import DivinationError
 from .install import is_server_marker
@@ -39,6 +39,11 @@ with the seed like the items, and can be ignored when not wanted.
 cast performs a whole divination by a traditional procedure: the I Ching by
 yarrow stalks or three coins, or a geomantic chart. Each cast reports every
 step of its working along with the outcome, and is seeded like random.
+
+Interpretations are off by default. With interpret=true, values drawn from
+tarot or playing cards, and the hexagrams or figures of a cast, carry the
+text of public-domain books on their meaning (Waite, Foli, Legge, Hartmann),
+and the result credits each book. interpret looks up any item's texts.
 """
 
 
@@ -146,11 +151,31 @@ def _kind(kinds: Sequence[Kind]) -> Any:
     return Field(description="What to draw: " + ", ".join(described[kind] for kind in kinds))
 
 
+Interpret = Annotated[
+    bool,
+    Field(
+        description=(
+            "Add each value's traditional interpretation, from public-domain books, and "
+            "credit the books. Only for built-in decks that have some: tarot, cards"
+        )
+    ),
+]
+InterpretTarget = Literal[*interpretations.targets()]  # type: ignore[valid-type]
+
+
 # --- Results ---------------------------------------------------------------
 
 
 class _Result(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+    @model_serializer(mode="wrap")
+    def _omit_absent_sources(self, handler: Any) -> dict[str, Any]:
+        """Leave ``sources`` out unless interpretations were asked for, rather than null."""
+        data = handler(self)
+        if data.get("sources", True) is None:
+            del data["sources"]
+        return data
 
 
 class SeedResult(_Result):
@@ -171,6 +196,10 @@ class DeckSummary(_Result):
             )
         ),
     ]
+    interpretations: Annotated[
+        list[str],
+        Field(description="The books whose interpretations interpret=true adds, if any"),
+    ]
     items: Annotated[
         list[dict[str, Any]] | None,
         Field(description="Every item in deck order, when one deck was asked for"),
@@ -181,8 +210,20 @@ class DecksResult(_Result):
     decks: list[DeckSummary]
 
 
+Sources = Annotated[
+    dict[str, Any] | None,
+    Field(
+        description=(
+            "With interpret: each book interpreted from, by the key used in each value's "
+            "interpretation, with its credit, provenance and what its fields hold"
+        )
+    ),
+]
+
+
 class SecureResult(_Result):
     values: Annotated[list[Any], Field(description="The values drawn")]
+    sources: Sources = None
 
 
 class SeededResult(_Result):
@@ -193,6 +234,20 @@ class SeededResult(_Result):
     algorithm: Annotated[
         str, Field(description="Version of the algorithm; results repeat only within one")
     ]
+    sources: Sources = None
+
+
+class InterpretResult(_Result):
+    of: Annotated[str, Field(description="The deck or system interpreted")]
+    sources: Annotated[
+        dict[str, Any],
+        Field(description="Each book that interprets it: credit, provenance and fields"),
+    ]
+    item: Annotated[str | None, Field(description="The item looked up")] = None
+    interpretations: Annotated[
+        dict[str, Any] | None,
+        Field(description="Each book's text for the item, by source; null where it has none"),
+    ] = None
 
 
 class DealResult(SeededResult):
@@ -235,10 +290,18 @@ def build_server() -> MCPServer:
         items: Items = None,
         weights: Weights = None,
         deck: Deck = None,
+        interpret: Interpret = False,
     ) -> SecureResult:
         return SecureResult(
             **draws.secure_random(
-                kind, count=count, low=low, high=high, items=items, weights=weights, deck=deck
+                kind,
+                count=count,
+                low=low,
+                high=high,
+                items=items,
+                weights=weights,
+                deck=deck,
+                interpret=interpret,
             )
         )
 
@@ -263,6 +326,7 @@ def build_server() -> MCPServer:
         items: Items = None,
         weights: Weights = None,
         deck: Deck = None,
+        interpret: Interpret = False,
     ) -> SeededResult:
         return SeededResult(
             **draws.seeded_random(
@@ -275,6 +339,7 @@ def build_server() -> MCPServer:
                 items=items,
                 weights=weights,
                 deck=deck,
+                interpret=interpret,
             )
         )
 
@@ -296,10 +361,18 @@ def build_server() -> MCPServer:
         low: Bound = None,
         high: Bound = None,
         deck: Deck = None,
+        interpret: Interpret = False,
     ) -> DealResult:
         return DealResult(
             **draws.deal(
-                seed, offset=offset, count=count, items=items, low=low, high=high, deck=deck
+                seed,
+                offset=offset,
+                count=count,
+                items=items,
+                low=low,
+                high=high,
+                deck=deck,
+                interpret=interpret,
             )
         )
 
@@ -324,8 +397,19 @@ def build_server() -> MCPServer:
             StrictInt,
             Field(description=f"How many casts to make, at most {MAX_CASTS}", ge=1, le=MAX_CASTS),
         ] = 1,
+        interpret: Annotated[
+            bool,
+            Field(
+                description=(
+                    "Add Legge's I Ching text (the judgement, and each changing line) or "
+                    "Hartmann's geomantic significations, crediting the books"
+                )
+            ),
+        ] = False,
     ) -> SeededResult:
-        return SeededResult(**draws.cast(seed, method, offset=offset, count=count))
+        return SeededResult(
+            **draws.cast(seed, method, offset=offset, count=count, interpret=interpret)
+        )
 
     @server.tool(
         annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
@@ -341,6 +425,25 @@ def build_server() -> MCPServer:
         ] = None,
     ) -> DecksResult:
         return DecksResult(**draws.list_decks(deck))
+
+    @server.tool(
+        annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
+        description=(
+            "The traditional interpretations of a deck's items or a casting system's "
+            "results, from public-domain books, each credited: tarot (Waite), cards "
+            "(Foli), iching (Legge; items are hexagram numbers) and geomancy (Hartmann; "
+            "items are figure ids). Without item, describes the books."
+        ),
+    )
+    @_reported
+    def interpret(
+        of: Annotated[InterpretTarget, Field(description="The deck or system")],
+        item: Annotated[
+            str | None,
+            Field(description='An item id, a hexagram number such as "1", or a figure id'),
+        ] = None,
+    ) -> InterpretResult:
+        return InterpretResult(**interpretations.interpret(of, item))
 
     return server
 
