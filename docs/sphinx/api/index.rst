@@ -11,7 +11,8 @@ Entropy
 :mod:`divinatory.engine` is the two sources, secure and seeded, and the
 draws made from them. :mod:`divinatory.decks` is the built-in decks, loaded
 from data files in the package, and :mod:`divinatory.casting` the casting
-procedures, the I Ching and geomancy. :mod:`divinatory.interpretations` is the
+procedures, the I Ching and geomancy. :mod:`divinatory.dice` reads dice
+notation such as ``3d6+10`` and rolls it. :mod:`divinatory.interpretations` is the
 public-domain texts on what the decks' items and the casts' results mean, with
 where each came from. :mod:`divinatory.draws` is the requests the
 tools answer, checked and drawn, with no MCP in it, so that what a tool does
@@ -23,6 +24,7 @@ can be tested without a server.
    engine
    decks
    casting
+   dice
    interpretations
    draws
 

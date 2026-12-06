@@ -198,7 +198,10 @@ def test_a_negative_bound_string():
         ("deal", {"low": 1}, "deck-missing"),
         ("deal", {"items": [1], "low": 1}, "deck-ambiguous"),
         ("deal", {"items": [1], "weights": [1]}, "argument-not-for-kind"),
-        ("dice", {}, "kind-unknown"),
+        ("dice", {}, "argument-required"),
+        ("dice", {"dice": "d6", "low": 1}, "argument-not-for-kind"),
+        ("integer", {"low": 1, "high": 2, "dice": "d6"}, "argument-not-for-kind"),
+        ("roll", {}, "kind-unknown"),
     ],
 )
 def test_secure_refusals(kind, arguments, code):

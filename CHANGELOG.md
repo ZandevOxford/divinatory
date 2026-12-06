@@ -2,6 +2,17 @@
 
 Notable changes to `divinatory`. This project follows [semantic versioning](https://semver.org).
 
+## Unreleased
+
+Dice by notation. `random` and `secure_random` take `kind: "dice"` with
+`dice` in dice notation, such as `3d6+10` or `2d6 + 1d8 - 1`, and `d%` for a
+die of 100 sides. Each value is one roll, listing every die and each term's
+subtotal along with the roll's total, and the result totals all the rolls. A
+roll takes one position of the stream, however many dice it throws, so `d6`
+gives the same number as the `d6` deck does at the same position. A roll
+throws at most 1000 dice, of at most 1,000,000 sides. The `d4` to `d20` decks
+are unchanged.
+
 ## 0.2.0 - 2026-11-30
 
 Built-in decks. `deal`, `random` and `secure_random` take a `deck` in place

@@ -10,6 +10,10 @@ A request names a *kind* of draw and the arguments that kind takes:
 * ``float``: nothing; a float in ``[0, 1)``.
 * ``choice``: ``items`` or a built-in ``deck``, and optionally integer
   ``weights``, one per item.
+* ``dice``: ``dice``, notation such as ``3d6+10`` (:mod:`divinatory.dice`).
+  Each value is one roll: every die, each term's subtotal and the total; the
+  result also gives ``total``, the sum of every roll's total. A roll is one
+  position of the stream, however many dice it throws.
 * ``deal``: a deck, either ``items``, the integers ``low`` to ``high`` or a
   built-in ``deck``, dealt without repeats. Seeded deals are their own tool, so
   this kind is only for the secure source.
@@ -48,14 +52,14 @@ from collections.abc import Callable, Sequence
 from random import Random
 from typing import Any, Literal
 
-from . import casting, decks, engine, interpretations
+from . import casting, decks, dice, engine, interpretations
 from .errors import DivinationError
 
-Kind = Literal["integer", "float", "choice", "deal"]
-StreamKind = Literal["integer", "float", "choice"]
+Kind = Literal["integer", "float", "choice", "dice", "deal"]
+StreamKind = Literal["integer", "float", "choice", "dice"]
 
 #: The kinds a random stream draws; a seeded deal is the ``deal`` tool instead.
-STREAM_KINDS: tuple[Kind, ...] = ("integer", "float", "choice")
+STREAM_KINDS: tuple[Kind, ...] = ("integer", "float", "choice", "dice")
 SECURE_KINDS: tuple[Kind, ...] = (*STREAM_KINDS, "deal")
 
 MAX_COUNT = 1000
@@ -79,6 +83,7 @@ _TAKES: dict[Kind, frozenset[str]] = {
     "integer": frozenset({"low", "high"}),
     "float": frozenset(),
     "choice": frozenset({"items", "weights", "deck"}),
+    "dice": frozenset({"dice"}),
     "deal": frozenset({"items", "low", "high", "deck"}),
 }
 
@@ -113,12 +118,20 @@ def secure_random(
     items: Sequence[Any] | None = None,
     weights: Sequence[int] | None = None,
     deck: str | None = None,
+    dice: str | None = None,
     interpret: bool = False,
 ) -> dict[str, Any]:
     """``count`` one-off values of ``kind`` from the secure source."""
     _check_kind(kind, SECURE_KINDS)
     _check_count(count)
-    arguments = {"low": low, "high": high, "items": items, "weights": weights, "deck": deck}
+    arguments = {
+        "low": low,
+        "high": high,
+        "items": items,
+        "weights": weights,
+        "deck": deck,
+        "dice": dice,
+    }
     _check_arguments(kind, arguments)
     sources = _sources(deck, interpret)
     if deck is not None:
@@ -134,9 +147,9 @@ def secure_random(
     if kind == "deal":
         size, value_at = _deck(items, low, high)
         return {"values": [value_at(index) for index in engine.secure_deal(size, count)]}
-    draw = _drawer(kind, low, high, items, weights)
+    draw = _drawer(kind, low, high, items, weights, dice)
     rng = engine.secure_source()
-    return {"values": [draw(rng) for _ in range(count)]}
+    return _totalled(kind, {"values": [draw(rng) for _ in range(count)]})
 
 
 def seeded_random(
@@ -150,12 +163,20 @@ def seeded_random(
     items: Sequence[Any] | None = None,
     weights: Sequence[int] | None = None,
     deck: str | None = None,
+    dice: str | None = None,
     interpret: bool = False,
 ) -> dict[str, Any]:
     """Positions ``offset`` onwards of the random stream of ``seed``, with replacement."""
     _check_kind(kind, STREAM_KINDS)
     _check_count(count)
-    arguments = {"low": low, "high": high, "items": items, "weights": weights, "deck": deck}
+    arguments = {
+        "low": low,
+        "high": high,
+        "items": items,
+        "weights": weights,
+        "deck": deck,
+        "dice": dice,
+    }
     _check_arguments(kind, arguments)
     sources = _sources(deck, interpret)
     offset = _offset(offset)
@@ -168,10 +189,11 @@ def seeded_random(
             for n, index in enumerate(indices)
         ]
     else:
-        draw = _drawer(kind, low, high, items, weights)
+        draw = _drawer(kind, low, high, items, weights, dice)
         values = engine.random_stream(seed, offset, count, draw)
     encode = _integer_encoder(offset + count)
-    return _interpreted(_seeded_result(seed, offset, count, values, encode), sources)
+    result = _seeded_result(seed, offset, count, values, encode)
+    return _interpreted(_totalled(kind, result), sources)
 
 
 def deal(
@@ -305,8 +327,13 @@ def _drawer(
     high: int | str | None,
     items: Sequence[Any] | None,
     weights: Sequence[int] | None,
+    notation: str | None = None,
 ) -> Callable[[Random], Any]:
     """The draw for one position, with every argument checked before any is made."""
+    if kind == "dice":
+        if notation is None:
+            raise DivinationError("argument-required", name="dice", kind=kind)
+        return dice.parse(notation).roll
     if kind == "integer":
         lowest, highest = _range(kind, low, high)
         encode = _integer_encoder(lowest, highest)
@@ -321,6 +348,13 @@ def _drawer(
         raise DivinationError("weights-mismatch", weights=len(weights), items=len(items))
     chooser = engine.weighted_chooser(weights)
     return lambda rng: items[chooser(rng)]
+
+
+def _totalled(kind: Kind, result: dict[str, Any]) -> dict[str, Any]:
+    """``result`` with the sum of every roll's total, when the values are rolls of dice."""
+    if kind == "dice":
+        result["total"] = sum(value["total"] for value in result["values"])
+    return result
 
 
 def _builtin(

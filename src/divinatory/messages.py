@@ -68,6 +68,15 @@ MESSAGES: dict[str, str] = {
     "interpretation-unavailable": (
         "there are no interpretations of {target!r}: the decks and systems with some are {targets}"
     ),
+    "dice-invalid": (
+        "{notation!r} is not dice notation at character {position}: give terms such as "
+        "3d6, d20, d% or 10, joined by + or -"
+    ),
+    "dice-zero": "{notation!r} has a term with no dice or no sides",
+    "dice-none": "{notation!r} has no dice to roll: give at least one term such as d6",
+    "dice-too-large": (
+        "{what} may be at most {limit} in dice notation, but {notation!r} has {value}"
+    ),
     "interpretation-item-unknown": "no interpretation of {target!r} has an item {item!r}",
 }
 

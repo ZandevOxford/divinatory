@@ -23,10 +23,11 @@ takes the entries out again.
 ## Tools
 
 * `secure_seed`: a fresh 128-bit seed, as hex.
-* `secure_random`: one-off integers, floats, choices from a list, or a deal
-  without repeats, from the operating system's secure source.
-* `random`: integers, floats or choices from a seed and offset, with
-  replacement. Repeatable, and continued across calls from the `next_offset`
+* `secure_random`: one-off integers, floats, choices from a list, dice, or a
+  deal without repeats, from the operating system's secure source.
+* `random`: integers, floats, choices or dice from a seed and offset, with
+  replacement. Dice are rolled by notation such as `3d6+10` or
+  `2d6 + 1d8 - 1`, with every die listed and each roll totalled. Repeatable, and continued across calls from the `next_offset`
   each result gives.
 * `deal`: a deck (a list, the integers `low` to `high`, or a built-in deck)
   shuffled by a seed and dealt without repeats, continued the same way.

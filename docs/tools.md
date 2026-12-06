@@ -27,6 +27,10 @@ dice and a coin. Each value is then an object with the item's fields, plus any
 attributes drawn with it, such as a tarot card's orientation; these repeat
 with the seed like the items, and can be ignored when not wanted.
 
+To roll dice by notation, use kind="dice" with dice such as "3d6+10" or
+"2d6 + 1d8 - 1" (d% is a d100): each value lists every die and its total, and
+the result totals all the rolls.
+
 cast performs a whole divination by a traditional procedure: the I Ching by
 yarrow stalks or three coins, or a geomantic chart. Each cast reports every
 step of its working along with the outcome, and is seeded like random.
@@ -51,32 +55,34 @@ None.
 
 ## `secure_random`
 
-One-off values from the operating system's secure source: integers, floats, choices from a list, or a deal without repeats. Not repeatable; use random or deal with a seed for results that can be reproduced.
+One-off values from the operating system's secure source: integers, floats, choices from a list, dice rolled by notation such as '3d6+10', or a deal without repeats. Not repeatable; use random or deal with a seed for results that can be reproduced.
 
 ### Parameters
 
-- `kind` ("integer" or "float" or "choice" or "deal"; required) — What to draw: 'integer' (needs low and high), 'float' (in [0, 1)), 'choice' (needs items or deck, optional weights), 'deal' (items, low and high, or deck, with no repeats)
+- `kind` ("integer" or "float" or "choice" or "dice" or "deal"; required) — What to draw: 'integer' (needs low and high), 'float' (in [0, 1)), 'choice' (needs items or deck, optional weights), 'dice' (needs dice, such as '3d6+10'), 'deal' (items, low and high, or deck, with no repeats)
 - `count` (integer; default 1; minimum 1; maximum 1000) — How many values to return, at most 1000
 - `low` (string or null; default null) — Integer bound, included in the range, as decimal digits such as "6". Ranges beyond 2^53 give their values as strings
 - `high` (string or null; default null) — Integer bound, included in the range, as decimal digits such as "6". Ranges beyond 2^53 give their values as strings
 - `items` (array[value] or null; default null) — The items to draw from: any JSON values, returned as given
 - `weights` (array[integer] or null; default null) — Non-negative integer weights, one per item; omitted means equal
 - `deck` ("cards" or "cards-jokers" or "coin" or "d10" or "d12" or "d20" or "d4" or "d6" or "d8" or "runes" or "tarot" or null; default null) — A built-in deck to draw from instead of items; values are then objects. list_decks describes them
+- `dice` (string or null; default null) — Dice notation for kind 'dice': NdM terms and whole numbers joined by + or -, such as '3d6+10' or '2d6 + 1d8 - 1'; d% is a d100. At most 1000 dice a roll, and sides and numbers up to 1000000
 - `interpret` (boolean; default false) — Add each value's traditional interpretation, from public-domain books, and credit the books. Only for built-in decks that have some: tarot, cards
 
 ### Returns
 
 - `values` (array[value]; required) — The values drawn
+- `total` (integer or null; optional) — With kind 'dice': the sum of every roll's total
 - `sources` (object or null; optional) — With interpret: each book interpreted from, by the key used in each value's interpretation, with its credit, provenance and what its fields hold
 
 ## `random`
 
-Values from the seeded random stream, with replacement: integers, floats, or choices from a list or a built-in deck (dice, coin). The value at each position depends only on the seed, the position and the arguments, so a stream continues across calls from next_offset.
+Values from the seeded random stream, with replacement: integers, floats, choices from a list or a built-in deck (coin, tarot), or dice rolled by notation such as '3d6+10', each die listed and totalled. The value at each position depends only on the seed, the position and the arguments, so a stream continues across calls from next_offset.
 
 ### Parameters
 
 - `seed` (string; required) — Any string; secure_seed gives a fresh one. The same seed repeats results
-- `kind` ("integer" or "float" or "choice"; required) — What to draw: 'integer' (needs low and high), 'float' (in [0, 1)), 'choice' (needs items or deck, optional weights)
+- `kind` ("integer" or "float" or "choice" or "dice"; required) — What to draw: 'integer' (needs low and high), 'float' (in [0, 1)), 'choice' (needs items or deck, optional weights), 'dice' (needs dice, such as '3d6+10')
 - `offset` (string; default "0") — Position in the stream to start at, from 0, as decimal digits such as "0"; pass the last next_offset back as given
 - `count` (integer; default 1; minimum 1; maximum 1000) — How many values to return, at most 1000
 - `low` (string or null; default null) — Integer bound, included in the range, as decimal digits such as "6". Ranges beyond 2^53 give their values as strings
@@ -84,6 +90,7 @@ Values from the seeded random stream, with replacement: integers, floats, or cho
 - `items` (array[value] or null; default null) — The items to draw from: any JSON values, returned as given
 - `weights` (array[integer] or null; default null) — Non-negative integer weights, one per item; omitted means equal
 - `deck` ("cards" or "cards-jokers" or "coin" or "d10" or "d12" or "d20" or "d4" or "d6" or "d8" or "runes" or "tarot" or null; default null) — A built-in deck to draw from instead of items; values are then objects. list_decks describes them
+- `dice` (string or null; default null) — Dice notation for kind 'dice': NdM terms and whole numbers joined by + or -, such as '3d6+10' or '2d6 + 1d8 - 1'; d% is a d100. At most 1000 dice a roll, and sides and numbers up to 1000000
 - `interpret` (boolean; default false) — Add each value's traditional interpretation, from public-domain books, and credit the books. Only for built-in decks that have some: tarot, cards
 
 ### Returns
@@ -93,6 +100,7 @@ Values from the seeded random stream, with replacement: integers, floats, or cho
 - `offset` (integer or string; required) — Position of the first value
 - `next_offset` (integer or string; required) — The offset that continues this stream
 - `algorithm` (string; required) — Version of the algorithm; results repeat only within one
+- `total` (integer or null; optional) — With kind 'dice': the sum of every roll's total
 - `sources` (object or null; optional) — With interpret: each book interpreted from, by the key used in each value's interpretation, with its credit, provenance and what its fields hold
 
 ## `deal`
@@ -117,6 +125,7 @@ Deal from a deck without repeats: the deck is items, the integers low to high, o
 - `offset` (integer or string; required) — Position of the first value
 - `next_offset` (integer or string; required) — The offset that continues this stream
 - `algorithm` (string; required) — Version of the algorithm; results repeat only within one
+- `total` (integer or null; optional) — With kind 'dice': the sum of every roll's total
 - `sources` (object or null; optional) — With interpret: each book interpreted from, by the key used in each value's interpretation, with its credit, provenance and what its fields hold
 - `size` (integer or string; required) — Items in the deck
 - `remaining` (integer or string; required) — Items still to deal for this seed
@@ -140,6 +149,7 @@ Cast a divination by a traditional procedure, simulated step by step: 'iching-ya
 - `offset` (integer or string; required) — Position of the first value
 - `next_offset` (integer or string; required) — The offset that continues this stream
 - `algorithm` (string; required) — Version of the algorithm; results repeat only within one
+- `total` (integer or null; optional) — With kind 'dice': the sum of every roll's total
 - `sources` (object or null; optional) — With interpret: each book interpreted from, by the key used in each value's interpretation, with its credit, provenance and what its fields hold
 
 ## `list_decks`

@@ -263,3 +263,16 @@ def test_cast_offers_only_its_methods(server):
     schema = list_tools(server)["cast"].input_schema["properties"]
     assert schema["method"]["enum"] == ["iching-yarrow", "iching-coins", "geomancy"]
     assert schema["count"]["maximum"] == draws.MAX_CASTS
+
+
+def test_dice_match_the_request_layer(server):
+    arguments = {"kind": "dice", "dice": "3d6 + 10", "count": 3}
+    result = call(server, "random", seed=SEED, **arguments)
+    assert result == draws.seeded_random(SEED, **arguments)
+    assert result["total"] == sum(value["total"] for value in result["values"])
+
+
+def test_total_is_left_out_for_other_kinds(server):
+    assert "total" not in call(server, "random", seed=SEED, kind="float")
+    assert "total" not in call(server, "secure_random", kind="float")
+    assert "total" in call(server, "secure_random", kind="dice", dice="d%")

@@ -186,6 +186,30 @@ with `random`; `count` rolls that many at once.
 high=6)` would, giving the same numbers as objects. Dealing a die gives each face once, which
 is occasionally what is wanted.
 
+### Rolling by notation
+
+To roll several dice at once, or a die of any size, use `kind="dice"` with `random` or
+`secure_random` and give the roll in dice notation as `dice`:
+
+* `NdM` is `N` dice of `M` sides each. `N` can be left out for one die, so `d20` is `1d20`.
+* `d%` is a die of 100 sides, so `3d%` is three of them.
+* A whole number on its own is added as it is.
+* Terms are joined by `+` or `-`, and the first may carry a sign too. Spaces may go around the
+  signs but not inside a term: `2d6 + 1d8 - 1` reads, but `3 d6` does not.
+* Use a lower-case `d`. `D` is not accepted.
+
+A roll may throw at most 1000 dice, and sides and numbers may be at most 1,000,000.
+
+Each value is one roll. It gives the `notation` written out without spaces, each dice term with
+its `rolls` and `subtotal` (negative for a term taken away), the `modifier` (the numbers added
+together) and the roll's `total`. The result also gives `total`, the sum of every roll, so
+`count` rolls can be added up without the caller doing it.
+
+A roll takes one position of the stream, however many dice it throws, so `next_offset`
+moves on by `count`. Within a roll, the dice are thrown in the order they are written, so
+`random(seed, kind="dice", dice="d6")` gives the same number as the `d6` deck at the same
+position.
+
 ## Coin (`coin`)
 
 Two faces: *Heads* (`heads`) and *Tails* (`tails`), in that order. Toss it with `random`.

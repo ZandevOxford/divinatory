@@ -15,6 +15,7 @@ from mcp.types import ToolAnnotations
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, WithJsonSchema, model_serializer
 
 from . import __version__, casting, decks, draws, interpretations, messages
+from .dice import MAX_DICE, MAX_SIDES
 from .draws import MAX_CASTS, MAX_COUNT, Kind, StreamKind
 from .errors import DivinationError
 from .install import is_server_marker
@@ -35,6 +36,10 @@ Built-in decks (list_decks) are named with deck: tarot, runes, playing cards,
 dice and a coin. Each value is then an object with the item's fields, plus any
 attributes drawn with it, such as a tarot card's orientation; these repeat
 with the seed like the items, and can be ignored when not wanted.
+
+To roll dice by notation, use kind="dice" with dice such as "3d6+10" or
+"2d6 + 1d8 - 1" (d% is a d100): each value lists every die and its total, and
+the result totals all the rolls.
 
 cast performs a whole divination by a traditional procedure: the I Ching by
 yarrow stalks or three coins, or a geomantic chart. Each cast reports every
@@ -141,11 +146,25 @@ Deck = Annotated[
 ]
 
 
+Dice = Annotated[
+    str | None,
+    WithJsonSchema({"anyOf": [{"type": "string", "pattern": "^[0-9d%+\\- ]+$"}, {"type": "null"}]}),
+    Field(
+        description=(
+            "Dice notation for kind 'dice': NdM terms and whole numbers joined by + or -, "
+            f"such as '3d6+10' or '2d6 + 1d8 - 1'; d% is a d100. At most {MAX_DICE} dice "
+            f"a roll, and sides and numbers up to {MAX_SIDES}"
+        )
+    ),
+]
+
+
 def _kind(kinds: Sequence[Kind]) -> Any:
     described = {
         "integer": "'integer' (needs low and high)",
         "float": "'float' (in [0, 1))",
         "choice": "'choice' (needs items or deck, optional weights)",
+        "dice": "'dice' (needs dice, such as '3d6+10')",
         "deal": "'deal' (items, low and high, or deck, with no repeats)",
     }
     return Field(description="What to draw: " + ", ".join(described[kind] for kind in kinds))
@@ -170,11 +189,12 @@ class _Result(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     @model_serializer(mode="wrap")
-    def _omit_absent_sources(self, handler: Any) -> dict[str, Any]:
-        """Leave ``sources`` out unless interpretations were asked for, rather than null."""
+    def _omit_absent(self, handler: Any) -> dict[str, Any]:
+        """Leave ``sources`` and ``total`` out, rather than null, when they do not apply."""
         data = handler(self)
-        if data.get("sources", True) is None:
-            del data["sources"]
+        for name in ("sources", "total"):
+            if name in data and data[name] is None:
+                del data[name]
         return data
 
 
@@ -221,8 +241,15 @@ Sources = Annotated[
 ]
 
 
+Total = Annotated[
+    int | None,
+    Field(description="With kind 'dice': the sum of every roll's total"),
+]
+
+
 class SecureResult(_Result):
     values: Annotated[list[Any], Field(description="The values drawn")]
+    total: Total = None
     sources: Sources = None
 
 
@@ -234,6 +261,7 @@ class SeededResult(_Result):
     algorithm: Annotated[
         str, Field(description="Version of the algorithm; results repeat only within one")
     ]
+    total: Total = None
     sources: Sources = None
 
 
@@ -277,7 +305,8 @@ def build_server() -> MCPServer:
         annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=False),
         description=(
             "One-off values from the operating system's secure source: integers, "
-            "floats, choices from a list, or a deal without repeats. Not repeatable; "
+            "floats, choices from a list, dice rolled by notation such as '3d6+10', "
+            "or a deal without repeats. Not repeatable; "
             "use random or deal with a seed for results that can be reproduced."
         ),
     )
@@ -290,6 +319,7 @@ def build_server() -> MCPServer:
         items: Items = None,
         weights: Weights = None,
         deck: Deck = None,
+        dice: Dice = None,
         interpret: Interpret = False,
     ) -> SecureResult:
         return SecureResult(
@@ -301,6 +331,7 @@ def build_server() -> MCPServer:
                 items=items,
                 weights=weights,
                 deck=deck,
+                dice=dice,
                 interpret=interpret,
             )
         )
@@ -310,7 +341,8 @@ def build_server() -> MCPServer:
         annotations=ToolAnnotations(read_only_hint=True, idempotent_hint=True),
         description=(
             "Values from the seeded random stream, with replacement: integers, "
-            "floats, or choices from a list or a built-in deck (dice, coin). The "
+            "floats, choices from a list or a built-in deck (coin, tarot), or dice "
+            "rolled by notation such as '3d6+10', each die listed and totalled. The "
             "value at each position depends only on the seed, the position and the "
             "arguments, so a stream continues across calls from next_offset."
         ),
@@ -326,6 +358,7 @@ def build_server() -> MCPServer:
         items: Items = None,
         weights: Weights = None,
         deck: Deck = None,
+        dice: Dice = None,
         interpret: Interpret = False,
     ) -> SeededResult:
         return SeededResult(
@@ -339,6 +372,7 @@ def build_server() -> MCPServer:
                 items=items,
                 weights=weights,
                 deck=deck,
+                dice=dice,
                 interpret=interpret,
             )
         )

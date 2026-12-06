@@ -80,13 +80,17 @@ Configuration for the model, should be a dictionary conforming to [ConfigDict][p
 
 <a id="divinatory.server.SecureResult"></a>
 
-### *class* divinatory.server.SecureResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)], sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
+### *class* divinatory.server.SecureResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)], total: [int](https://docs.python.org/3/builtins/functions.html#int) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: `_Result`
 
 <a id="divinatory.server.SecureResult.values"></a>
 
 #### values *: Annotated[[list](https://docs.python.org/3/builtins/stdtypes.html#list)[Any], Field(description='The values drawn')]*
+
+<a id="divinatory.server.SecureResult.total"></a>
+
+#### total *: Total*
 
 <a id="divinatory.server.SecureResult.sources"></a>
 
@@ -100,7 +104,7 @@ Configuration for the model, should be a dictionary conforming to [ConfigDict][p
 
 <a id="divinatory.server.SeededResult"></a>
 
-### *class* divinatory.server.SeededResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)], seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), next_offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), algorithm: [str](https://docs.python.org/3/builtins/stdtypes.html#str), sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
+### *class* divinatory.server.SeededResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)], seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), next_offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), algorithm: [str](https://docs.python.org/3/builtins/stdtypes.html#str), total: [int](https://docs.python.org/3/builtins/functions.html#int) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None)
 
 Bases: `_Result`
 
@@ -123,6 +127,10 @@ Bases: `_Result`
 <a id="divinatory.server.SeededResult.algorithm"></a>
 
 #### algorithm *: Annotated[[str](https://docs.python.org/3/builtins/stdtypes.html#str), Field(description='Version of the algorithm; results repeat only within one')]*
+
+<a id="divinatory.server.SeededResult.total"></a>
+
+#### total *: Total*
 
 <a id="divinatory.server.SeededResult.sources"></a>
 
@@ -164,7 +172,7 @@ Configuration for the model, should be a dictionary conforming to [ConfigDict][p
 
 <a id="divinatory.server.DealResult"></a>
 
-### *class* divinatory.server.DealResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)], seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), next_offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), algorithm: [str](https://docs.python.org/3/builtins/stdtypes.html#str), sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, size: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), remaining: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str))
+### *class* divinatory.server.DealResult(\*, values: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Any](https://docs.python.org/3/library/typing.html#typing.Any)], seed: [str](https://docs.python.org/3/builtins/stdtypes.html#str), offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), next_offset: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), algorithm: [str](https://docs.python.org/3/builtins/stdtypes.html#str), total: [int](https://docs.python.org/3/builtins/functions.html#int) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, sources: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, size: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str), remaining: [int](https://docs.python.org/3/builtins/functions.html#int) | [str](https://docs.python.org/3/builtins/stdtypes.html#str))
 
 Bases: [`SeededResult`](#divinatory.server.SeededResult)
 
