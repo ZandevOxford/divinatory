@@ -2,7 +2,13 @@
 
 Notable changes to `divinatory`. This project follows [semantic versioning](https://semver.org).
 
-## Unreleased
+## 1.0.0 - 2026-12-06
+
+First stable release with intended initial functionality.
+Existing tool interfaces should now be stable, so too should
+the random number generator and seeds.
+
+Added:
 
 Dice by notation. `random` and `secure_random` take `kind: "dice"` with
 `dice` in dice notation, such as `3d6+10` or `2d6 + 1d8 - 1`, and `d%` for a
