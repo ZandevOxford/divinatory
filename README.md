@@ -3,6 +3,23 @@
 An MCP server providing AI agents with an entropy source modelled on
 traditional divination.
 
+## Features
+
+* Secure random number generation.
+* Seed-based random generation of numbers or draws from a deck.
+* Built-in standard decks and divination techniques.
+* Optional interpretation text for the divination results.
+* Easy setup for CLI harnesses with a single init call.
+* Explicit support for command-line coding agents: Claude Code, OpenAI Codex CLI, Cursor Agent, and GitHub Copilot CLI.
+
+## Introduction
+
+LLM agents can suffer from being predictable by generating
+the most likely responses. To aid random exploration of additional
+ideas, this MCP server provides tools which can provide either
+simple randomness, or more usefully results based on traditional
+divination.
+
 ## Getting started
 
 Set up a 3.12 or later Python environment, then:
