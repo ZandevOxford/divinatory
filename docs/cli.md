@@ -2,12 +2,12 @@
 
 # The divinatory command line
 
-Set a project up to use the divinatory server.
+Set a project, or the Claude Desktop app, up to use the divinatory server.
 
 ## Usage
 
 ```text
-divinatory [-h] [--version] {init,uninit} ...
+divinatory [-h] [--version] {init,uninit,desktop} ...
 ```
 
 ### Arguments
@@ -19,6 +19,7 @@ divinatory [-h] [--version] {init,uninit} ...
 
 - [`init`](#init) - register the MCP server with the project's coding harnesses
 - [`uninit`](#uninit) - remove the MCP server from the project's coding harnesses
+- [`desktop`](#desktop) - register the MCP server with the Claude Desktop app
 
 ## `init`
 
@@ -57,3 +58,27 @@ divinatory uninit [-h] [--project-dir PATH] [--dry-run] [--force]
 - `--project-dir PATH` - Project to remove the server from.
 - `--dry-run` - Report what would change without writing.
 - `--force` - Remove entries holding hand-added fields, arguments or Codex keys. Does not reach a file that cannot be read.
+
+## `desktop`
+
+Register the server in the Claude Desktop app's claude_desktop_config.json, which belongs to the
+user rather than a project, with an absolute path into this environment. The file is found where the
+app keeps it on this system; on Windows, the packaged (Store) build's folder is preferred when there
+is one. Only the server's own entry is written, and it carries a marker so it is found again if
+renamed. Restart the app to load the change. With --remove, take the entry out, refusing as 'uninit'
+does.
+
+### Usage
+
+```text
+divinatory desktop [-h] [--config PATH] [--remove] [--dry-run]
+                   [--force]
+```
+
+### Arguments
+
+- `-h, --help` - show this help message and exit
+- `--config PATH` - The configuration file to use instead of the one found for this system.
+- `--remove` - Remove the server's entry instead of writing it.
+- `--dry-run` - Report what would change without writing.
+- `--force` - With --remove, remove an entry holding hand-added fields or arguments. Does not reach a file that cannot be read.

@@ -41,6 +41,27 @@ launch command. ``command`` always comes from this run, since correcting the
 absolute path is what a re-run is for. Nothing can be removed by leaving it
 out; that is an edit to the file.
 
+## Claude Desktop is the user's, not the project's
+
+The Claude Desktop app reads one ``claude_desktop_config.json`` for its user,
+in ``.mcp.json``'s shape, so :func:`desktop` writes there and leaves every
+project alone. Where the file is depends on the system
+(:func:`desktop_config_path`):
+
+* macOS: ``~/Library/Application Support/Claude``.
+* Windows: ``%APPDATA%\\Claude``, except that the packaged (MSIX) build reads
+  a copy of that folder under its package,
+  ``%LOCALAPPDATA%\\Packages\\Claude_<id>\\LocalCache\\Roaming\\Claude``, and a
+  file written to the documented place is then silently ignored. So the
+  package folder wins whenever one exists.
+* Anything else: ``$XDG_CONFIG_HOME/Claude``, else ``~/.config/Claude``.
+
+A missing folder most likely means the app is not installed, so writing
+refuses rather than create one; a path given explicitly is used as it is.
+The entry carries :data:`SERVER_MARKER`, as Codex's does, so it is found
+whatever it has been renamed to. The app reads the file when it starts, and
+may write it back, so it needs restarting after a change.
+
 ## Removal refuses to destroy what it did not write
 
 ``uninit`` deletes the whole entry, so anything on it that no ``init`` could
@@ -82,6 +103,11 @@ CODEX_CONFIG_NAME = Path(".codex") / "config.toml"
 CODEX_SERVERS_FIELD = "mcp_servers"
 CURSOR_CONFIG_NAME = Path(".cursor") / "mcp.json"
 CURSOR_SERVER_TYPE = "stdio"
+
+DESKTOP_CONFIG_NAME = "claude_desktop_config.json"
+DESKTOP_LABEL = "Claude Desktop"
+#: The app's folder, and the start of its Windows package's folder name.
+DESKTOP_APP_DIR = "Claude"
 
 #: What marks the Codex entry as ours, minus the version.
 MARKER = "divinatory-managed:mcp-server"
@@ -130,9 +156,10 @@ class Edit:
 
 @dataclass(frozen=True, slots=True)
 class Plan:
-    """Everything ``init`` or ``uninit`` would do to a project."""
+    """Everything ``init`` or ``uninit`` would do to a project, or ``desktop`` to the app."""
 
     project_dir: Path
+    """The project, or for Claude Desktop the folder holding its configuration."""
     changes: tuple[Change, ...]
     edits: tuple[Edit, ...]
     forced: bool = False
@@ -273,8 +300,14 @@ def _json_servers(path: Path) -> tuple[dict[str, Any], str | None, dict[str, Any
 def plan_json(
     path: Path, label: str, entry: dict[str, Any], name: str = SERVER_NAME
 ) -> tuple[Change, dict[str, Any], str | None]:
-    """What writing ``entry`` into a JSON ``mcpServers`` file would change."""
+    """What writing ``entry`` into a JSON ``mcpServers`` file would change.
+
+    A marked ``entry`` replaces the server carrying the marker, under whatever
+    name it has, else the one called ``name``.
+    """
     loaded, original, servers = _json_servers(path)
+    if any(is_server_marker(arg) for arg in entry.get("args", [])):
+        name = _marked_server(servers) or name
     previous = servers.get(name)
     if previous is not None and not isinstance(previous, dict):
         raise DivinationError("config-server-not-an-object", path=str(path), server=name)
@@ -287,11 +320,16 @@ def plan_json(
 def plan_json_removal(
     path: Path, label: str, name: str = SERVER_NAME
 ) -> tuple[Change, dict[str, Any] | None, str | None]:
-    """What taking the entry out of a JSON file would change. Never raises."""
+    """What taking the entry out of a JSON file would change. Never raises.
+
+    The entry removed is the one carrying the marker, else the one called
+    ``name``.
+    """
     try:
         loaded, original, servers = _json_servers(path)
     except DivinationError as exc:
         return _refused(path, label, name, Refusal.of(exc)), None, None
+    name = _marked_server(servers) or name
     previous = servers.get(name)
     if previous is None:
         return Change(path, label, name, "absent", {}, None), None, original
@@ -541,6 +579,18 @@ def _forced(change: Change) -> Change:
     return change
 
 
+def _removal_plan(root: Path, planned: list[tuple[Any, ...]], force: bool) -> Plan:
+    """The plan for removals already worked out, with ``force`` applied to each."""
+    changes, edits = [], []
+    for change, document, original, toml, path in planned:
+        if force:
+            change = _forced(change)
+        changes.append(change)
+        if change.writes and document is not None:
+            edits.append(Edit(path, document, original, toml))
+    return Plan(root, tuple(changes), tuple(edits), forced=force)
+
+
 def plan_uninit(project_dir: str | os.PathLike[str] | None = None, *, force: bool = False) -> Plan:
     """Work out everything removing the server would do. Never writes or raises."""
     project = _project(project_dir)
@@ -553,14 +603,7 @@ def plan_uninit(project_dir: str | os.PathLike[str] | None = None, *, force: boo
         (*plan_codex_removal(codex_path), True, codex_path),
         (*plan_json_removal(cursor_path, "Cursor"), False, cursor_path),
     ]
-    changes, edits = [], []
-    for change, document, original, toml, path in planned:
-        if force:
-            change = _forced(change)
-        changes.append(change)
-        if change.writes and document is not None:
-            edits.append(Edit(path, document, original, toml))
-    return Plan(project, tuple(changes), tuple(edits), forced=force)
+    return _removal_plan(project, planned, force)
 
 
 def uninit(
@@ -576,9 +619,117 @@ def uninit(
     return plan
 
 
+# -- Claude Desktop -------------------------------------------------------
+
+
+def desktop_config_path(
+    *,
+    platform: str | None = None,
+    environ: Mapping[str, str] | None = None,
+    home: Path | None = None,
+) -> Path:
+    """Where the Claude Desktop app reads its configuration on this system.
+
+    ``platform``, ``environ`` and ``home`` default to this system's, and are
+    there to be given for another. On Windows the packaged build's folder is
+    preferred: the first one already holding the app's folder, else the first
+    package. The file itself need not exist.
+    """
+    platform = platform or sys.platform
+    environ = os.environ if environ is None else environ
+    home = home or Path.home()
+    if platform == "darwin":
+        folder = home / "Library" / "Application Support" / DESKTOP_APP_DIR
+    elif platform == "win32":
+        folder = _windows_desktop_folder(environ, home)
+    else:
+        config_home = environ.get("XDG_CONFIG_HOME") or str(home / ".config")
+        folder = Path(config_home) / DESKTOP_APP_DIR
+    return folder / DESKTOP_CONFIG_NAME
+
+
+def _windows_desktop_folder(environ: Mapping[str, str], home: Path) -> Path:
+    local = environ.get("LOCALAPPDATA")
+    if local:
+        packages = Path(local) / "Packages"
+        folders = [
+            package / "LocalCache" / "Roaming" / DESKTOP_APP_DIR
+            for package in sorted(packages.glob(f"{DESKTOP_APP_DIR}_*"))
+            if package.is_dir()
+        ]
+        for folder in folders:
+            if folder.is_dir():
+                return folder
+        if folders:
+            return folders[0]
+    roaming = environ.get("APPDATA") or str(home / "AppData" / "Roaming")
+    return Path(roaming) / DESKTOP_APP_DIR
+
+
+def _desktop_path(config: str | os.PathLike[str] | None) -> tuple[Path, bool]:
+    """The configuration file, and whether it was given rather than found."""
+    if config is not None:
+        return Path(config).expanduser().absolute(), True
+    return desktop_config_path(), False
+
+
+def plan_desktop(
+    config: str | os.PathLike[str] | None = None, command: list[str] | None = None
+) -> Plan:
+    """Work out what registering the server with Claude Desktop would write.
+
+    Raises :class:`~divinatory.errors.DivinationError` when the app's folder
+    is missing and no ``config`` was given, or the file cannot be read.
+    """
+    path, given = _desktop_path(config)
+    if not given and not path.parent.is_dir():
+        raise DivinationError("desktop-not-found", folder=str(path.parent))
+    change, document, original = plan_json(path, DESKTOP_LABEL, server_entry(command, marked=True))
+    edits = (Edit(path, document, original, False),) if change.writes else ()
+    return Plan(path.parent, (change,), edits)
+
+
+def desktop(
+    config: str | os.PathLike[str] | None = None,
+    *,
+    command: list[str] | None = None,
+    dry_run: bool = False,
+) -> Plan:
+    """Register the server with the Claude Desktop app."""
+    plan = plan_desktop(config, command)
+    if not dry_run:
+        apply(plan)
+    return plan
+
+
+def plan_desktop_removal(
+    config: str | os.PathLike[str] | None = None, *, force: bool = False
+) -> Plan:
+    """Work out what removing the server from Claude Desktop would do. Never raises."""
+    path, _ = _desktop_path(config)
+    planned = [(*plan_json_removal(path, DESKTOP_LABEL), False, path)]
+    return _removal_plan(path.parent, planned, force)
+
+
+def desktop_remove(
+    config: str | os.PathLike[str] | None = None,
+    *,
+    dry_run: bool = False,
+    force: bool = False,
+) -> Plan:
+    """Remove the server from the Claude Desktop app, unless the removal refuses."""
+    plan = plan_desktop_removal(config, force=force)
+    if not dry_run and not plan.blocking:
+        apply(plan)
+    return plan
+
+
 __all__ = [
     "CODEX_CONFIG_NAME",
     "CURSOR_CONFIG_NAME",
+    "DESKTOP_APP_DIR",
+    "DESKTOP_CONFIG_NAME",
+    "DESKTOP_LABEL",
     "MARKER",
     "PROJECT_CONFIG_NAME",
     "SCRIPT_NAME",
@@ -589,6 +740,9 @@ __all__ = [
     "Plan",
     "apply",
     "cursor_entry",
+    "desktop",
+    "desktop_config_path",
+    "desktop_remove",
     "entry_refusals",
     "init",
     "is_server_marker",
@@ -596,6 +750,8 @@ __all__ = [
     "merge_entry",
     "plan_codex",
     "plan_codex_removal",
+    "plan_desktop",
+    "plan_desktop_removal",
     "plan_init",
     "plan_json",
     "plan_json_removal",

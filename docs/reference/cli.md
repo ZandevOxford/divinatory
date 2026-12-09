@@ -4,7 +4,7 @@
 
 # divinatory.cli
 
-The `divinatory` command line: setting a project up for the server.
+The `divinatory` command line: setting a project, or Claude Desktop, up for the server.
 
 Argument shaping and printing only; everything it does is in
 [`divinatory.install`](install.md#module-divinatory.install).

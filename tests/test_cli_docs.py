@@ -24,4 +24,5 @@ def test_usage_has_a_heading_instead_of_argparses_label():
     assert "## Usage\n\n```text\ndivinatory " in rendered
     assert "### Usage\n\n```text\ndivinatory init " in rendered
     assert "### Usage\n\n```text\ndivinatory uninit " in rendered
+    assert "### Usage\n\n```text\ndivinatory desktop " in rendered
     assert "usage: " not in rendered

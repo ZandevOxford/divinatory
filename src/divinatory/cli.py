@@ -1,4 +1,4 @@
-"""The ``divinatory`` command line: setting a project up for the server.
+"""The ``divinatory`` command line: setting a project, or Claude Desktop, up for the server.
 
 Argument shaping and printing only; everything it does is in
 :mod:`divinatory.install`.
@@ -26,7 +26,8 @@ _STILL = {
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="divinatory", description="Set a project up to use the divinatory server."
+        prog="divinatory",
+        description="Set a project, or the Claude Desktop app, up to use the divinatory server.",
     )
     parser.add_argument("--version", action="version", version=f"divinatory {__version__}")
     subcommands = parser.add_subparsers(dest="command", required=True)
@@ -73,6 +74,41 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     uninit.set_defaults(handler=_uninit_command)
+
+    desktop = subcommands.add_parser(
+        "desktop",
+        help="register the MCP server with the Claude Desktop app",
+        description=(
+            "Register the server in the Claude Desktop app's "
+            "claude_desktop_config.json, which belongs to the user rather than a "
+            "project, with an absolute path into this environment. The file is "
+            "found where the app keeps it on this system; on Windows, the "
+            "packaged (Store) build's folder is preferred when there is one. "
+            "Only the server's own entry is written, and it carries a marker so "
+            "it is found again if renamed. Restart the app to load the change. "
+            "With --remove, take the entry out, refusing as 'uninit' does."
+        ),
+    )
+    desktop.add_argument(
+        "--config",
+        metavar="PATH",
+        help="The configuration file to use instead of the one found for this system.",
+    )
+    desktop.add_argument(
+        "--remove", action="store_true", help="Remove the server's entry instead of writing it."
+    )
+    desktop.add_argument(
+        "--dry-run", action="store_true", help="Report what would change without writing."
+    )
+    desktop.add_argument(
+        "--force",
+        action="store_true",
+        help=(
+            "With --remove, remove an entry holding hand-added fields or arguments. "
+            "Does not reach a file that cannot be read."
+        ),
+    )
+    desktop.set_defaults(handler=_desktop_command)
     return parser
 
 
@@ -113,13 +149,37 @@ def _init_command(args: argparse.Namespace, out: TextIO) -> int:
 
 def _uninit_command(args: argparse.Namespace, out: TextIO) -> int:
     plan = install.uninit(_project(args), dry_run=args.dry_run, force=args.force)
-    _report(plan, out, dry_run=args.dry_run or bool(plan.blocking))
+    return _removed(plan, out, dry_run=args.dry_run)
+
+
+def _removed(plan: install.Plan, out: TextIO, *, dry_run: bool) -> int:
+    """Report a removal, and the refusals that stopped it if any did."""
+    _report(plan, out, dry_run=dry_run or bool(plan.blocking))
     if plan.blocking:
         _report_refusals(plan.refusals, forced=plan.forced)
         return 1
-    if args.dry_run and plan.writes:
+    if dry_run and plan.writes:
         print("divinatory: dry run, nothing changed", file=sys.stderr)
     return 0
+
+
+def _desktop_command(args: argparse.Namespace, out: TextIO) -> int:
+    config = Path(args.config).expanduser() if args.config else None
+    if args.remove:
+        plan = install.desktop_remove(config, dry_run=args.dry_run, force=args.force)
+        status = _removed(plan, out, dry_run=args.dry_run)
+    else:
+        if args.force:
+            print("divinatory: --force only applies with --remove", file=sys.stderr)
+            return 2
+        plan = install.desktop(config, dry_run=args.dry_run)
+        _report(plan, out, dry_run=args.dry_run)
+        status = 0
+        if args.dry_run and plan.writes:
+            print("divinatory: dry run, nothing changed", file=sys.stderr)
+    if plan.writes and not args.dry_run and not plan.blocking:
+        print("divinatory: restart Claude Desktop to load the change", file=sys.stderr)
+    return status
 
 
 def main(argv: Sequence[str] | None = None, out: TextIO | None = None) -> int:

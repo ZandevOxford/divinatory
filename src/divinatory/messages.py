@@ -31,6 +31,10 @@ MESSAGES: dict[str, str] = {
     "codex-table-extra-key": (
         "the {server!r} table in {path} holds {key!r}, which divinatory did not write"
     ),
+    "desktop-not-found": (
+        "there is no Claude Desktop folder at {folder}, so nothing was written: install "
+        "and start the app first, or give the file with --config"
+    ),
     "seed-not-a-string": "a seed must be a string, not {kind}",
     "not-an-integer": "{name} must be an integer, not {value!r}",
     "integer-unsafe": (

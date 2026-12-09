@@ -2,6 +2,18 @@
 
 Notable changes to `divinatory`. This project follows [semantic versioning](https://semver.org).
 
+## Unreleased
+
+Added:
+
+`divinatory desktop` registers the server with the Claude Desktop app, in its
+`claude_desktop_config.json`: under `~/Library/Application Support/Claude` on
+macOS, `%APPDATA%\Claude` on Windows (or the Store build's own folder, which
+it reads instead, when there is one) and `~/.config/Claude` elsewhere.
+`--config` names the file instead. The entry is marked, so it is found again
+if renamed, and `divinatory desktop --remove` takes it out, refusing as
+`uninit` does when it holds something divinatory did not write.
+
 ## 1.0.0 - 2026-12-06
 
 First stable release with intended initial functionality.

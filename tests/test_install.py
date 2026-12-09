@@ -1,4 +1,4 @@
-"""``init`` and ``uninit``: the server entries in each harness's configuration."""
+"""``init``, ``uninit`` and ``desktop``: the server entries in each harness's configuration."""
 
 from __future__ import annotations
 
@@ -181,3 +181,113 @@ def test_the_server_ignores_its_marker(monkeypatch):
     )
     assert server_main([install.SERVER_MARKER]) == 0
     assert ran == ["stdio"]
+
+
+# -- Claude Desktop -------------------------------------------------------
+
+MARKED = {"command": COMMAND[0], "args": [install.SERVER_MARKER]}
+
+
+def _desktop(config: Path, **kwargs) -> install.Plan:
+    return install.desktop(config, command=COMMAND, **kwargs)
+
+
+def test_desktop_paths_for_each_system(tmp_path):
+    home = Path("/home/u")
+    assert install.desktop_config_path(platform="darwin", environ={}, home=home) == (
+        home / "Library/Application Support/Claude/claude_desktop_config.json"
+    )
+    assert install.desktop_config_path(platform="linux", environ={}, home=home) == (
+        home / ".config/Claude/claude_desktop_config.json"
+    )
+    assert install.desktop_config_path(
+        platform="linux", environ={"XDG_CONFIG_HOME": "/xdg"}, home=home
+    ) == Path("/xdg/Claude/claude_desktop_config.json")
+    windows = {"APPDATA": str(tmp_path / "Roaming"), "LOCALAPPDATA": str(tmp_path / "Local")}
+    assert install.desktop_config_path(platform="win32", environ=windows, home=home) == (
+        tmp_path / "Roaming/Claude/claude_desktop_config.json"
+    )
+
+
+def test_desktop_prefers_the_windows_package_folder(tmp_path):
+    windows = {"APPDATA": str(tmp_path / "Roaming"), "LOCALAPPDATA": str(tmp_path / "Local")}
+    packages = tmp_path / "Local/Packages"
+    (packages / "Claude_aaa").mkdir(parents=True)
+    used = packages / "Claude_zzz/LocalCache/Roaming/Claude"
+    used.mkdir(parents=True)
+    found = install.desktop_config_path(platform="win32", environ=windows, home=tmp_path)
+    assert found == used / "claude_desktop_config.json"
+    # A package that has not made its folder yet is still preferred to APPDATA.
+    (packages / "Claude_zzz").rename(packages / "Other")
+    found = install.desktop_config_path(platform="win32", environ=windows, home=tmp_path)
+    assert found == packages / "Claude_aaa/LocalCache/Roaming/Claude/claude_desktop_config.json"
+
+
+def test_desktop_writes_a_marked_entry_and_keeps_the_rest(tmp_path):
+    config = tmp_path / "claude_desktop_config.json"
+    config.write_text(json.dumps({"preferences": {"x": 1}, "mcpServers": {"o": {"command": "o"}}}))
+    plan = _desktop(config)
+    assert _actions(plan) == ["created"]
+    assert _json(config) == {
+        "preferences": {"x": 1},
+        "mcpServers": {"o": {"command": "o"}, "divinatory": MARKED},
+    }
+    assert _actions(_desktop(config)) == ["unchanged"]
+
+
+def test_desktop_finds_its_entry_by_the_marker_when_renamed(tmp_path):
+    config = tmp_path / "claude_desktop_config.json"
+    _desktop(config)
+    document = _json(config)
+    document["mcpServers"] = {"dice": {**MARKED, "command": "/old"}}
+    config.write_text(json.dumps(document))
+
+    plan = _desktop(config)
+    assert [(c.name, c.action) for c in plan.changes] == [("dice", "updated")]
+    assert _json(config)["mcpServers"] == {"dice": MARKED}
+
+    plan = install.desktop_remove(config)
+    assert [(c.name, c.action) for c in plan.changes] == [("dice", "removed")]
+    assert _json(config)["mcpServers"] == {}
+
+
+def test_desktop_refuses_when_the_app_folder_is_missing(tmp_path, monkeypatch):
+    missing = tmp_path / "Claude/claude_desktop_config.json"
+    monkeypatch.setattr(install, "desktop_config_path", lambda: missing)
+    with pytest.raises(DivinationError) as caught:
+        install.desktop(command=COMMAND)
+    assert caught.value.code == "desktop-not-found"
+    assert not missing.parent.exists()
+    assert _actions(install.desktop_remove()) == ["absent"]
+
+
+def test_desktop_remove_refuses_what_it_did_not_write(tmp_path):
+    config = tmp_path / "claude_desktop_config.json"
+    _desktop(config)
+    document = _json(config)
+    document["mcpServers"]["divinatory"]["env"] = {"A": "1"}
+    config.write_text(json.dumps(document))
+    before = config.read_bytes()
+
+    plan = install.desktop_remove(config)
+    assert [r.code for r in plan.blocking] == ["entry-unknown-field"]
+    assert config.read_bytes() == before
+    assert not install.desktop_remove(config, force=True).blocking
+    assert _json(config)["mcpServers"] == {}
+
+
+def test_the_desktop_command_line(tmp_path, capsys):
+    config = tmp_path / "claude_desktop_config.json"
+    assert cli_main(["desktop", "--config", str(config), "--dry-run"]) == 0
+    assert "would create" in capsys.readouterr().out
+    assert not config.exists()
+
+    assert cli_main(["desktop", "--config", str(config)]) == 0
+    captured = capsys.readouterr()
+    assert "Claude Desktop" in captured.out and "restart" in captured.err
+    assert install.SERVER_MARKER in _json(config)["mcpServers"]["divinatory"]["args"]
+
+    assert cli_main(["desktop", "--config", str(config), "--force"]) == 2
+    assert cli_main(["desktop", "--config", str(config), "--remove"]) == 0
+    assert "removed" in capsys.readouterr().out
+    assert _json(config)["mcpServers"] == {}

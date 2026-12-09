@@ -47,6 +47,27 @@ launch command. `command` always comes from this run, since correcting the
 absolute path is what a re-run is for. Nothing can be removed by leaving it
 out; that is an edit to the file.
 
+## Claude Desktop is the user's, not the project's
+
+The Claude Desktop app reads one `claude_desktop_config.json` for its user,
+in `.mcp.json`'s shape, so [`desktop()`](#divinatory.install.desktop) writes there and leaves every
+project alone. Where the file is depends on the system
+([`desktop_config_path()`](#divinatory.install.desktop_config_path)):
+
+* macOS: `~/Library/Application Support/Claude`.
+* Windows: `%APPDATA%\Claude`, except that the packaged (MSIX) build reads
+  a copy of that folder under its package,
+  `%LOCALAPPDATA%\Packages\Claude_<id>\LocalCache\Roaming\Claude`, and a
+  file written to the documented place is then silently ignored. So the
+  package folder wins whenever one exists.
+* Anything else: `$XDG_CONFIG_HOME/Claude`, else `~/.config/Claude`.
+
+A missing folder most likely means the app is not installed, so writing
+refuses rather than create one; a path given explicitly is used as it is.
+The entry carries [`SERVER_MARKER`](#divinatory.install.SERVER_MARKER), as Codex's does, so it is found
+whatever it has been renamed to. The app reads the file when it starts, and
+may write it back, so it needs restarting after a change.
+
 ## Removal refuses to destroy what it did not write
 
 `uninit` deletes the whole entry, so anything on it that no `init` could
@@ -55,6 +76,12 @@ is reported as a [`Refusal`](errors.md#divinatory.errors.Refusal), every one of 
 once, and nothing at all is written until `--force` says to go ahead. A file
 that cannot be read refuses in a way `--force` cannot reach. Files and
 containers left empty stay where they are.
+
+<a id="divinatory.install.DESKTOP_APP_DIR"></a>
+
+### divinatory.install.DESKTOP_APP_DIR *= 'Claude'*
+
+The app's folder, and the start of its Windows package's folder name.
 
 <a id="divinatory.install.MARKER"></a>
 
@@ -155,11 +182,13 @@ One file a run will write, decided and ready to apply.
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
-Everything `init` or `uninit` would do to a project.
+Everything `init` or `uninit` would do to a project, or `desktop` to the app.
 
 <a id="divinatory.install.Plan.project_dir"></a>
 
 #### project_dir *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path)*
+
+The project, or for Claude Desktop the folder holding its configuration.
 
 <a id="divinatory.install.Plan.changes"></a>
 
@@ -198,6 +227,29 @@ Carry out a plan, from the plan alone, so it does exactly what was reported.
 ### divinatory.install.cursor_entry(entry: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]) → [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 `entry` with the `type` Cursor requires, first as Cursor documents it.
+
+<a id="divinatory.install.desktop"></a>
+
+### divinatory.install.desktop(config: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [PathLike](https://docs.python.org/3/library/os.html#os.PathLike)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, \*, command: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, dry_run: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False) → [Plan](#divinatory.install.Plan)
+
+Register the server with the Claude Desktop app.
+
+<a id="divinatory.install.desktop_config_path"></a>
+
+### divinatory.install.desktop_config_path(\*, platform: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None) = None, environ: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, home: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
+
+Where the Claude Desktop app reads its configuration on this system.
+
+`platform`, `environ` and `home` default to this system's, and are
+there to be given for another. On Windows the packaged build's folder is
+preferred: the first one already holding the app's folder, else the first
+package. The file itself need not exist.
+
+<a id="divinatory.install.desktop_remove"></a>
+
+### divinatory.install.desktop_remove(config: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [PathLike](https://docs.python.org/3/library/os.html#os.PathLike)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, \*, dry_run: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False, force: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False) → [Plan](#divinatory.install.Plan)
+
+Remove the server from the Claude Desktop app, unless the removal refuses.
 
 <a id="divinatory.install.entry_refusals"></a>
 
@@ -256,6 +308,21 @@ What taking the server's table out of Codex's `config.toml` would change.
 A table holding anything besides `command` and `args` refuses: Codex
 writes its own keys there, a tool's approval mode among them. Never raises.
 
+<a id="divinatory.install.plan_desktop"></a>
+
+### divinatory.install.plan_desktop(config: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [PathLike](https://docs.python.org/3/library/os.html#os.PathLike)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, command: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [Plan](#divinatory.install.Plan)
+
+Work out what registering the server with Claude Desktop would write.
+
+Raises [`DivinationError`](errors.md#divinatory.errors.DivinationError) when the app's folder
+is missing and no `config` was given, or the file cannot be read.
+
+<a id="divinatory.install.plan_desktop_removal"></a>
+
+### divinatory.install.plan_desktop_removal(config: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [PathLike](https://docs.python.org/3/library/os.html#os.PathLike)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, \*, force: [bool](https://docs.python.org/3/builtins/functions.html#bool) = False) → [Plan](#divinatory.install.Plan)
+
+Work out what removing the server from Claude Desktop would do. Never raises.
+
 <a id="divinatory.install.plan_init"></a>
 
 ### divinatory.install.plan_init(project_dir: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [PathLike](https://docs.python.org/3/library/os.html#os.PathLike)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None, command: [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | [None](https://docs.python.org/3/builtins/constants.html#None) = None) → [Plan](#divinatory.install.Plan)
@@ -271,11 +338,17 @@ cannot be read, before anything is written.
 
 What writing `entry` into a JSON `mcpServers` file would change.
 
+A marked `entry` replaces the server carrying the marker, under whatever
+name it has, else the one called `name`.
+
 <a id="divinatory.install.plan_json_removal"></a>
 
 ### divinatory.install.plan_json_removal(path: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path), label: [str](https://docs.python.org/3/builtins/stdtypes.html#str), name: [str](https://docs.python.org/3/builtins/stdtypes.html#str) = SERVER_NAME) → [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Change](#divinatory.install.Change), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)] | [None](https://docs.python.org/3/builtins/constants.html#None), [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)]
 
 What taking the entry out of a JSON file would change. Never raises.
+
+The entry removed is the one carrying the marker, else the one called
+`name`.
 
 <a id="divinatory.install.plan_uninit"></a>
 

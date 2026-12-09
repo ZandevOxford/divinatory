@@ -11,6 +11,7 @@ traditional divination.
 * Optional interpretation text for the divination results.
 * Easy setup for CLI harnesses with a single init call.
 * Explicit support for command-line coding agents: Claude Code, OpenAI Codex CLI, Cursor Agent, and GitHub Copilot CLI.
+* One command to add it to the Claude Desktop app.
 
 ## Introduction
 
@@ -37,6 +38,15 @@ server's own entry is written. Re-run it after moving or rebuilding the
 environment; `--dry-run` shows what would change. `divinatory uninit`
 takes the entries out again.
 
+For the Claude Desktop app, from anywhere:
+
+`divinatory desktop`
+
+That registers the server in the app's `claude_desktop_config.json`, found
+where the app keeps it on macOS, Windows (the Store build's folder included)
+or Linux, or given with `--config`. Restart the app afterwards.
+`divinatory desktop --remove` takes the entry out again.
+
 ## Tools
 
 * `secure_seed`: a fresh 128-bit seed, as hex.
@@ -59,7 +69,7 @@ takes the entries out again.
 
 * **[The MCP tools](https://github.com/ZandevOxford/divinatory/blob/main/docs/tools.md)**: every tool's parameters, defaults and
   results, and the instructions the server gives a client.
-* **[The command line](https://github.com/ZandevOxford/divinatory/blob/main/docs/cli.md)**: `divinatory init` and `uninit`.
+* **[The command line](https://github.com/ZandevOxford/divinatory/blob/main/docs/cli.md)**: `divinatory init`, `uninit` and `desktop`.
 * **[Decks and casting methods](https://github.com/ZandevOxford/divinatory/blob/main/docs/decks.md)**: every deck's items,
   how reversals are drawn, and how each casting method works, with the
   hexagrams and geomantic figures.
