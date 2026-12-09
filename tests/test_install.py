@@ -291,3 +291,76 @@ def test_the_desktop_command_line(tmp_path, capsys):
     assert cli_main(["desktop", "--config", str(config), "--remove"]) == 0
     assert "removed" in capsys.readouterr().out
     assert _json(config)["mcpServers"] == {}
+
+
+# -- other tools' entries -------------------------------------------------
+
+# Outrage registers itself the same way, with its own marker, and is listed
+# first: a marker matched too loosely would take its entry for ours.
+OUTRAGE_MARKER = "outrage-managed:mcp-server:v1"
+OUTRAGE = {"command": "/env/outrage-server", "args": ["--dir", "/p/.outrage"]}
+OUTRAGE_MARKED = {"command": OUTRAGE["command"], "args": [OUTRAGE_MARKER, *OUTRAGE["args"]]}
+
+
+def test_a_marker_is_only_ever_ours():
+    assert install.is_server_marker(install.SERVER_MARKER)
+    assert install.is_server_marker(f"{install.MARKER}:v2")
+    for other in (OUTRAGE_MARKER, install.MARKER, f"x{install.SERVER_MARKER}", "--dir", None):
+        assert not install.is_server_marker(other)
+
+
+def _outrage_project(project: Path) -> None:
+    (project / ".mcp.json").write_text(json.dumps({"mcpServers": {"outrage": OUTRAGE}}))
+    (project / ".cursor").mkdir()
+    (project / ".cursor/mcp.json").write_text(
+        json.dumps({"mcpServers": {"outrage": install.cursor_entry(OUTRAGE)}})
+    )
+    (project / ".codex").mkdir()
+    (project / ".codex/config.toml").write_text(
+        f'[mcp_servers.outrage]\ncommand = "{OUTRAGE["command"]}"\n'
+        f'args = ["{OUTRAGE_MARKER}", "--dir", "/p/.outrage"]\n'
+    )
+
+
+def _outrage_entries(project: Path) -> list:
+    codex = tomlkit.parse((project / ".codex/config.toml").read_text()).unwrap()
+    return [
+        _json(project / ".mcp.json")["mcpServers"].get("outrage"),
+        _json(project / ".cursor/mcp.json")["mcpServers"].get("outrage"),
+        codex["mcp_servers"].get("outrage"),
+    ]
+
+
+def test_init_and_uninit_leave_another_tools_marked_entry_alone(tmp_path):
+    _outrage_project(tmp_path)
+    expected = _outrage_entries(tmp_path)
+
+    plan = _init(tmp_path)
+    assert [(c.name, c.action) for c in plan.changes] == [("divinatory", "created")] * 3
+    assert _outrage_entries(tmp_path) == expected
+    assert _actions(_init(tmp_path)) == ["unchanged"] * 3
+
+    plan = install.uninit(tmp_path)
+    assert [(c.name, c.action) for c in plan.changes] == [("divinatory", "removed")] * 3
+    assert _outrage_entries(tmp_path) == expected
+
+
+def test_uninit_with_only_another_tools_entry_is_a_no_op(tmp_path):
+    _outrage_project(tmp_path)
+    before = {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+    assert _actions(install.uninit(tmp_path, force=True)) == ["absent"] * 3
+    assert {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+
+
+def test_desktop_leaves_another_tools_marked_entry_alone(tmp_path):
+    config = tmp_path / "claude_desktop_config.json"
+    config.write_text(json.dumps({"mcpServers": {"outrage": OUTRAGE_MARKED}}))
+
+    plan = _desktop(config)
+    assert [(c.name, c.action) for c in plan.changes] == [("divinatory", "created")]
+    assert _json(config)["mcpServers"] == {"outrage": OUTRAGE_MARKED, "divinatory": MARKED}
+
+    plan = install.desktop_remove(config)
+    assert [(c.name, c.action) for c in plan.changes] == [("divinatory", "removed")]
+    assert _json(config)["mcpServers"] == {"outrage": OUTRAGE_MARKED}
+    assert _actions(install.desktop_remove(config, force=True)) == ["absent"]
