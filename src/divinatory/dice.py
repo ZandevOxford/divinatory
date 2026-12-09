@@ -15,6 +15,26 @@ A roll draws each die with :func:`divinatory.engine.integer` in the order the
 terms are written, all from the one generator given, so ``1d6`` rolled at a
 stream position gives what ``integer`` from 1 to 6 would there. That order is
 part of the seeded contract.
+
+How the dice of one roll are drawn: a seeded roll is one position of the
+stream, and :func:`divinatory.engine.seeded_source` gives that position a
+generator of its own. The first die is the first draw from it, and each die
+after takes the next draws from the same generator, so the dice of one roll
+never use the stream's later positions. Rolling ``5d6`` at offset 3 therefore
+leaves offsets 4 onwards exactly as they were, and its second die has nothing
+to do with the first die at offset 4: the two come from generators seeded
+from different hashes. Two things follow from sharing one generator:
+
+* At one seed and offset, rolls share their opening dice: ``2d6`` is the first
+  two dice of ``3d6``, and dice of different sides are made from the same
+  bits. Give each roll meant to be independent its own position or seed.
+* How many draws a die uses varies, since
+  :func:`divinatory.engine.below` rejects some draws and retries, and a
+  one-sided die uses none. Each die starts where the one before it stopped, so
+  changing an earlier term changes every die after it.
+
+The secure source has no positions: every die is a fresh draw from the
+operating system.
 """
 
 from __future__ import annotations

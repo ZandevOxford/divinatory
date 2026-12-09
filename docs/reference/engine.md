@@ -86,8 +86,25 @@ seed do not share orientations position for position.
 
 A uniform integer in `[0, n)`, by rejection sampling on `getrandbits`.
 
-Draws `bit_length(n - 1)` bits and retries any value `>= n`, so fewer
-than two draws are needed on average.
+Takes `k = bit_length(n - 1)` bits, the fewest that can hold every value
+below `n`, which gives a uniform value in `[0, 2**k)`. If it is below
+`n` it is the result; if not, it is thrown away and `k` new bits are
+drawn, until one is. Each value below `n` is equally likely on every
+attempt, so the accepted value is exactly uniform. Reducing a draw modulo
+`n` would not be: unless `n` divides `2**k`, the low values would
+come up more often.
+
+`k` is the fewest bits needed, so `2**(k - 1) < n`, more than half of
+the `2**k` values are accepted, and fewer than two draws are needed on
+average. For a d6, `n` is 6 and `k` is 3: draws of 6 and 7 are
+rejected, so three in four draws are kept. When `n` is a power of two
+nothing is rejected, and when `n` is 1 there is nothing to choose, so no
+bits are drawn at all.
+
+The number of draws a value takes therefore depends on what the generator
+gives, and anything drawn next from the same generator starts after the
+rejected draws. Such a draw is repeatable for a seed, because the
+rejections are too.
 
 <a id="divinatory.engine.check_weights"></a>
 
