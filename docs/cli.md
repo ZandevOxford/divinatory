@@ -63,10 +63,10 @@ divinatory uninit [-h] [--project-dir PATH] [--dry-run] [--force]
 
 Register the server in the Claude Desktop app's claude_desktop_config.json, which belongs to the
 user rather than a project, with an absolute path into this environment. The file is found where the
-app keeps it on this system; on Windows, the packaged (Store) build's folder is preferred when there
-is one. Only the server's own entry is written, and it carries a marker so it is found again if
-renamed. Restart the app to load the change. With --remove, take the entry out, refusing as 'uninit'
-does.
+app keeps it on this system; on Windows, where the packaged (Store) build may read any of several,
+every one that exists is written. Only the server's own entry is written, and it carries a marker so
+it is found again if renamed. Restart the app to load the change. With --remove, take the entry out,
+refusing as 'uninit' does.
 
 ### Usage
 

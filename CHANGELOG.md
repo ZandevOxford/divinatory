@@ -2,6 +2,16 @@
 
 Notable changes to `divinatory`. This project follows [semantic versioning](https://semver.org).
 
+## Unreleased
+
+Fixed:
+
+`divinatory desktop` on Windows now also finds the Store build's
+`%LOCALAPPDATA%\Claude-Data\claude_<id>` folder, which some installs read
+instead of the one under `Packages`. Since which file an install reads cannot
+be told from outside, the entry is now written to every Claude Desktop
+configuration folder that exists, and `--remove` takes it out of all of them.
+
 ## 1.1.0 - 2026-12-09
 
 Added:

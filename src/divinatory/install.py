@@ -46,14 +46,18 @@ out; that is an edit to the file.
 The Claude Desktop app reads one ``claude_desktop_config.json`` for its user,
 in ``.mcp.json``'s shape, so :func:`desktop` writes there and leaves every
 project alone. Where the file is depends on the system
-(:func:`desktop_config_path`):
+(:func:`desktop_config_paths`):
 
 * macOS: ``~/Library/Application Support/Claude``.
-* Windows: ``%APPDATA%\\Claude``, except that the packaged (MSIX) build reads
-  a copy of that folder under its package,
-  ``%LOCALAPPDATA%\\Packages\\Claude_<id>\\LocalCache\\Roaming\\Claude``, and a
-  file written to the documented place is then silently ignored. So the
-  package folder wins whenever one exists.
+* Windows: ``%APPDATA%\\Claude`` per the documentation, but the packaged
+  (MSIX) build has been seen reading two other places instead, and a file
+  written anywhere else is silently ignored: its own user-data folder,
+  ``%LOCALAPPDATA%\\Claude-Data\\claude_<id>``, and a copy of the roaming
+  folder under its package,
+  ``%LOCALAPPDATA%\\Packages\\Claude_<id>\\LocalCache\\Roaming\\Claude``. Which
+  one a given install reads cannot be told from outside, so the entry is
+  written to every one of these folders that exists, and removed from all of
+  them.
 * Anything else: ``$XDG_CONFIG_HOME/Claude``, else ``~/.config/Claude``.
 
 A missing folder most likely means the app is not installed, so writing
@@ -622,55 +626,64 @@ def uninit(
 # -- Claude Desktop -------------------------------------------------------
 
 
+def desktop_config_paths(
+    *,
+    platform: str | None = None,
+    environ: Mapping[str, str] | None = None,
+    home: Path | None = None,
+) -> tuple[Path, ...]:
+    """Every file the Claude Desktop app may read its configuration from, most likely first.
+
+    ``platform``, ``environ`` and ``home`` default to this system's, and are
+    there to be given for another. Only Windows has more than one candidate:
+    those whose folder exists are returned, or when none does, the documented
+    one alone. The files themselves need not exist.
+    """
+    platform = platform or sys.platform
+    environ = os.environ if environ is None else environ
+    home = home or Path.home()
+    if platform == "darwin":
+        folders = [home / "Library" / "Application Support" / DESKTOP_APP_DIR]
+    elif platform == "win32":
+        folders = _windows_desktop_folders(environ, home)
+    else:
+        config_home = environ.get("XDG_CONFIG_HOME") or str(home / ".config")
+        folders = [Path(config_home) / DESKTOP_APP_DIR]
+    return tuple(folder / DESKTOP_CONFIG_NAME for folder in folders)
+
+
 def desktop_config_path(
     *,
     platform: str | None = None,
     environ: Mapping[str, str] | None = None,
     home: Path | None = None,
 ) -> Path:
-    """Where the Claude Desktop app reads its configuration on this system.
-
-    ``platform``, ``environ`` and ``home`` default to this system's, and are
-    there to be given for another. On Windows the packaged build's folder is
-    preferred: the first one already holding the app's folder, else the first
-    package. The file itself need not exist.
-    """
-    platform = platform or sys.platform
-    environ = os.environ if environ is None else environ
-    home = home or Path.home()
-    if platform == "darwin":
-        folder = home / "Library" / "Application Support" / DESKTOP_APP_DIR
-    elif platform == "win32":
-        folder = _windows_desktop_folder(environ, home)
-    else:
-        config_home = environ.get("XDG_CONFIG_HOME") or str(home / ".config")
-        folder = Path(config_home) / DESKTOP_APP_DIR
-    return folder / DESKTOP_CONFIG_NAME
+    """The most likely of :func:`desktop_config_paths`."""
+    return desktop_config_paths(platform=platform, environ=environ, home=home)[0]
 
 
-def _windows_desktop_folder(environ: Mapping[str, str], home: Path) -> Path:
+def _windows_desktop_folders(environ: Mapping[str, str], home: Path) -> list[Path]:
+    candidates = []
     local = environ.get("LOCALAPPDATA")
     if local:
+        data = Path(local) / f"{DESKTOP_APP_DIR}-Data"
+        candidates += sorted(data.glob(f"{DESKTOP_APP_DIR}_*", case_sensitive=False))
         packages = Path(local) / "Packages"
-        folders = [
+        candidates += [
             package / "LocalCache" / "Roaming" / DESKTOP_APP_DIR
-            for package in sorted(packages.glob(f"{DESKTOP_APP_DIR}_*"))
-            if package.is_dir()
+            for package in sorted(packages.glob(f"{DESKTOP_APP_DIR}_*", case_sensitive=False))
         ]
-        for folder in folders:
-            if folder.is_dir():
-                return folder
-        if folders:
-            return folders[0]
     roaming = environ.get("APPDATA") or str(home / "AppData" / "Roaming")
-    return Path(roaming) / DESKTOP_APP_DIR
+    documented = Path(roaming) / DESKTOP_APP_DIR
+    candidates.append(documented)
+    return [folder for folder in candidates if folder.is_dir()] or [documented]
 
 
-def _desktop_path(config: str | os.PathLike[str] | None) -> tuple[Path, bool]:
-    """The configuration file, and whether it was given rather than found."""
+def _desktop_paths(config: str | os.PathLike[str] | None) -> tuple[tuple[Path, ...], bool]:
+    """The configuration files, and whether the one was given rather than found."""
     if config is not None:
-        return Path(config).expanduser().absolute(), True
-    return desktop_config_path(), False
+        return (Path(config).expanduser().absolute(),), True
+    return desktop_config_paths(), False
 
 
 def plan_desktop(
@@ -681,12 +694,17 @@ def plan_desktop(
     Raises :class:`~divinatory.errors.DivinationError` when the app's folder
     is missing and no ``config`` was given, or the file cannot be read.
     """
-    path, given = _desktop_path(config)
-    if not given and not path.parent.is_dir():
-        raise DivinationError("desktop-not-found", folder=str(path.parent))
-    change, document, original = plan_json(path, DESKTOP_LABEL, server_entry(command, marked=True))
-    edits = (Edit(path, document, original, False),) if change.writes else ()
-    return Plan(path.parent, (change,), edits)
+    paths, given = _desktop_paths(config)
+    if not given and not paths[0].parent.is_dir():
+        raise DivinationError("desktop-not-found", folder=str(paths[0].parent))
+    entry = server_entry(command, marked=True)
+    changes, edits = [], []
+    for path in paths:
+        change, document, original = plan_json(path, DESKTOP_LABEL, entry)
+        changes.append(change)
+        if change.writes:
+            edits.append(Edit(path, document, original, False))
+    return Plan(paths[0].parent, tuple(changes), tuple(edits))
 
 
 def desktop(
@@ -706,9 +724,9 @@ def plan_desktop_removal(
     config: str | os.PathLike[str] | None = None, *, force: bool = False
 ) -> Plan:
     """Work out what removing the server from Claude Desktop would do. Never raises."""
-    path, _ = _desktop_path(config)
-    planned = [(*plan_json_removal(path, DESKTOP_LABEL), False, path)]
-    return _removal_plan(path.parent, planned, force)
+    paths, _ = _desktop_paths(config)
+    planned = [(*plan_json_removal(path, DESKTOP_LABEL), False, path) for path in paths]
+    return _removal_plan(paths[0].parent, planned, force)
 
 
 def desktop_remove(
@@ -742,6 +760,7 @@ __all__ = [
     "cursor_entry",
     "desktop",
     "desktop_config_path",
+    "desktop_config_paths",
     "desktop_remove",
     "entry_refusals",
     "init",

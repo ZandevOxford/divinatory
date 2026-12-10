@@ -43,8 +43,8 @@ For the Claude Desktop app, from anywhere:
 `divinatory desktop`
 
 That registers the server in the app's `claude_desktop_config.json`, found
-where the app keeps it on macOS, Windows (the Store build's folder included)
-or Linux, or given with `--config`. Restart the app afterwards.
+where the app keeps it on macOS, Windows (every folder the Store build may
+read, since it varies) or Linux, or given with `--config`. Restart the app afterwards.
 `divinatory desktop --remove` takes the entry out again.
 
 ## Tools

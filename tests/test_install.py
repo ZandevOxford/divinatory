@@ -203,24 +203,58 @@ def test_desktop_paths_for_each_system(tmp_path):
     assert install.desktop_config_path(
         platform="linux", environ={"XDG_CONFIG_HOME": "/xdg"}, home=home
     ) == Path("/xdg/Claude/claude_desktop_config.json")
-    windows = {"APPDATA": str(tmp_path / "Roaming"), "LOCALAPPDATA": str(tmp_path / "Local")}
-    assert install.desktop_config_path(platform="win32", environ=windows, home=home) == (
-        tmp_path / "Roaming/Claude/claude_desktop_config.json"
+    # With no folder at all on Windows, the documented one, which refuses as missing.
+    assert install.desktop_config_paths(platform="win32", environ=_windows(tmp_path)) == (
+        tmp_path / "Roaming/Claude/claude_desktop_config.json",
     )
 
 
-def test_desktop_prefers_the_windows_package_folder(tmp_path):
-    windows = {"APPDATA": str(tmp_path / "Roaming"), "LOCALAPPDATA": str(tmp_path / "Local")}
-    packages = tmp_path / "Local/Packages"
-    (packages / "Claude_aaa").mkdir(parents=True)
-    used = packages / "Claude_zzz/LocalCache/Roaming/Claude"
-    used.mkdir(parents=True)
-    found = install.desktop_config_path(platform="win32", environ=windows, home=tmp_path)
-    assert found == used / "claude_desktop_config.json"
-    # A package that has not made its folder yet is still preferred to APPDATA.
-    (packages / "Claude_zzz").rename(packages / "Other")
-    found = install.desktop_config_path(platform="win32", environ=windows, home=tmp_path)
-    assert found == packages / "Claude_aaa/LocalCache/Roaming/Claude/claude_desktop_config.json"
+def _windows(tmp_path) -> dict[str, str]:
+    return {"APPDATA": str(tmp_path / "Roaming"), "LOCALAPPDATA": str(tmp_path / "Local")}
+
+
+def test_desktop_finds_every_windows_folder_that_exists(tmp_path):
+    local = tmp_path / "Local"
+    data = local / "Claude-Data/claude_pzs8sxrjxfjjx"
+    package = local / "Packages/Claude_pzs8sxrjxfjjx/LocalCache/Roaming/Claude"
+    documented = tmp_path / "Roaming/Claude"
+    for folder in (data, package, documented):
+        folder.mkdir(parents=True)
+    (local / "Packages/Claude_unused").mkdir()  # holds no Claude folder of its own
+    (local / "Claude-Data/stray.json").write_text("{}")  # not a Claude_ folder
+
+    found = install.desktop_config_paths(platform="win32", environ=_windows(tmp_path))
+    assert found == tuple(f / "claude_desktop_config.json" for f in (data, package, documented))
+    assert install.desktop_config_path(platform="win32", environ=_windows(tmp_path)) == found[0]
+
+    # The documented folder is only one of them, and needed by none.
+    documented.rmdir()
+    found = install.desktop_config_paths(platform="win32", environ=_windows(tmp_path))
+    assert found == tuple(f / "claude_desktop_config.json" for f in (data, package))
+
+
+def test_desktop_writes_and_removes_every_windows_file(tmp_path, monkeypatch):
+    local = tmp_path / "Local"
+    data = local / "Claude-Data/claude_x"
+    package = local / "Packages/Claude_x/LocalCache/Roaming/Claude"
+    for folder in (data, package):
+        folder.mkdir(parents=True)
+    (package / "claude_desktop_config.json").write_text(
+        json.dumps({"mcpServers": {"divinatory": MARKED}})
+    )
+    paths = install.desktop_config_paths(platform="win32", environ=_windows(tmp_path))
+    monkeypatch.setattr(install, "desktop_config_paths", lambda: paths)
+
+    plan = install.desktop(command=COMMAND)
+    assert [(c.path, c.action) for c in plan.changes] == [
+        (paths[0], "created"),
+        (paths[1], "unchanged"),
+    ]
+    assert all(_json(path)["mcpServers"] == {"divinatory": MARKED} for path in paths)
+
+    plan = install.desktop_remove()
+    assert [c.action for c in plan.changes] == ["removed", "removed"]
+    assert all(_json(path)["mcpServers"] == {} for path in paths)
 
 
 def test_desktop_writes_a_marked_entry_and_keeps_the_rest(tmp_path):
@@ -253,7 +287,7 @@ def test_desktop_finds_its_entry_by_the_marker_when_renamed(tmp_path):
 
 def test_desktop_refuses_when_the_app_folder_is_missing(tmp_path, monkeypatch):
     missing = tmp_path / "Claude/claude_desktop_config.json"
-    monkeypatch.setattr(install, "desktop_config_path", lambda: missing)
+    monkeypatch.setattr(install, "desktop_config_paths", lambda: (missing,))
     with pytest.raises(DivinationError) as caught:
         install.desktop(command=COMMAND)
     assert caught.value.code == "desktop-not-found"
